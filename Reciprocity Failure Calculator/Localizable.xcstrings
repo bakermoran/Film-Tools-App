@@ -742,16 +742,6 @@
         }
       }
     },
-    "Enter a film ISO." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saisissez la sensibilité ISO du film."
-          }
-        }
-      }
-    },
     "Enter a subject distance." : {
       "localizations" : {
         "fr" : {
@@ -962,6 +952,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Film ou ISO"
+          }
+        }
+      }
+    },
+    "Film: %@ at ISO %lld" : {
+      "comment" : "Accessibility label for the toolbar button that shows the current film and ISO.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Film: %1$@ at ISO %2$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Film : %1$@ à %2$lld ISO"
           }
         }
       }

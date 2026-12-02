@@ -24,18 +24,6 @@ struct ReciprocityView: View {
                     Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(.red) }
                 }
 
-                Section("Film") {
-                    NavigationLink {
-                        FilmPickerView(selectedFilmID: $selectedFilmID)
-                    } label: {
-                        if let film {
-                            FilmRow(film: film)
-                        } else {
-                            Text("Choose a film").foregroundStyle(.secondary)
-                        }
-                    }
-                }
-
                 Section {
                     TextField("e.g. 30, 1/2, 2m30s, 4:00", text: $meteredInput)
                         .keyboardType(.numbersAndPunctuation)
@@ -78,6 +66,7 @@ struct ReciprocityView: View {
             .navigationTitle("Reciprocity")
             .scrollDismissesKeyboard(.interactively)
             .toolbar {
+                FilmToolbarItem()
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
                     Button("Done") { inputFocused = false }

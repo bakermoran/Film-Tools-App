@@ -20,9 +20,16 @@ enum AppTab: String {
 
 enum StorageKey {
     static let selectedTab = "selectedTab"
+    /// Picked from the film chip in every tab's toolbar.
     static let selectedFilmID = "selectedFilmID"
-    /// Also written by the Meter tab when it hands off a long exposure.
+    /// The ISO the film is shot at, shared by every tab. Picking a film sets it to box speed.
+    static let iso = "iso"
+    /// Also written by the Meter tab when you leave it.
     static let meteredInput = "meteredInput"
+    /// The Flash tab's sync speed, read by the Meter tab when it hands off a reading.
+    static let flashSync = "flash.sync"
+    /// The Flash tab's "From your meter" aperture. Also written by the Meter tab when you leave it.
+    static let flashMetered = "flash.metered"
     /// Shared by the Meter and Reciprocity tabs.
     static let filters = "filters"
 }

@@ -31,15 +31,15 @@ struct FlashView: View {
     @AppStorage("flash.unit") private var unit = DistanceUnit.preferred
     @AppStorage("flash.lowest") private var lowestThirds = -21
     @AppStorage("flash.thirdSteps") private var thirdSteps = true
-    @AppStorage("flash.iso") private var isoInput = "400"
+    @AppStorage(StorageKey.iso) private var iso = 400
     @AppStorage("flash.mode") private var mode = FlashMode.manual
     @AppStorage("flash.solve") private var solve = FlashSolve.distance
     @AppStorage("flash.power") private var powerThirds = -6
     @AppStorage("flash.aperture") private var apertureThirds = 18
     @AppStorage("flash.distance") private var distanceInput = DistanceUnit.preferred == .feet ? "10" : "3"
-    @AppStorage("flash.sync") private var syncDenominator = 125
+    @AppStorage(StorageKey.flashSync) private var syncDenominator = 125
     @AppStorage("flash.fill") private var fill = FillLevel.natural
-    @AppStorage("flash.metered") private var meteredThirds = 21
+    @AppStorage(StorageKey.flashMetered) private var meteredThirds = 21
     @FocusState private var focused: Bool
 
     private var setup: FlashSetup? {
@@ -47,7 +47,6 @@ struct FlashView: View {
             FlashSetup(guideNumber: $0, ratedISO: Double(ratedISO), lowestThirds: lowestThirds, thirdSteps: thirdSteps)
         }
     }
-    private var iso: Double? { FlashFormat.parse(isoInput) }
     private var distance: Double? { FlashFormat.parse(distanceInput) }
     private var powerLevels: [Int] { FlashPower.levels(lowest: lowestThirds, thirdSteps: thirdSteps) }
 
@@ -55,7 +54,7 @@ struct FlashView: View {
         NavigationStack {
             Form {
                 flashSection
-                isoSection
+                Section { FilmISOPicker() }
 
                 Picker("Mode", selection: $mode) {
                     ForEach(FlashMode.allCases) { Text($0.label).tag($0) }
@@ -64,18 +63,18 @@ struct FlashView: View {
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
 
-                if let setup, let iso {
+                if let setup {
                     switch mode {
                     case .manual: ManualFlashSections(
-                        setup: setup, iso: iso, unit: unit, distance: distance, levels: powerLevels, solve: $solve,
+                        setup: setup, iso: Double(iso), unit: unit, distance: distance, levels: powerLevels, solve: $solve,
                         powerThirds: $powerThirds, apertureThirds: $apertureThirds, distanceField: distanceField)
                     case .fill: FillFlashSections(
-                        setup: setup, iso: iso, unit: unit, distance: distance, fill: $fill,
+                        setup: setup, iso: Double(iso), unit: unit, distance: distance, fill: $fill,
                         syncDenominator: $syncDenominator, meteredThirds: $meteredThirds, distanceField: distanceField)
                     }
                 } else {
                     Section {
-                        Text(setup == nil ? "Enter your flash's guide number to get started." : "Enter a film ISO.")
+                        Text("Enter your flash's guide number to get started.")
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -83,6 +82,7 @@ struct FlashView: View {
             .navigationTitle("Flash")
             .scrollDismissesKeyboard(.interactively)
             .toolbar {
+                FilmToolbarItem()
                 ToolbarItem(placement: .topBarTrailing) { optionsMenu }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
@@ -116,16 +116,6 @@ struct FlashView: View {
             Text("Your flash")
         } footer: {
             Text("The full-power guide number from your flash's specs, for the zoom setting you use. Most are rated at ISO 100.")
-        }
-    }
-
-    private var isoSection: some View {
-        Section("Film ISO") {
-            TextField("ISO", text: $isoInput)
-                .keyboardType(.numberPad)
-                .focused($focused)
-                .font(.title3.monospacedDigit())
-            PresetRow(presets: ["50", "100", "160", "200", "400", "800", "1600", "3200"], text: $isoInput)
         }
     }
 

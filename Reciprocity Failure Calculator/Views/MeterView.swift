@@ -1,15 +1,15 @@
 import SwiftUI
 
 struct MeterView: View {
-    @Environment(FilmStore.self) private var store
     @Environment(\.openURL) private var openURL
-    @AppStorage(StorageKey.selectedFilmID) private var selectedFilmID = ""
+    @AppStorage(StorageKey.iso) private var iso = 400
     @AppStorage(StorageKey.meteredInput) private var reciprocityInput = ""
     @AppStorage(StorageKey.selectedTab) private var tab = AppTab.reciprocity
     @AppStorage(StorageKey.filters) private var filters = FilterStack()
+    @AppStorage(StorageKey.flashSync) private var flashSync = 125
+    @AppStorage(StorageKey.flashMetered) private var flashMeteredThirds = 21
     @AppStorage("meter.mode") private var mode = MeterMode.spot
     @AppStorage("meter.priority") private var priority = MeterPriority.aperture
-    @AppStorage("meter.iso") private var iso = 400
     @AppStorage("meter.aperture") private var apertureThirds = 18
     @AppStorage("meter.shutter") private var shutterThirds = 21
     /// In thirds of a stop.
@@ -24,7 +24,6 @@ struct MeterView: View {
     @State private var zoom = 1.0
     @State private var showingCalibration = false
 
-    private var film: Film? { store.selectedFilm(id: selectedFilmID) }
     private var calibration: Double { Double(mode == .spot ? spotCalibration : incidentCalibration) / 3 }
     private var reading: MeterReading? { held ?? camera.reading }
     private var ev100: Double? { reading.map { $0.ev100 + calibration } }
@@ -64,6 +63,7 @@ struct MeterView: View {
                 .padding(.bottom, 8)
             }
             .toolbar {
+                FilmToolbarItem()
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showingCalibration = true } label: {
                         Label("Calibrate", systemImage: "slider.horizontal.3")
@@ -80,6 +80,7 @@ struct MeterView: View {
                 await camera.start(mode.cameraPosition)
             }
             .onDisappear {
+                handOff()
                 cancelHoldCountdown()
                 camera.stop()
             }
@@ -233,6 +234,28 @@ struct MeterView: View {
         }
     }
 
+    /// Prefills the other tabs with the current reading when you switch away, so the
+    /// Reciprocity tab starts at the metered time and the Flash tab at the metered aperture.
+    private func handOff() {
+        guard let ev100 else { return }
+        let unfiltered = LightMeter.ev(ev100, iso: Double(iso))
+
+        // The Reciprocity tab adds the filters itself, so it gets the time without them.
+        let seconds = switch priority {
+        case .aperture: LightMeter.seconds(ev: unfiltered, fNumber: Aperture.fNumber(apertureThirds))
+        case .shutter: Shutter.seconds(shutterThirds) / pow(2, filters.stops)
+        }
+        if seconds.isFinite, seconds > 0 {
+            reciprocityInput = MeterFormat.reciprocityInput(seconds)
+        }
+
+        // Flash power doesn't account for ND, so the Flash tab gets the aperture without filters,
+        // metered at its sync speed.
+        let sync = 1 / Double(flashSync)
+        let thirds = Aperture.nearest(to: LightMeter.fNumber(ev: unfiltered, seconds: sync))
+        flashMeteredThirds = min(max(thirds, Aperture.widest), Aperture.narrowest)
+    }
+
     private func cancelHoldCountdown() {
         holdTask?.cancel()
         holdTask = nil
@@ -308,18 +331,9 @@ struct MeterView: View {
         }
     }
 
-    private var isoChoices: [Int] {
-        Set(LightMeter.isoChoices + [iso] + (film?.iso.map { [$0] } ?? [])).sorted()
-    }
-
     private var settingsSection: some View {
         Section("Exposure") {
-            Picker("Film ISO", selection: $iso) {
-                ForEach(isoChoices, id: \.self) { Text(verbatim: "\($0)").tag($0) }
-            }
-            if let film, let filmISO = film.iso, filmISO != iso {
-                Button("Use \(film.name) at ISO \(filmISO)") { iso = filmISO }
-            }
+            FilmISOPicker()
             FiltersRow(filters: $filters)
             Picker("Priority", selection: $priority) {
                 ForEach(MeterPriority.allCases) { Text($0.label).tag($0) }

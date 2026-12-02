@@ -132,6 +132,11 @@ struct ExposureFormattingTests {
         #expect(MeterFormat.reciprocityInput(1.25) == 1.3.formattedDecimal())
         #expect(MeterFormat.reciprocityInput(125) == "2m05s")
     }
+
+    @Test func meterHandoffSnapsFractionsToShutterSpeeds() {
+        #expect(MeterFormat.reciprocityInput(1 / 237.4) == "1/250")
+        #expect(MeterFormat.reciprocityInput(1 / 7.6) == "1/8")
+    }
 }
 
 struct FilmDecodingTests {
