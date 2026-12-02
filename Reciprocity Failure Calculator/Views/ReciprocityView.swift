@@ -4,11 +4,18 @@ struct ReciprocityView: View {
     @Environment(FilmStore.self) private var store
     @AppStorage(StorageKey.selectedFilmID) private var selectedFilmID = ""
     @AppStorage(StorageKey.meteredInput) private var meteredInput = ""
+    @AppStorage(StorageKey.filters) private var filters = FilterStack()
     @State private var timerSeconds: TimerDuration?
     @FocusState private var inputFocused: Bool
 
     private var film: Film? { store.selectedFilm(id: selectedFilmID) }
     private var metered: Double? { ExposureFormat.parse(meteredInput) }
+
+    /// With a strong ND, the metered time is usually a fraction of a second.
+    private var presets: [String] {
+        (filters.isEmpty ? [] : ["1/250", "1/125", "1/60", "1/30", "1/15", "1/8", "1/4", "1/2"])
+            + ["1", "2", "4", "8", "15", "30", "1m", "2m", "4m", "8m"]
+    }
 
     var body: some View {
         NavigationStack {
@@ -37,8 +44,8 @@ struct ReciprocityView: View {
                         .focused($inputFocused)
                         .submitLabel(.done)
                         .font(.title3.monospacedDigit())
-                    PresetRow(presets: ["1", "2", "4", "8", "15", "30", "1m", "2m", "4m", "8m"], text: $meteredInput) {
-                        $0.hasSuffix("m") ? $0 : $0 + "s"
+                    PresetRow(presets: presets, text: $meteredInput) {
+                        $0.hasSuffix("m") || $0.contains("/") ? $0 : $0 + "s"
                     }
                 } header: {
                     Text("Metered exposure")
@@ -49,8 +56,13 @@ struct ReciprocityView: View {
                     }
                 }
 
+                Section {
+                    FiltersRow(filters: $filters)
+                }
+
                 if let film, let metered {
-                    ResultSection(film: film, result: film.model.result(forMetered: metered)) {
+                    ResultSection(film: film, filters: filters,
+                                  result: film.model.result(forMetered: filters.exposure(forMetered: metered))) {
                         inputFocused = false
                         timerSeconds = TimerDuration(seconds: $0)
                     }
@@ -85,15 +97,21 @@ struct TimerDuration: Identifiable {
 
 private struct ResultSection: View {
     let film: Film
+    let filters: FilterStack
+    /// For the time through the filters.
     let result: ReciprocityResult
     let startTimer: (Double) -> Void
 
     var body: some View {
         Section("Corrected exposure") {
-            ResultText(ExposureFormat.string(fromSeconds: result.corrected),
-                       detail: result.needsCorrection
-                       ? "\(ExposureFormat.extraStops(result.extraStops)) over the metered \(ExposureFormat.string(fromSeconds: result.metered))"
-                       : "No correction needed below \(ExposureFormat.string(fromSeconds: film.model.correctionStartsAt))")
+            ResultText(ExposureFormat.string(fromSeconds: result.corrected), detail: detail)
+
+            if !filters.isEmpty {
+                LabeledContent("Through filters") {
+                    Text("\(ExposureFormat.string(fromSeconds: result.metered)) (\(FilterStack.stopsLabel(filters.stops)))")
+                        .monospacedDigit()
+                }
+            }
 
             if result.isExtrapolated {
                 WarningLabel("Beyond the manufacturer's data. This is an estimate, so bracket your exposures.")
@@ -107,6 +125,15 @@ private struct ResultSection: View {
                 }
             }
         }
+    }
+
+    private var detail: LocalizedStringKey {
+        if result.needsCorrection {
+            return filters.isEmpty
+                ? "\(ExposureFormat.extraStops(result.extraStops)) over the metered \(ExposureFormat.string(fromSeconds: result.metered))"
+                : "\(ExposureFormat.extraStops(result.extraStops)) for reciprocity"
+        }
+        return "No correction needed below \(ExposureFormat.string(fromSeconds: film.model.correctionStartsAt))"
     }
 }
 

@@ -56,7 +56,7 @@ enum MeterFormat {
         return sign + (whole == 0 && !fraction.isEmpty ? "" : String(whole)) + fraction
     }
 
-    static func ev(_ value: Double) -> String { "EV " + thirds(value) }
+    static func ev(_ value: Double) -> String { String(localized: "EV \(thirds(value))") }
 
     static func shutter(_ seconds: Double) -> String {
         guard seconds.isFinite, seconds > 0 else { return "—" }
@@ -66,6 +66,8 @@ enum MeterFormat {
 
     /// Must round-trip through `ExposureFormat.parse`, including a `,` decimal separator.
     static func reciprocityInput(_ seconds: Double) -> String {
+        // A filtered handoff can be a fraction of a second, which needs to stay a fraction.
+        if seconds < 1 { return "1/" + (1 / seconds).formattedDecimal() }
         // Round half up first; the formatter alone would round 1.25 to even (1.2).
         if seconds < 10 { return ((seconds * 10).rounded() / 10).formattedDecimal() }
         let total = Int(seconds.rounded())

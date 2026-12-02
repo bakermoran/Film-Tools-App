@@ -121,7 +121,7 @@ struct ExposureFormattingTests {
         #expect(Shutter.label(31) == "1/1250")
     }
 
-    @Test(arguments: [1.25, 7.0, 42.0, 125.0, 600.0])
+    @Test(arguments: [1.0 / 30, 0.6, 1.25, 7.0, 42.0, 125.0, 600.0])
     func meterHandoffParsesBack(seconds: Double) throws {
         let text = MeterFormat.reciprocityInput(seconds)
         let parsed = try #require(ExposureFormat.parse(text))

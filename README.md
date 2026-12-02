@@ -19,7 +19,9 @@ Kodak and Fujifilm publish tables instead of a single factor (e.g. Tri-X: metere
 - Pick a film from the built-in database (searchable by name or ISO), or add your own with either a factor or a table.
 - Enter the metered time however you write it: `30`, `1/2`, `2m30s`, `4:00`.
 - See the corrected time, the extra stops, and a quick reference table for common times.
-- Start a countdown timer for the corrected exposure. It keeps the screen awake and sends a notification when time is up.
+- Add the filters on your lens (ND, black & white contrast, color correction, polarizer, or any number of stops). The app adds them to the metered time before correcting, since a 10-stop ND can turn 1/30 into a 34-second exposure that needs correcting too. The Meter tab uses the same filters.
+- Start a countdown timer for the corrected exposure. It keeps the screen awake, shows a Live Activity on the lock screen and in the Dynamic Island, and sends a notification when time is up.
+- Ask Siri or use Shortcuts: "Reciprocity for HP5+ in Film Tools", then say the metered time. The shortcut returns the corrected time in seconds.
 
 ## Film data
 

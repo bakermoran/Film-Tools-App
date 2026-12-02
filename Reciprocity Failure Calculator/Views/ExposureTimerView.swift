@@ -10,8 +10,15 @@ struct ExposureTimerView: View {
     @State private var endDate: Date?
     @State private var pausedRemaining: Double?
     @State private var finished = false
+    @State private var liveActivity: ExposureLiveActivity
 
     private static let notificationID = "exposure-timer"
+
+    init(duration: Double, filmName: String) {
+        self.duration = duration
+        self.filmName = filmName
+        _liveActivity = State(initialValue: ExposureLiveActivity(filmName: filmName, duration: duration))
+    }
 
     var body: some View {
         NavigationStack {
@@ -84,19 +91,23 @@ struct ExposureTimerView: View {
 
     private func start() {
         let seconds = pausedRemaining ?? duration
-        endDate = .now.addingTimeInterval(seconds)
+        let endDate = Date.now.addingTimeInterval(seconds)
+        self.endDate = endDate
         pausedRemaining = nil
         finished = false
         UIApplication.shared.isIdleTimerDisabled = true
         scheduleNotification(in: seconds)
+        liveActivity.running(until: endDate)
     }
 
     private func pause() {
         guard let endDate else { return }
-        pausedRemaining = max(0, endDate.timeIntervalSinceNow)
+        let remaining = max(0, endDate.timeIntervalSinceNow)
+        pausedRemaining = remaining
         self.endDate = nil
         cancelNotification()
         UIApplication.shared.isIdleTimerDisabled = false
+        liveActivity.paused(remaining: remaining)
     }
 
     private func reset() {
@@ -109,6 +120,7 @@ struct ExposureTimerView: View {
         endDate = nil
         finished = true
         UIApplication.shared.isIdleTimerDisabled = false
+        liveActivity.finished()
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         AudioServicesPlaySystemSound(1005)
     }
@@ -117,6 +129,7 @@ struct ExposureTimerView: View {
         endDate = nil
         cancelNotification()
         UIApplication.shared.isIdleTimerDisabled = false
+        liveActivity.end()
     }
 
     private func scheduleNotification(in seconds: Double) {

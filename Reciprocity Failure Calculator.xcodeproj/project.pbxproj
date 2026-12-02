@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		CAFE0000000000000000000B /* ExposureTimerWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CAFE00000000000000000002 /* ExposureTimerWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		881D224F2D5AE7CA00FBE100 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,17 +25,59 @@
 			remoteGlobalIDString = 881D223D2D5AE7C800FBE100;
 			remoteInfo = "Reciprocity Failure Calculator";
 		};
+		CAFE0000000000000000000C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 881D22362D5AE7C800FBE100 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CAFE00000000000000000001;
+			remoteInfo = ExposureTimerWidget;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CAFE0000000000000000000A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CAFE0000000000000000000B /* ExposureTimerWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		881D223E2D5AE7C800FBE100 /* Reciprocity Failure Calculator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Reciprocity Failure Calculator.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		881D224E2D5AE7CA00FBE100 /* Reciprocity Failure CalculatorTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Reciprocity Failure CalculatorTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		881D22582D5AE7CA00FBE100 /* Reciprocity Failure CalculatorUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Reciprocity Failure CalculatorUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAFE00000000000000000002 /* ExposureTimerWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ExposureTimerWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		CAFE0000000000000000000E /* Exceptions for "ExposureTimerWidget" folder in "ExposureTimerWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = CAFE00000000000000000001 /* ExposureTimerWidget */;
+		};
+		CAFE0000000000000000000F /* Exceptions for "Reciprocity Failure Calculator" folder in "ExposureTimerWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/ExposureTimerAttributes.swift,
+			);
+			target = CAFE00000000000000000001 /* ExposureTimerWidget */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		881D22402D5AE7C800FBE100 /* Reciprocity Failure Calculator */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CAFE0000000000000000000F /* Exceptions for "Reciprocity Failure Calculator" folder in "ExposureTimerWidget" target */,
+			);
 			path = "Reciprocity Failure Calculator";
 			sourceTree = "<group>";
 		};
@@ -43,6 +89,14 @@
 		881D225B2D5AE7CA00FBE100 /* Reciprocity Failure CalculatorUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "Reciprocity Failure CalculatorUITests";
+			sourceTree = "<group>";
+		};
+		CAFE00000000000000000003 /* ExposureTimerWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CAFE0000000000000000000E /* Exceptions for "ExposureTimerWidget" folder in "ExposureTimerWidget" target */,
+			);
+			path = ExposureTimerWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -69,6 +123,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CAFE00000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -78,6 +139,7 @@
 				881D22402D5AE7C800FBE100 /* Reciprocity Failure Calculator */,
 				881D22512D5AE7CA00FBE100 /* Reciprocity Failure CalculatorTests */,
 				881D225B2D5AE7CA00FBE100 /* Reciprocity Failure CalculatorUITests */,
+				CAFE00000000000000000003 /* ExposureTimerWidget */,
 				881D223F2D5AE7C800FBE100 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,6 +150,7 @@
 				881D223E2D5AE7C800FBE100 /* Reciprocity Failure Calculator.app */,
 				881D224E2D5AE7CA00FBE100 /* Reciprocity Failure CalculatorTests.xctest */,
 				881D22582D5AE7CA00FBE100 /* Reciprocity Failure CalculatorUITests.xctest */,
+				CAFE00000000000000000002 /* ExposureTimerWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -102,10 +165,12 @@
 				881D223A2D5AE7C800FBE100 /* Sources */,
 				881D223B2D5AE7C800FBE100 /* Frameworks */,
 				881D223C2D5AE7C800FBE100 /* Resources */,
+				CAFE0000000000000000000A /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				CAFE0000000000000000000D /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				881D22402D5AE7C800FBE100 /* Reciprocity Failure Calculator */,
@@ -163,6 +228,28 @@
 			productReference = 881D22582D5AE7CA00FBE100 /* Reciprocity Failure CalculatorUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		CAFE00000000000000000001 /* ExposureTimerWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAFE00000000000000000007 /* Build configuration list for PBXNativeTarget "ExposureTimerWidget" */;
+			buildPhases = (
+				CAFE00000000000000000004 /* Sources */,
+				CAFE00000000000000000005 /* Frameworks */,
+				CAFE00000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CAFE00000000000000000003 /* ExposureTimerWidget */,
+			);
+			name = ExposureTimerWidget;
+			packageProductDependencies = (
+			);
+			productName = ExposureTimerWidget;
+			productReference = CAFE00000000000000000002 /* ExposureTimerWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -184,6 +271,9 @@
 						CreatedOnToolsVersion = 16.2;
 						TestTargetID = 881D223D2D5AE7C800FBE100;
 					};
+					CAFE00000000000000000001 = {
+						CreatedOnToolsVersion = 26.3;
+					};
 				};
 			};
 			buildConfigurationList = 881D22392D5AE7C800FBE100 /* Build configuration list for PBXProject "Reciprocity Failure Calculator" */;
@@ -204,6 +294,7 @@
 				881D223D2D5AE7C800FBE100 /* Reciprocity Failure Calculator */,
 				881D224D2D5AE7CA00FBE100 /* Reciprocity Failure CalculatorTests */,
 				881D22572D5AE7CA00FBE100 /* Reciprocity Failure CalculatorUITests */,
+				CAFE00000000000000000001 /* ExposureTimerWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -224,6 +315,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		881D22562D5AE7CA00FBE100 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFE00000000000000000006 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -254,6 +352,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CAFE00000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -266,6 +371,11 @@
 			isa = PBXTargetDependency;
 			target = 881D223D2D5AE7C800FBE100 /* Reciprocity Failure Calculator */;
 			targetProxy = 881D22592D5AE7CA00FBE100 /* PBXContainerItemProxy */;
+		};
+		CAFE0000000000000000000D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CAFE00000000000000000001 /* ExposureTimerWidget */;
+			targetProxy = CAFE0000000000000000000C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -404,6 +514,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Film Tools";
 				INFOPLIST_KEY_NSCameraUsageDescription = "The light meter measures how bright your scene is through the camera. Nothing is recorded or saved.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -435,6 +546,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Film Tools";
 				INFOPLIST_KEY_NSCameraUsageDescription = "The light meter measures how bright your scene is through the camera. Nothing is recorded or saved.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -521,6 +633,54 @@
 			};
 			name = Release;
 		};
+		CAFE00000000000000000008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T7VLZ88WL5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ExposureTimerWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Exposure Timer";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bakermoran.FilmUtilities.ExposureTimerWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CAFE00000000000000000009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T7VLZ88WL5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ExposureTimerWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Exposure Timer";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bakermoran.FilmUtilities.ExposureTimerWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -556,6 +716,15 @@
 			buildConfigurations = (
 				881D22692D5AE7CA00FBE100 /* Debug */,
 				881D226A2D5AE7CA00FBE100 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAFE00000000000000000007 /* Build configuration list for PBXNativeTarget "ExposureTimerWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAFE00000000000000000008 /* Debug */,
+				CAFE00000000000000000009 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

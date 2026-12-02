@@ -8,6 +8,8 @@ struct Reciprocity_Failure_CalculatorApp: App {
         WindowGroup {
             RootView()
                 .environment(store)
+                // Lets Siri match film names, including custom ones, in spoken phrases.
+                .task(id: store.all.map(\.id)) { FilmToolsShortcuts.updateAppShortcutParameters() }
         }
     }
 }
@@ -21,6 +23,8 @@ enum StorageKey {
     static let selectedFilmID = "selectedFilmID"
     /// Also written by the Meter tab when it hands off a long exposure.
     static let meteredInput = "meteredInput"
+    /// Shared by the Meter and Reciprocity tabs.
+    static let filters = "filters"
 }
 
 private struct RootView: View {

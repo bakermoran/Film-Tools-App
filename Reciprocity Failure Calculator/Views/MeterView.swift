@@ -6,6 +6,7 @@ struct MeterView: View {
     @AppStorage(StorageKey.selectedFilmID) private var selectedFilmID = ""
     @AppStorage(StorageKey.meteredInput) private var reciprocityInput = ""
     @AppStorage(StorageKey.selectedTab) private var tab = AppTab.reciprocity
+    @AppStorage(StorageKey.filters) private var filters = FilterStack()
     @AppStorage("meter.mode") private var mode = MeterMode.spot
     @AppStorage("meter.priority") private var priority = MeterPriority.aperture
     @AppStorage("meter.iso") private var iso = 400
@@ -43,8 +44,10 @@ struct MeterView: View {
                 notesSection
                 settingsSection
                 if let ev100 {
-                    Section("Equivalent exposures at ISO \(iso)") {
-                        PairsTable(ev: LightMeter.ev(ev100, iso: Double(iso)),
+                    Section(filters.isEmpty
+                            ? "Equivalent exposures at ISO \(iso)"
+                            : "Equivalent exposures at ISO \(iso) with filters") {
+                        PairsTable(ev: LightMeter.ev(ev100, iso: Double(iso)) - filters.stops,
                                    highlight: priority == .aperture ? apertureThirds : nil)
                     }
                 }
@@ -115,7 +118,7 @@ struct MeterView: View {
                             .allowsHitTesting(false)
                     }
                     if let holdCountdown {
-                        Text("\(holdCountdown)")
+                        Text(verbatim: "\(holdCountdown)")
                             .font(.system(size: 96, weight: .bold, design: .rounded))
                             .foregroundStyle(.white)
                             .shadow(radius: 8)
@@ -239,30 +242,35 @@ struct MeterView: View {
     private struct Result {
         var value: String
         var detail: String
-        /// Set when the answer is a time of 1 s or longer, for the reciprocity handoff.
+        /// The metered time without filters, set when the time through them is 1 s or longer.
+        /// The Reciprocity tab adds the filters itself.
         var longExposure: Double?
         var warnings: [LocalizedStringKey]
     }
 
     private var result: Result? {
         guard let ev100, let reading else { return nil }
-        let ev = LightMeter.ev(ev100, iso: Double(iso))
+        let unfiltered = LightMeter.ev(ev100, iso: Double(iso))
+        let ev = unfiltered - filters.stops
+        let filterNote = filters.isEmpty ? "" : " · " + FilterStack.stopsLabel(filters.stops)
         var warnings: [LocalizedStringKey] = []
         var result: Result
 
         switch priority {
         case .aperture:
-            let seconds = LightMeter.seconds(ev: ev, fNumber: Aperture.fNumber(apertureThirds))
+            let fNumber = Aperture.fNumber(apertureThirds)
+            let seconds = LightMeter.seconds(ev: ev, fNumber: fNumber)
             result = Result(value: MeterFormat.shutter(seconds),
-                            detail: "\(Aperture.label(apertureThirds)) · ISO \(iso) · \(MeterFormat.ev(ev100))",
-                            longExposure: seconds >= 1 ? seconds : nil, warnings: [])
+                            detail: "\(Aperture.label(apertureThirds)) · ISO \(iso) · \(MeterFormat.ev(ev100))" + filterNote,
+                            longExposure: seconds >= 1 ? LightMeter.seconds(ev: unfiltered, fNumber: fNumber) : nil,
+                            warnings: [])
             if seconds < Shutter.seconds(Shutter.fastest) * 0.9 {
                 warnings.append("Faster than 1/8000. Stop down, use slower film, or add an ND filter.")
             }
         case .shutter:
             let thirds = Aperture.nearest(to: LightMeter.fNumber(ev: ev, seconds: Shutter.seconds(shutterThirds)))
             result = Result(value: Aperture.label(thirds),
-                            detail: "\(Shutter.label(shutterThirds)) · ISO \(iso) · \(MeterFormat.ev(ev100))",
+                            detail: "\(Shutter.label(shutterThirds)) · ISO \(iso) · \(MeterFormat.ev(ev100))" + filterNote,
                             longExposure: nil, warnings: [])
             if thirds < Aperture.widest {
                 warnings.append("Wider than most lenses open. Use a slower shutter or faster film.")
@@ -312,6 +320,7 @@ struct MeterView: View {
             if let film, let filmISO = film.iso, filmISO != iso {
                 Button("Use \(film.name) at ISO \(filmISO)") { iso = filmISO }
             }
+            FiltersRow(filters: $filters)
             Picker("Priority", selection: $priority) {
                 ForEach(MeterPriority.allCases) { Text($0.label).tag($0) }
             }
@@ -420,7 +429,7 @@ private struct MeterCalibrationView: View {
         Stepper(value: value, in: -9...9) {
             LabeledContent(title, value: value.wrappedValue == 0
                            ? String(localized: "None")
-                           : MeterFormat.thirds(Double(value.wrappedValue) / 3, signed: true) + " EV")
+                           : String(localized: "\(MeterFormat.thirds(Double(value.wrappedValue) / 3, signed: true)) EV"))
                 .monospacedDigit()
         }
     }

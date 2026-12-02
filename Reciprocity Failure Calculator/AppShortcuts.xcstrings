@@ -1,0 +1,55 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "${applicationName} reciprocity" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Réciprocité ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Correct for reciprocity in ${applicationName}" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Corriger la réciprocité dans ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Reciprocity for ${film} in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Reciprocity for ${film} in ${applicationName}",
+              "Correct for reciprocity in ${applicationName}",
+              "${applicationName} reciprocity"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Réciprocité pour ${film} dans ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
