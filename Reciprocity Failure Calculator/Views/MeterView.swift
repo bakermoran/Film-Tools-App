@@ -1,22 +1,17 @@
-//
-//  MeterView.swift
-//  Reciprocity Failure Calculator
-//
-
 import SwiftUI
 
 struct MeterView: View {
     @Environment(FilmStore.self) private var store
     @Environment(\.openURL) private var openURL
-    @AppStorage("selectedFilmID") private var selectedFilmID = ""
-    @AppStorage("meteredInput") private var reciprocityInput = ""
-    @AppStorage("selectedTab") private var tab = "reciprocity"
+    @AppStorage(StorageKey.selectedFilmID) private var selectedFilmID = ""
+    @AppStorage(StorageKey.meteredInput) private var reciprocityInput = ""
+    @AppStorage(StorageKey.selectedTab) private var tab = AppTab.reciprocity
     @AppStorage("meter.mode") private var mode = MeterMode.spot
     @AppStorage("meter.priority") private var priority = MeterPriority.aperture
     @AppStorage("meter.iso") private var iso = 400
     @AppStorage("meter.aperture") private var apertureThirds = 18
     @AppStorage("meter.shutter") private var shutterThirds = 21
-    /// Calibration offsets, in thirds of a stop.
+    /// In thirds of a stop.
     @AppStorage("meter.calibration.spot") private var spotCalibration = 0
     @AppStorage("meter.calibration.incident") private var incidentCalibration = 0
 
@@ -28,10 +23,9 @@ struct MeterView: View {
     @State private var zoom = 1.0
     @State private var showingCalibration = false
 
-    private var film: Film? { store.film(id: selectedFilmID) ?? store.all.first }
+    private var film: Film? { store.selectedFilm(id: selectedFilmID) }
     private var calibration: Double { Double(mode == .spot ? spotCalibration : incidentCalibration) / 3 }
     private var reading: MeterReading? { held ?? camera.reading }
-    /// Calibrated scene brightness at ISO 100.
     private var ev100: Double? { reading.map { $0.ev100 + calibration } }
 
     var body: some View {
@@ -94,8 +88,6 @@ struct MeterView: View {
         }
     }
 
-    // MARK: Preview
-
     @ViewBuilder private var preview: some View {
         switch camera.status {
         case .denied:
@@ -145,7 +137,6 @@ struct MeterView: View {
         }
     }
 
-    /// The answer, laid over the top of the camera image.
     private var readingCard: some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 2) {
@@ -183,7 +174,7 @@ struct MeterView: View {
             if mode == .spot {
                 HStack(spacing: 4) {
                     ForEach(LightMeterCamera.zoomLevels, id: \.self) { level in
-                        Button(String(format: "%g×", level)) {
+                        Button(level.formattedDecimal() + "×") {
                             zoom = level
                             camera.setZoom(level)
                         }
@@ -245,8 +236,6 @@ struct MeterView: View {
         holdCountdown = nil
     }
 
-    // MARK: Result
-
     private struct Result {
         var value: String
         var detail: String
@@ -275,9 +264,9 @@ struct MeterView: View {
             result = Result(value: Aperture.label(thirds),
                             detail: "\(Shutter.label(shutterThirds)) · ISO \(iso) · \(MeterFormat.ev(ev100))",
                             longExposure: nil, warnings: [])
-            if thirds < Aperture.choices.first! {
+            if thirds < Aperture.widest {
                 warnings.append("Wider than most lenses open. Use a slower shutter or faster film.")
-            } else if thirds > Aperture.choices.last! {
+            } else if thirds > Aperture.narrowest {
                 warnings.append("Smaller than most lenses stop down. Use a faster shutter or an ND filter.")
             }
         }
@@ -295,15 +284,14 @@ struct MeterView: View {
         return result
     }
 
-    /// Warnings and the reciprocity handoff, when there are any.
     @ViewBuilder private var notesSection: some View {
         if let result, !result.warnings.isEmpty || result.longExposure != nil {
             Section {
-                ForEach(result.warnings.indices, id: \.self) { warning(result.warnings[$0]) }
+                ForEach(result.warnings.indices, id: \.self) { WarningLabel(result.warnings[$0]) }
                 if let seconds = result.longExposure {
                     Button {
                         reciprocityInput = MeterFormat.reciprocityInput(seconds)
-                        tab = "reciprocity"
+                        tab = .reciprocity
                     } label: {
                         Label("Correct for reciprocity failure", systemImage: "hourglass")
                     }
@@ -311,8 +299,6 @@ struct MeterView: View {
             }
         }
     }
-
-    // MARK: Settings
 
     private var isoChoices: [Int] {
         Set(LightMeter.isoChoices + [iso] + (film?.iso.map { [$0] } ?? [])).sorted()
@@ -343,8 +329,6 @@ struct MeterView: View {
         }
     }
 }
-
-// MARK: - Pieces
 
 private struct Reticle: View {
     var body: some View {
@@ -384,8 +368,6 @@ private struct PairsTable: View {
         .padding(.vertical, 4)
     }
 }
-
-// MARK: - Calibration
 
 private struct MeterCalibrationView: View {
     let mode: MeterMode

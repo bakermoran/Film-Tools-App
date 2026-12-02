@@ -1,10 +1,4 @@
-//
-//  Flash.swift
-//  Reciprocity Failure Calculator
-//
-//  Guide number math for manual flash: GN = distance × f-number.
-//  Doubling ISO or flash power multiplies GN by √2.
-//
+// Guide number math for manual flash: GN = distance × f-number.
 
 import Foundation
 
@@ -13,37 +7,15 @@ enum DistanceUnit: String, CaseIterable, Identifiable {
     case feet = "ft"
 
     var id: String { rawValue }
-}
 
-// MARK: - Stops
-
-/// Apertures counted in thirds of a stop from f/1, so 18 is f/8 and 24 is f/16.
-enum Aperture {
-    /// Lens markings for each third stop, indexed by thirds from f/1.
-    private static let nominal: [Double] = [
-        1, 1.1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5, 5.6, 6.3, 7.1,
-        8, 9, 10, 11, 13, 14, 16, 18, 20, 22, 25, 29, 32, 36, 40, 45, 51, 57, 64,
-    ]
-
-    /// The choices offered in pickers: f/1.4 to f/45.
-    static let choices = Array(3...33)
-    /// f/22, the smallest aperture most lenses have.
-    static let smallestCommon = 27
-
-    /// The precise f-number (f/5.6 is really 5.657).
-    static func fNumber(_ thirds: Int) -> Double { pow(2, Double(thirds) / 6) }
-
-    static func nearest(to fNumber: Double) -> Int { Int((6 * log2(fNumber)).rounded()) }
-
-    static func label(_ thirds: Int) -> String {
-        let value = nominal.indices.contains(thirds) ? nominal[thirds] : (fNumber(thirds) * 10).rounded() / 10
-        return "f/" + String(format: "%g", value)
+    /// The unit from the device's region settings. Only the US system maps to feet.
+    static var preferred: DistanceUnit {
+        Locale.current.measurementSystem == .us ? .feet : .meters
     }
 }
 
 /// Flash power counted in thirds of a stop below full, so 0 is 1/1 and -6 is 1/4.
 enum FlashPower {
-    /// `1/1`, `1/4`, `1/8 +⅔` (the way most flashes show third steps).
     static func label(_ thirds: Int) -> String {
         let full = Int((Double(thirds) / 3).rounded(.down))
         let extra = thirds - full * 3
@@ -51,23 +23,17 @@ enum FlashPower {
         return base + ["", " +⅓", " +⅔"][extra]
     }
 
-    /// Settings from full power down to `lowest`.
     static func levels(lowest: Int, thirdSteps: Bool) -> [Int] {
         Array(stride(from: 0, through: lowest, by: thirdSteps ? -1 : -3))
     }
 
-    /// Lowest-power options a flash might have, in thirds.
     static let lowestChoices = [-12, -15, -18, -21, -24]
 }
-
-// MARK: - Flash
 
 enum PowerResult: Equatable {
     /// `offBy` is how far the setting is from the exact answer, in stops. Positive means brighter.
     case setting(thirds: Int, offBy: Double)
-    /// Needs this many stops more than full power.
     case beyondFull(stops: Double)
-    /// Needs this many stops less than the lowest setting.
     case belowLowest(stops: Double)
 }
 
@@ -95,13 +61,11 @@ struct FlashSetup: Equatable {
     }
 
     /// Exact power in stops below full (0 = full) to light a subject at `distance`.
-    /// `exposure` offsets the result in stops, e.g. -1.7 for fill flash.
     func exactPower(iso: Double, fNumber: Double, distance: Double, exposure: Double = 0) -> Double {
         let needed = distance * fNumber * pow(2, exposure / 2)
         return 2 * log2(needed / guideNumber(iso: iso))
     }
 
-    /// The nearest power setting the flash can actually make.
     func power(iso: Double, fNumber: Double, distance: Double, exposure: Double = 0) -> PowerResult {
         let exact = exactPower(iso: iso, fNumber: fNumber, distance: distance, exposure: exposure)
         let step = thirdSteps ? 1 : 3
@@ -111,14 +75,11 @@ struct FlashSetup: Equatable {
         return .setting(thirds: thirds, offBy: Double(thirds) / 3 - exact)
     }
 
-    /// Closest (lowest power) and farthest (full power) subject distances that can be lit.
     func reach(iso: Double, fNumber: Double, exposure: Double = 0) -> (near: Double, far: Double) {
         let scale = fNumber * pow(2, exposure / 2)
         return (guideNumber(iso: iso, powerThirds: lowestThirds) / scale, guideNumber(iso: iso) / scale)
     }
 }
-
-// MARK: - Fill flash
 
 enum FillLevel: Int, CaseIterable, Identifiable {
     case balanced = 0
@@ -173,9 +134,8 @@ struct DaylightCondition: Identifiable {
 
     static let syncSpeeds = [30, 50, 60, 90, 125, 200, 250, 500]
 
-    /// The daylight exposure to use with flash. Shoots at the sync speed so the aperture is as wide
-    /// as it can be (which needs the least flash power), but slows the shutter if that would mean
-    /// opening wider than f/2.8.
+    /// Shoots at the sync speed for the widest aperture (least flash power), slowing the shutter
+    /// rather than opening wider than f/2.8.
     func exposure(iso: Double, syncDenominator: Int) -> AmbientExposure {
         Self.exposure(sunny16Thirds: sunny16Thirds, iso: iso, syncDenominator: syncDenominator)
     }
@@ -195,18 +155,11 @@ struct DaylightCondition: Identifiable {
 enum FlashFormat {
     static func number(_ value: Double) -> String {
         guard value.isFinite else { return "—" }
-        return value < 10 ? String(format: "%.1f", value) : String(format: "%.0f", value)
+        return value.formattedDecimal(value < 10 ? 1...1 : 0...0)
     }
 
     static func distance(_ value: Double, _ unit: DistanceUnit) -> String {
         "\(number(value)) \(unit.rawValue)"
-    }
-
-    /// `0.3 stops`, `1 stop`
-    static func stops(_ stops: Double) -> String {
-        let rounded = (abs(stops) * 10).rounded() / 10
-        let text = rounded == rounded.rounded() ? String(Int(rounded)) : String(format: "%.1f", rounded)
-        return rounded == 1 ? String(localized: "\(text) stop") : String(localized: "\(text) stops")
     }
 
     static func parse(_ input: String) -> Double? {

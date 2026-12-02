@@ -1,12 +1,12 @@
-//
-//  FilmStore.swift
-//  Reciprocity Failure Calculator
-//
-
 import Foundation
 import Observation
 
-/// Bundled films from `data.json` plus films the user added, which are saved to disk.
+struct FilmGroup: Identifiable {
+    let brand: String
+    let films: [Film]
+    var id: String { brand }
+}
+
 @Observable
 final class FilmStore {
     private(set) var bundled: [Film] = []
@@ -26,7 +26,6 @@ final class FilmStore {
         } catch {
             loadError = String(localized: "Couldn't read the film database: \(error.localizedDescription)")
         }
-        // A missing file just means no custom films yet.
         if let data = try? Data(contentsOf: customURL),
            let films = try? JSONDecoder().decode([Film].self, from: data) {
             custom = films.map { var f = $0; f.isCustom = true; return f }
@@ -42,14 +41,15 @@ final class FilmStore {
 
     func film(id: String) -> Film? { all.first { $0.id == id } }
 
-    /// Brands with their films, both sorted alphabetically.
-    func grouped(matching query: String = "") -> [(brand: String, films: [Film])] {
+    func selectedFilm(id: String) -> Film? { film(id: id) ?? all.first }
+
+    func grouped(matching query: String = "") -> [FilmGroup] {
         let q = query.trimmingCharacters(in: .whitespaces)
         let matches = q.isEmpty ? all : all.filter {
             $0.name.localizedCaseInsensitiveContains(q) || $0.iso.map { String($0) == q } == true
         }
         return Dictionary(grouping: matches, by: \.brand)
-            .map { (brand: $0.key, films: $0.value.sorted { $0.stock.localizedStandardCompare($1.stock) == .orderedAscending }) }
+            .map { FilmGroup(brand: $0.key, films: $0.value.sorted { $0.stock.localizedStandardCompare($1.stock) == .orderedAscending }) }
             .sorted { $0.brand.localizedCaseInsensitiveCompare($1.brand) == .orderedAscending }
     }
 

@@ -1,10 +1,3 @@
-//
-//  Reciprocity_Failure_CalculatorTests.swift
-//  Reciprocity Failure CalculatorTests
-//
-//  Created by Baker Moran on 2/10/25.
-//
-
 import Foundation
 import Testing
 @testable import Reciprocity_Failure_Calculator
@@ -69,7 +62,6 @@ struct TableModelTests {
     @Test func extrapolatesPastLastPoint() {
         #expect(!table.isExtrapolated(100))
         #expect(table.isExtrapolated(200))
-        // Continues the last segment's slope, so it keeps growing.
         #expect(table.correctedTime(forMetered: 200) > 1200)
         #expect(table.result(forMetered: 200).isExtrapolated)
     }
@@ -99,7 +91,7 @@ struct ExposureParsingTests {
 struct ExposureFormattingTests {
     @Test(arguments: [
         (0.004, "1/250 s"), (0.5, "1/2 s"), (0.7, "0.7 s"), (2, "2 s"), (2.5, "2.5 s"),
-        (19.95, "20 s"), (134, "2m 14s"), (3800, "1h 03m 20s"),
+        (19.95, "20 s"), (60, "1m"), (134, "2m 14s"), (3800, "1h 3m 20s"),
     ])
     func durations(seconds: Double, expected: String) {
         #expect(ExposureFormat.string(fromSeconds: seconds) == expected)
@@ -111,11 +103,34 @@ struct ExposureFormattingTests {
         #expect(ExposureFormat.clock(fromSeconds: 3729) == "1:02:09")
     }
 
+    @Test func extraStops() {
+        #expect(ExposureFormat.extraStops(0) == "no change")
+        #expect(ExposureFormat.extraStops(1) == "+1 stop")
+        #expect(ExposureFormat.extraStops(1.33) == "+1.3 stops")
+        #expect(ExposureFormat.extraStops(2) == "+2 stops")
+    }
+
     @Test func stops() {
-        #expect(ExposureFormat.stops(0) == "no change")
-        #expect(ExposureFormat.stops(1) == "+1 stop")
-        #expect(ExposureFormat.stops(1.33) == "+1.3 stops")
-        #expect(ExposureFormat.stops(2) == "+2 stops")
+        #expect(ExposureFormat.stops(0.33) == "0.3 stops")
+        #expect(ExposureFormat.stops(-1) == "1 stop")
+    }
+
+    @Test func decimalsFollowLocale() {
+        #expect(2.5.formattedDecimal() == 2.5.formatted(.number.precision(.fractionLength(0...1))))
+        #expect(1250.0.formattedDecimal() == "1250")
+        #expect(Shutter.label(31) == "1/1250")
+    }
+
+    @Test(arguments: [1.25, 7.0, 42.0, 125.0, 600.0])
+    func meterHandoffParsesBack(seconds: Double) throws {
+        let text = MeterFormat.reciprocityInput(seconds)
+        let parsed = try #require(ExposureFormat.parse(text))
+        #expect(abs(parsed - seconds) <= 0.05 + 1e-9, "\(text)")
+    }
+
+    @Test func meterHandoffRoundsHalfUp() {
+        #expect(MeterFormat.reciprocityInput(1.25) == 1.3.formattedDecimal())
+        #expect(MeterFormat.reciprocityInput(125) == "2m05s")
     }
 }
 
@@ -293,7 +308,6 @@ struct DaylightTests {
         let e = shade.exposure(iso: 25, syncDenominator: 125)
         #expect(e.shutterDenominator == 30)
         #expect(e.apertureThirds == 11)
-        // Bright enough already: stays at sync.
         #expect(shade.exposure(iso: 400, syncDenominator: 125).shutterDenominator == 125)
     }
 }
@@ -302,8 +316,6 @@ struct FlashFormatTests {
     @Test func formats() {
         #expect(FlashFormat.distance(4.5, .meters) == "4.5 m")
         #expect(FlashFormat.distance(12.4, .feet) == "12 ft")
-        #expect(FlashFormat.stops(0.33) == "0.3 stops")
-        #expect(FlashFormat.stops(-1) == "1 stop")
         #expect(FlashFormat.parse("3,5") == 3.5)
         #expect(FlashFormat.parse("0") == nil)
     }

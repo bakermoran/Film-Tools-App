@@ -1,14 +1,7 @@
-//
-//  ExposureTimerView.swift
-//  Reciprocity Failure Calculator
-//
-
 import AudioToolbox
 import SwiftUI
 import UserNotifications
 
-/// Countdown for a long exposure. Keeps the screen awake while running and schedules a
-/// local notification so the end is announced even if the app is in the background.
 struct ExposureTimerView: View {
     let duration: Double
     let filmName: String
@@ -45,9 +38,16 @@ struct ExposureTimerView: View {
                     controls
                 }
                 .padding()
-                .onChange(of: remaining <= 0) { _, done in
-                    if done, endDate != nil { finish() }
+            }
+            // Restarts whenever the timer starts, pauses or resets; cancelled tasks never finish.
+            .task(id: endDate) {
+                guard let endDate else { return }
+                do {
+                    try await Task.sleep(for: .seconds(max(0, endDate.timeIntervalSinceNow)))
+                } catch {
+                    return
                 }
+                finish()
             }
             .navigationTitle(filmName)
             .navigationBarTitleDisplayMode(.inline)

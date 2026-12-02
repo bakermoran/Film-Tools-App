@@ -1,18 +1,11 @@
-//
-//  AddFilmView.swift
-//  Reciprocity Failure Calculator
-//
-
 import SwiftUI
 
-/// Form for adding a film that isn't in the bundled database.
 struct AddFilmView: View {
-    enum Kind: String, CaseIterable, Identifiable {
-        case power = "Formula"
-        case table = "Table"
+    enum Kind: CaseIterable, Identifiable {
+        case power, table
         var id: Self { self }
 
-        var label: LocalizedStringKey {
+        var label: LocalizedStringResource {
             switch self {
             case .power: "Formula"
             case .table: "Table"
@@ -103,8 +96,8 @@ struct AddFilmView: View {
                     Button("Save", action: save).disabled(builtFilm == nil)
                 }
             }
-            .alert("Couldn't save", isPresented: .constant(saveError != nil)) {
-                Button("OK") { saveError = nil }
+            .alert("Couldn't save", isPresented: $saveError.isPresent) {
+                Button("OK") {}
             } message: {
                 Text(saveError ?? "")
             }
@@ -130,7 +123,6 @@ struct AddFilmView: View {
             for case let (m?, c?) in parsed where c >= m { result.append(TablePoint(metered: m, corrected: c)) }
             guard result.count == parsed.count else { return nil }
             result.sort { $0.metered < $1.metered }
-            // Metered times must be distinct, and corrected times must not go down.
             for (a, b) in zip(result, result.dropFirst()) where a.metered == b.metered || b.corrected < a.corrected {
                 return nil
             }

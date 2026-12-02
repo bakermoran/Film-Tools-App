@@ -1,12 +1,5 @@
-//
-//  LightMeterCamera.swift
-//  Reciprocity Failure Calculator
-//
-//  Reads scene brightness from the camera's auto exposure. The camera picks a shutter
-//  time and ISO that render the metered area as a mid-tone; with the lens aperture that
-//  gives the EV. When the camera runs out of range, `exposureTargetOffset` says how many
-//  stops off the image is, which extends the reading a few stops into the dark.
-//
+// Reads EV back from the shutter and ISO the camera's auto exposure picks. Past the edge of
+// its range, `exposureTargetOffset` extends the reading a few stops into the dark.
 
 @preconcurrency import AVFoundation
 import Observation
@@ -14,11 +7,10 @@ import Observation
 struct MeterReading: Equatable {
     enum Quality {
         case good
-        /// At the edge of the camera's range. Usable but less reliable.
         case estimate
-        /// Darker than the camera can measure. The light is at most `ev100`.
+        /// `ev100` is an upper bound.
         case tooDark
-        /// Brighter than the camera can measure. The light is at least `ev100`.
+        /// `ev100` is a lower bound.
         case tooBright
     }
 
@@ -118,8 +110,6 @@ final class LightMeterCamera {
         }
     }
 
-    // MARK: Private
-
     private func configure(_ device: AVCaptureDevice) {
         withLock(device) { device in
             device.videoZoomFactor = 1
@@ -166,7 +156,6 @@ final class LightMeterCamera {
         // that many stops darker than the settings alone suggest.
         let raw = LightMeter.ev100(fNumber: aperture, seconds: seconds, iso: iso) + offset
 
-        // Smooth out frame-to-frame jitter, but jump straight to big changes.
         if let previous = smoothed, abs(raw - previous) < 1 {
             smoothed = previous + (raw - previous) * 0.25
         } else {

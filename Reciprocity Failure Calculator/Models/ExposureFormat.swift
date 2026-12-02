@@ -1,16 +1,10 @@
-//
-//  ExposureFormat.swift
-//  Reciprocity Failure Calculator
-//
-
 import Foundation
 
 enum ExposureFormat {
-    /// Parses the ways people write shutter times, returning seconds.
-    /// Accepts `30`, `0.5`, `1/4`, `30s`, `2m`, `2m30s`, `1h5m`, `1:30`, `1:02:30`.
+    /// Returns seconds. Accepts `30`, `0.5`, `1/4`, `30s`, `2m`, `2m30s`, `1h5m`, `1:30`, `1:02:30`.
     static func parse(_ input: String) -> Double? {
-        let text = input.trimmingCharacters(in: .whitespaces).lowercased()
-            .replacingOccurrences(of: " ", with: "")
+        let text = input.lowercased()
+            .filter { !$0.isWhitespace }
             .replacingOccurrences(of: ",", with: ".")
         guard !text.isEmpty else { return nil }
 
@@ -36,14 +30,12 @@ enum ExposureFormat {
         return n / d
     }
 
-    /// `m:ss` or `h:mm:ss`
     private static func parseClock(_ text: String) -> Double? {
         let parts = text.split(separator: ":", omittingEmptySubsequences: false).map { Double($0) }
         guard (2...3).contains(parts.count), parts.allSatisfy({ $0 != nil }) else { return nil }
         return parts.reduce(0) { $0 * 60 + $1! }
     }
 
-    /// e.g. `1h5m`, `2m30s`, `45s`
     private static func parseUnits(_ text: String) -> Double? {
         var total = 0.0
         var number = ""
@@ -68,7 +60,6 @@ enum ExposureFormat {
         return total
     }
 
-    /// Short human-readable duration: `1/250 s`, `0.7 s`, `12 s`, `2m 14s`, `1h 03m 20s`.
     static func string(fromSeconds seconds: Double) -> String {
         guard seconds.isFinite, seconds > 0 else { return "—" }
 
@@ -78,32 +69,40 @@ enum ExposureFormat {
             if denominator >= 2, abs(1 / denominator - seconds) / seconds < 0.02 {
                 return "1/\(Int(denominator)) s"
             }
-            return String(format: "%.1f s", seconds)
+            return seconds.formattedDecimal(1...1) + " s"
         }
-        if seconds < 10 {
-            let text = String(format: "%.1f", seconds)
-            return (text.hasSuffix(".0") ? String(text.dropLast(2)) : text) + " s"
-        }
+        if seconds < 10 { return seconds.formattedDecimal() + " s" }
 
         let total = Int(seconds.rounded())
         if total < 60 { return "\(total) s" }
-        let h = total / 3600, m = (total % 3600) / 60, s = total % 60
-        if h > 0 { return String(format: "%dh %02dm %02ds", h, m, s) }
-        return String(format: "%dm %02ds", m, s)
+        return Duration.seconds(total)
+            .formatted(.units(allowed: [.hours, .minutes, .seconds], width: .narrow))
     }
 
-    /// Countdown display: `0:42`, `12:05`, `1:02:09`.
     static func clock(fromSeconds seconds: Double) -> String {
         let total = max(0, Int(seconds.rounded(.up)))
-        let h = total / 3600, m = (total % 3600) / 60, s = total % 60
-        return h > 0 ? String(format: "%d:%02d:%02d", h, m, s) : String(format: "%d:%02d", m, s)
+        return Duration.seconds(total)
+            .formatted(.time(pattern: total >= 3600 ? .hourMinuteSecond : .minuteSecond))
     }
 
-    /// `+1.3 stops`, `+1 stop`, `no change`
     static func stops(_ stops: Double) -> String {
-        let rounded = (stops * 10).rounded() / 10
+        let rounded = roundedStops(abs(stops))
+        let text = rounded.formattedDecimal()
+        return rounded == 1 ? String(localized: "\(text) stop") : String(localized: "\(text) stops")
+    }
+
+    static func extraStops(_ stops: Double) -> String {
+        let rounded = roundedStops(stops)
         if rounded <= 0 { return String(localized: "no change") }
-        let number = rounded == rounded.rounded() ? String(Int(rounded)) : String(format: "%.1f", rounded)
-        return rounded == 1 ? String(localized: "+\(number) stop") : String(localized: "+\(number) stops")
+        let text = rounded.formattedDecimal()
+        return rounded == 1 ? String(localized: "+\(text) stop") : String(localized: "+\(text) stops")
+    }
+
+    private static func roundedStops(_ stops: Double) -> Double { (stops * 10).rounded() / 10 }
+}
+
+extension Double {
+    func formattedDecimal(_ fractionDigits: ClosedRange<Int> = 0...1) -> String {
+        formatted(.number.precision(.fractionLength(fractionDigits)).grouping(.never))
     }
 }

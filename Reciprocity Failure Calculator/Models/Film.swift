@@ -1,8 +1,3 @@
-//
-//  Film.swift
-//  Reciprocity Failure Calculator
-//
-
 import Foundation
 
 enum FilmType: String, Codable, CaseIterable, Identifiable {
@@ -12,23 +7,20 @@ enum FilmType: String, Codable, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var label: String {
+    var label: LocalizedStringResource {
         switch self {
-        case .blackAndWhite: String(localized: "Black & White")
-        case .colorNegative: String(localized: "Color Negative")
-        case .slide: String(localized: "Slide")
+        case .blackAndWhite: "Black & White"
+        case .colorNegative: "Color Negative"
+        case .slide: "Slide"
         }
     }
 }
 
-/// A manufacturer data point: a metered exposure and the exposure it should become.
-/// Times are in seconds.
 struct TablePoint: Codable, Hashable {
     var metered: Double
     var corrected: Double
 }
 
-/// How a film's reciprocity failure is described.
 enum ReciprocityModel: Hashable {
     /// `corrected = metered ^ exponent` for metered times above `threshold` seconds (Ilford style).
     case power(exponent: Double, threshold: Double)
@@ -46,7 +38,7 @@ struct Film: Identifiable, Hashable {
     var model: ReciprocityModel
     var notes: String?
     var source: URL?
-    /// True for films the user added. Not stored in JSON; set by `FilmStore`.
+    /// Not stored in JSON; set by `FilmStore`.
     var isCustom = false
 
     var id: String { "\(brand)|\(stock)" }
@@ -54,7 +46,6 @@ struct Film: Identifiable, Hashable {
 }
 
 // The JSON keeps the original flat shape (`factor` / `starts_at`) so existing data still loads.
-// A film has either `factor` or `table`.
 extension Film: Codable {
     private enum CodingKeys: String, CodingKey {
         case brand, stock, iso, type, factor, table, notes, source

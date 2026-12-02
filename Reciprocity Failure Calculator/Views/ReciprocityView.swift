@@ -1,20 +1,13 @@
-//
-//  ContentView.swift
-//  Reciprocity Failure Calculator
-//
-//  Created by Baker Moran on 2/10/25.
-//
-
 import SwiftUI
 
-struct ContentView: View {
+struct ReciprocityView: View {
     @Environment(FilmStore.self) private var store
-    @AppStorage("selectedFilmID") private var selectedFilmID = ""
-    @AppStorage("meteredInput") private var meteredInput = ""
+    @AppStorage(StorageKey.selectedFilmID) private var selectedFilmID = ""
+    @AppStorage(StorageKey.meteredInput) private var meteredInput = ""
     @State private var timerSeconds: TimerDuration?
     @FocusState private var inputFocused: Bool
 
-    private var film: Film? { store.film(id: selectedFilmID) ?? store.all.first }
+    private var film: Film? { store.selectedFilm(id: selectedFilmID) }
     private var metered: Double? { ExposureFormat.parse(meteredInput) }
 
     var body: some View {
@@ -44,7 +37,9 @@ struct ContentView: View {
                         .focused($inputFocused)
                         .submitLabel(.done)
                         .font(.title3.monospacedDigit())
-                    presetRow
+                    PresetRow(presets: ["1", "2", "4", "8", "15", "30", "1m", "2m", "4m", "8m"], text: $meteredInput) {
+                        $0.hasSuffix("m") ? $0 : $0 + "s"
+                    }
                 } header: {
                     Text("Metered exposure")
                 } footer: {
@@ -81,27 +76,12 @@ struct ContentView: View {
             }
         }
     }
-
-    private var presetRow: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack {
-                ForEach(["1", "2", "4", "8", "15", "30", "1m", "2m", "4m", "8m"], id: \.self) { preset in
-                    Button(preset.hasSuffix("m") ? preset : preset + "s") { meteredInput = preset }
-                        .buttonStyle(.bordered)
-                        .tint(meteredInput == preset ? .accentColor : .secondary)
-                }
-            }
-        }
-        .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
-    }
 }
 
 struct TimerDuration: Identifiable {
     let seconds: Double
     var id: Double { seconds }
 }
-
-// MARK: - Result
 
 private struct ResultSection: View {
     let film: Film
@@ -110,23 +90,13 @@ private struct ResultSection: View {
 
     var body: some View {
         Section("Corrected exposure") {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(ExposureFormat.string(fromSeconds: result.corrected))
-                    .font(.system(size: 44, weight: .semibold, design: .rounded).monospacedDigit())
-                    .contentTransition(.numericText())
-                    .animation(.default, value: result.corrected)
-                Text(result.needsCorrection
-                     ? "\(ExposureFormat.stops(result.extraStops)) over the metered \(ExposureFormat.string(fromSeconds: result.metered))"
-                     : "No correction needed below \(ExposureFormat.string(fromSeconds: film.model.correctionStartsAt))")
-                    .foregroundStyle(.secondary)
-            }
-            .padding(.vertical, 4)
+            ResultText(ExposureFormat.string(fromSeconds: result.corrected),
+                       detail: result.needsCorrection
+                       ? "\(ExposureFormat.extraStops(result.extraStops)) over the metered \(ExposureFormat.string(fromSeconds: result.metered))"
+                       : "No correction needed below \(ExposureFormat.string(fromSeconds: film.model.correctionStartsAt))")
 
             if result.isExtrapolated {
-                Label("Beyond the manufacturer's data. This is an estimate, so bracket your exposures.",
-                      systemImage: "exclamationmark.triangle")
-                    .font(.footnote)
-                    .foregroundStyle(.orange)
+                WarningLabel("Beyond the manufacturer's data. This is an estimate, so bracket your exposures.")
             }
 
             if result.corrected >= 1 {
@@ -139,8 +109,6 @@ private struct ResultSection: View {
         }
     }
 }
-
-// MARK: - Reference table
 
 private struct ReferenceTable: View {
     let model: ReciprocityModel
@@ -159,7 +127,7 @@ private struct ReferenceTable: View {
                     Text(ExposureFormat.string(fromSeconds: t))
                     Text(ExposureFormat.string(fromSeconds: r.corrected))
                         .foregroundStyle(r.isExtrapolated ? .orange : .primary)
-                    Text(r.needsCorrection ? ExposureFormat.stops(r.extraStops) : "—")
+                    Text(r.needsCorrection ? ExposureFormat.extraStops(r.extraStops) : "—")
                         .foregroundStyle(.secondary)
                 }
                 .font(.subheadline.monospacedDigit())
@@ -169,15 +137,13 @@ private struct ReferenceTable: View {
     }
 }
 
-// MARK: - Film details
-
 private struct FilmDetailsSection: View {
     let film: Film
 
     var body: some View {
         Section("About \(film.name)") {
             if let type = film.type {
-                LabeledContent("Type", value: type.label)
+                LabeledContent("Type", value: String(localized: type.label))
             }
             if let iso = film.iso {
                 LabeledContent("ISO", value: "\(iso)")
@@ -202,24 +168,7 @@ private struct FilmDetailsSection: View {
     }
 }
 
-struct FilmRow: View {
-    let film: Film
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(film.name)
-            HStack(spacing: 6) {
-                if let iso = film.iso { Text("ISO \(iso)") }
-                if let type = film.type { Text(type.label) }
-                if film.isCustom { Text("Custom") }
-            }
-            .font(.caption)
-            .foregroundStyle(.secondary)
-        }
-    }
-}
-
 #Preview {
-    ContentView()
+    ReciprocityView()
         .environment(FilmStore())
 }

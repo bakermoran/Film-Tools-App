@@ -1,8 +1,3 @@
-//
-//  FilmPickerView.swift
-//  Reciprocity Failure Calculator
-//
-
 import SwiftUI
 
 struct FilmPickerView: View {
@@ -14,8 +9,9 @@ struct FilmPickerView: View {
     @State private var saveError: String?
 
     var body: some View {
+        let groups = store.grouped(matching: query)
         List {
-            ForEach(store.grouped(matching: query), id: \.brand) { group in
+            ForEach(groups) { group in
                 Section(group.brand) {
                     ForEach(group.films) { film in
                         Button {
@@ -42,7 +38,7 @@ struct FilmPickerView: View {
             }
         }
         .overlay {
-            if !query.isEmpty, store.grouped(matching: query).isEmpty {
+            if !query.isEmpty, groups.isEmpty {
                 ContentUnavailableView.search(text: query)
             }
         }
@@ -56,8 +52,8 @@ struct FilmPickerView: View {
                 selectedFilmID = film.id
             }
         }
-        .alert("Couldn't save", isPresented: .constant(saveError != nil)) {
-            Button("OK") { saveError = nil }
+        .alert("Couldn't save", isPresented: $saveError.isPresent) {
+            Button("OK") {}
         } message: {
             Text(saveError ?? "")
         }

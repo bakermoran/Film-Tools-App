@@ -1,16 +1,10 @@
-//
-//  FlashView.swift
-//  Reciprocity Failure Calculator
-//
-
 import SwiftUI
 
 enum FlashMode: String, CaseIterable, Identifiable {
-    case manual = "Manual"
-    case fill = "Fill flash"
+    case manual, fill
     var id: String { rawValue }
 
-    var label: LocalizedStringKey {
+    var label: LocalizedStringResource {
         switch self {
         case .manual: "Manual"
         case .fill: "Fill flash"
@@ -19,12 +13,10 @@ enum FlashMode: String, CaseIterable, Identifiable {
 }
 
 enum FlashSolve: String, CaseIterable, Identifiable {
-    case distance = "Distance"
-    case aperture = "Aperture"
-    case power = "Power"
+    case distance, aperture, power
     var id: String { rawValue }
 
-    var label: LocalizedStringKey {
+    var label: LocalizedStringResource {
         switch self {
         case .distance: "Distance"
         case .aperture: "Aperture"
@@ -36,7 +28,7 @@ enum FlashSolve: String, CaseIterable, Identifiable {
 struct FlashView: View {
     @AppStorage("flash.gn") private var gnInput = ""
     @AppStorage("flash.ratedISO") private var ratedISO = 100
-    @AppStorage("flash.unit") private var unit = DistanceUnit.meters
+    @AppStorage("flash.unit") private var unit = DistanceUnit.preferred
     @AppStorage("flash.lowest") private var lowestThirds = -21
     @AppStorage("flash.thirdSteps") private var thirdSteps = true
     @AppStorage("flash.iso") private var isoInput = "400"
@@ -44,7 +36,7 @@ struct FlashView: View {
     @AppStorage("flash.solve") private var solve = FlashSolve.distance
     @AppStorage("flash.power") private var powerThirds = -6
     @AppStorage("flash.aperture") private var apertureThirds = 18
-    @AppStorage("flash.distance") private var distanceInput = "3"
+    @AppStorage("flash.distance") private var distanceInput = DistanceUnit.preferred == .feet ? "10" : "3"
     @AppStorage("flash.sync") private var syncDenominator = 125
     @AppStorage("flash.fill") private var fill = FillLevel.natural
     @AppStorage("flash.metered") private var meteredThirds = 21
@@ -102,8 +94,6 @@ struct FlashView: View {
         }
     }
 
-    // MARK: Inputs
-
     private var flashSection: some View {
         Section {
             HStack {
@@ -135,16 +125,7 @@ struct FlashView: View {
                 .keyboardType(.numberPad)
                 .focused($focused)
                 .font(.title3.monospacedDigit())
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack {
-                    ForEach(["50", "100", "160", "200", "400", "800", "1600", "3200"], id: \.self) { preset in
-                        Button(preset) { isoInput = preset }
-                            .buttonStyle(.bordered)
-                            .tint(isoInput == preset ? .accentColor : .secondary)
-                    }
-                }
-            }
-            .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+            PresetRow(presets: ["50", "100", "160", "200", "400", "800", "1600", "3200"], text: $isoInput)
         }
     }
 
@@ -176,14 +157,11 @@ struct FlashView: View {
         }
     }
 
-    /// Keeps the chosen power on a setting the flash has.
     private func snapPower() {
         let step = thirdSteps ? 1 : 3
         powerThirds = max(lowestThirds, min(0, Int((Double(powerThirds) / Double(step)).rounded()) * step))
     }
 }
-
-// MARK: - Manual
 
 private struct ManualFlashSections<DistanceField: View>: View {
     let setup: FlashSetup
@@ -242,8 +220,8 @@ private struct ManualFlashSections<DistanceField: View>: View {
                     let thirds = Aperture.nearest(to: exact)
                     ResultText(Aperture.label(thirds),
                                detail: "Exactly f/\(FlashFormat.number(exact)) at \(FlashPower.label(powerThirds)) power")
-                    if thirds < Aperture.choices.first! || thirds > Aperture.choices.last! {
-                        warning(thirds < Aperture.choices.first!
+                    if thirds < Aperture.widest || thirds > Aperture.narrowest {
+                        WarningLabel(thirds < Aperture.widest
                                 ? "Wider than your lens will open. Raise the power or move closer."
                                 : "Smaller than your lens will stop down. Lower the power or move back.")
                     }
@@ -288,8 +266,6 @@ private struct ManualFlashSections<DistanceField: View>: View {
         .padding(.vertical, 4)
     }
 }
-
-// MARK: - Fill flash
 
 private struct FillFlashSections<DistanceField: View>: View {
     let setup: FlashSetup
@@ -404,31 +380,6 @@ private struct FillRow: View {
     }
 }
 
-// MARK: - Shared
-
-struct ResultText: View {
-    let value: String
-    let detail: LocalizedStringKey?
-
-    init(_ value: String, detail: LocalizedStringKey? = nil) {
-        self.value = value
-        self.detail = detail
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(value)
-                .font(.system(size: 44, weight: .semibold, design: .rounded).monospacedDigit())
-                .contentTransition(.numericText())
-                .animation(.default, value: value)
-            if let detail {
-                Text(detail).foregroundStyle(.secondary)
-            }
-        }
-        .padding(.vertical, 4)
-    }
-}
-
 private struct PowerResultView: View {
     let result: PowerResult
     let reach: (near: Double, far: Double)
@@ -440,22 +391,16 @@ private struct PowerResultView: View {
             ResultText(FlashPower.label(thirds), detail: abs(offBy) < 0.05
                        ? "Exact"
                        : offBy > 0
-                       ? "\(FlashFormat.stops(offBy)) over, the nearest setting"
-                       : "\(FlashFormat.stops(offBy)) under, the nearest setting")
+                       ? "\(ExposureFormat.stops(offBy)) over, the nearest setting"
+                       : "\(ExposureFormat.stops(offBy)) under, the nearest setting")
         case let .beyondFull(stops):
             ResultText(String(localized: "Full power"))
-            warning("Needs \(FlashFormat.stops(stops)) more than full power. Move within \(FlashFormat.distance(reach.far, unit)), open the aperture, or use faster film.")
+            WarningLabel("Needs \(ExposureFormat.stops(stops)) more than full power. Move within \(FlashFormat.distance(reach.far, unit)), open the aperture, or use faster film.")
         case let .belowLowest(stops):
             ResultText(String(localized: "Lowest power"))
-            warning("Needs \(FlashFormat.stops(stops)) less than your lowest setting. Move back to \(FlashFormat.distance(reach.near, unit)) or stop down.")
+            WarningLabel("Needs \(ExposureFormat.stops(stops)) less than your lowest setting. Move back to \(FlashFormat.distance(reach.near, unit)) or stop down.")
         }
     }
-}
-
-func warning(_ text: LocalizedStringKey) -> some View {
-    Label(text, systemImage: "exclamationmark.triangle")
-        .font(.footnote)
-        .foregroundStyle(.orange)
 }
 
 #Preview {

@@ -1,17 +1,10 @@
-//
-//  Reciprocity.swift
-//  Reciprocity Failure Calculator
-//
-
 import Foundation
 
 struct ReciprocityResult: Equatable {
     let metered: Double
     let corrected: Double
-    /// True when the metered time is past the last published data point.
     let isExtrapolated: Bool
 
-    /// Extra exposure in stops (each stop doubles the time).
     var extraStops: Double { log2(corrected / metered) }
     var needsCorrection: Bool { corrected > metered * 1.0001 }
 }
@@ -38,7 +31,6 @@ extension ReciprocityModel {
                 // A single point only says when correction starts; scale by its ratio.
                 return metered * first.corrected / first.metered
             }
-            // Find the segment containing `metered`, or use the last one to extrapolate.
             let upper = points.firstIndex { $0.metered >= metered } ?? points.count - 1
             return interpolateLogLog(points[upper - 1], points[upper], at: metered)
         }
@@ -51,7 +43,6 @@ extension ReciprocityModel {
         }
     }
 
-    /// The longest metered time that needs no correction.
     var correctionStartsAt: Double {
         switch self {
         case let .power(_, threshold): threshold

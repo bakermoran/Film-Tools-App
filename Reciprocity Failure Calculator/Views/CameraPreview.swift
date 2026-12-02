@@ -1,12 +1,6 @@
-//
-//  CameraPreview.swift
-//  Reciprocity Failure Calculator
-//
-
 import AVFoundation
 import SwiftUI
 
-/// The live camera image. Taps report the point in both view and device coordinates.
 struct CameraPreview: UIViewRepresentable {
     let session: AVCaptureSession
     let device: AVCaptureDevice?
@@ -45,7 +39,6 @@ final class PreviewView: UIView {
         onTap?(point, previewLayer.captureDevicePointConverted(fromLayerPoint: point))
     }
 
-    /// Keeps the preview upright for `device` as the phone rotates.
     func attach(_ device: AVCaptureDevice?) {
         guard rotation?.device != device else { return }
         observation = nil

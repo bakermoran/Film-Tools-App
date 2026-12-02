@@ -1,10 +1,3 @@
-//
-//  Reciprocity_Failure_CalculatorApp.swift
-//  Reciprocity Failure Calculator
-//
-//  Created by Baker Moran on 2/10/25.
-//
-
 import SwiftUI
 
 @main
@@ -19,18 +12,29 @@ struct Reciprocity_Failure_CalculatorApp: App {
     }
 }
 
+enum AppTab: String {
+    case reciprocity, meter, flash
+}
+
+enum StorageKey {
+    static let selectedTab = "selectedTab"
+    static let selectedFilmID = "selectedFilmID"
+    /// Also written by the Meter tab when it hands off a long exposure.
+    static let meteredInput = "meteredInput"
+}
+
 private struct RootView: View {
-    @AppStorage("selectedTab") private var tab = "reciprocity"
+    @AppStorage(StorageKey.selectedTab) private var tab = AppTab.reciprocity
 
     var body: some View {
         TabView(selection: $tab) {
-            Tab("Reciprocity", systemImage: "hourglass", value: "reciprocity") {
-                ContentView()
+            Tab("Reciprocity", systemImage: "hourglass", value: .reciprocity) {
+                ReciprocityView()
             }
-            Tab("Meter", systemImage: "camera.metering.spot", value: "meter") {
+            Tab("Meter", systemImage: "camera.metering.spot", value: .meter) {
                 MeterView()
             }
-            Tab("Flash", systemImage: "bolt", value: "flash") {
+            Tab("Flash", systemImage: "bolt", value: .flash) {
                 FlashView()
             }
         }
