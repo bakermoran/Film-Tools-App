@@ -102,7 +102,9 @@ private struct ResultSection: View {
                 }
             }
 
-            if result.isExtrapolated {
+            if film.isEstimate, result.needsCorrection {
+                WarningLabel("There's no manufacturer data for this film. This is a best guess, so bracket your exposures.")
+            } else if result.isExtrapolated {
                 WarningLabel("Beyond the manufacturer's data. This is an estimate, so bracket your exposures.")
             }
 
@@ -158,6 +160,9 @@ private struct FilmDetailsSection: View {
 
     var body: some View {
         Section("About \(film.name)") {
+            if film.isEstimate {
+                WarningLabel("No manufacturer data for long exposures. These numbers are a best guess based on similar films.")
+            }
             if let type = film.type {
                 LabeledContent("Type", value: String(localized: type.label))
             }
@@ -177,7 +182,7 @@ private struct FilmDetailsSection: View {
             }
             if let source = film.source {
                 Link(destination: source) {
-                    Label("Manufacturer data sheet", systemImage: "doc.text")
+                    Label(film.isEstimate ? "Film data sheet" : "Manufacturer data sheet", systemImage: "doc.text")
                 }
             }
         }

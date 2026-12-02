@@ -36,6 +36,7 @@ Built-in films live in [`data.json`](<Reciprocity Failure Calculator/data.json>)
 - `starts_at`: the metered time in seconds at or below which no correction is applied (default 1).
 - `table`: start with the longest time that needs no correction (same value on both sides), then the manufacturer's rows.
 - Optional: `iso`, `type` (`bw`, `color`, `slide`), `notes`, `source` (datasheet URL).
+- `estimate: true`: the manufacturer publishes no long-exposure data, so the numbers are a best guess borrowed from a similar film. `notes` must say what the guess is based on. The app labels these films and warns on every result.
 
 User-added films are stored separately on the device, in `custom-films.json`.
 

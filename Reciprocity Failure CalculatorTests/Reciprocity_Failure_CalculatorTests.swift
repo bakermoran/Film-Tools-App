@@ -158,6 +158,12 @@ struct FilmDecodingTests {
         #expect(film.iso == 400)
     }
 
+    @Test func decodesEstimateFlag() throws {
+        let json = #"[{"brand":"A","stock":"B","factor":1.3,"estimate":true},{"brand":"C","stock":"D","factor":1.3}]"#
+        let films = try JSONDecoder().decode([Film].self, from: Data(json.utf8))
+        #expect(films.map(\.isEstimate) == [true, false])
+    }
+
     @Test func rejectsFilmWithoutData() {
         let json = #"[{"brand":"X","stock":"Y"}]"#
         #expect(throws: DecodingError.self) { try JSONDecoder().decode([Film].self, from: Data(json.utf8)) }
@@ -165,7 +171,7 @@ struct FilmDecodingTests {
 
     @Test func roundTrips() throws {
         let films = [
-            Film(brand: "A", stock: "B", iso: 100, type: .slide, model: .power(exponent: 1.2, threshold: 2)),
+            Film(brand: "A", stock: "B", iso: 100, type: .slide, model: .power(exponent: 1.2, threshold: 2), isEstimate: true),
             Film(brand: "C", stock: "D", model: .table([TablePoint(metered: 1, corrected: 1), TablePoint(metered: 8, corrected: 12)])),
         ]
         let decoded = try JSONDecoder().decode([Film].self, from: JSONEncoder().encode(films))
@@ -178,6 +184,43 @@ struct FilmDecodingTests {
         #expect(store.loadError == nil)
         #expect(!store.bundled.isEmpty)
         #expect(Set(store.bundled.map(\.id)).count == store.bundled.count, "duplicate film IDs")
+    }
+
+    @Test func bundledFilmsAreComplete() {
+        for film in FilmStore(bundle: .main).bundled {
+            #expect(film.iso != nil, "\(film.name): missing ISO")
+            #expect(film.type != nil, "\(film.name): missing type")
+            if film.isEstimate {
+                #expect(film.notes != nil, "\(film.name): estimates must explain their basis")
+            } else {
+                #expect(film.source != nil, "\(film.name): manufacturer data needs a source")
+            }
+        }
+    }
+
+    @Test func bundledModelsAreSane() {
+        for film in FilmStore(bundle: .main).bundled {
+            switch film.model {
+            case let .power(exponent, threshold):
+                #expect((1...1.6).contains(exponent), "\(film.name): factor \(exponent)")
+                #expect(threshold > 0, "\(film.name): starts_at")
+            case let .table(points):
+                for (a, b) in zip(points, points.dropFirst()) {
+                    #expect(a.metered < b.metered, "\(film.name): duplicate metered time")
+                    #expect(a.corrected < b.corrected, "\(film.name): corrected times must increase")
+                }
+                for p in points {
+                    #expect(p.corrected >= p.metered, "\(film.name): \(p.metered)s corrects to less time")
+                }
+            }
+            // Corrections should never shorten an exposure, and should stay monotonic.
+            var last = 0.0
+            for t in [0.5, 1, 2, 4, 8, 15, 30, 60, 120, 240, 480, 960] {
+                let c = film.model.correctedTime(forMetered: t)
+                #expect(c >= t && c >= last, "\(film.name) at \(t)s")
+                last = c
+            }
+        }
     }
 }
 

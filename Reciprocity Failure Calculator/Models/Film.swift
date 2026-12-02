@@ -38,6 +38,8 @@ struct Film: Identifiable, Hashable {
     var model: ReciprocityModel
     var notes: String?
     var source: URL?
+    /// The manufacturer publishes no long-exposure data, so the model is a best guess (explained in `notes`).
+    var isEstimate = false
     /// Not stored in JSON; set by `FilmStore`.
     var isCustom = false
 
@@ -49,6 +51,7 @@ struct Film: Identifiable, Hashable {
 extension Film: Codable {
     private enum CodingKeys: String, CodingKey {
         case brand, stock, iso, type, factor, table, notes, source
+        case isEstimate = "estimate"
         case startsAt = "starts_at"
     }
 
@@ -60,6 +63,7 @@ extension Film: Codable {
         type = try c.decodeIfPresent(FilmType.self, forKey: .type)
         notes = try c.decodeIfPresent(String.self, forKey: .notes)
         source = try c.decodeIfPresent(URL.self, forKey: .source)
+        isEstimate = try c.decodeIfPresent(Bool.self, forKey: .isEstimate) ?? false
 
         if let points = try c.decodeIfPresent([TablePoint].self, forKey: .table) {
             guard !points.isEmpty else {
@@ -85,6 +89,7 @@ extension Film: Codable {
         try c.encodeIfPresent(type, forKey: .type)
         try c.encodeIfPresent(notes, forKey: .notes)
         try c.encodeIfPresent(source, forKey: .source)
+        if isEstimate { try c.encode(true, forKey: .isEstimate) }
         switch model {
         case let .power(exponent, threshold):
             try c.encode(exponent, forKey: .factor)

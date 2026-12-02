@@ -75,6 +75,8 @@ struct CorrectExposureIntent: AppIntent {
         let dialog: IntentDialog
         if !result.needsCorrection {
             dialog = "\(film.name): \(corrected). No correction needed."
+        } else if film.isEstimate {
+            dialog = "\(film.name): about \(corrected), \(extra) over \(base). There's no manufacturer data for this film, so bracket."
         } else if result.isExtrapolated {
             dialog = "\(film.name): about \(corrected), \(extra) over \(base). That's past the manufacturer's data, so bracket."
         } else {

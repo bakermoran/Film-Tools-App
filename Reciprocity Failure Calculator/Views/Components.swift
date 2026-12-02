@@ -65,6 +65,7 @@ struct FilmRow: View {
             HStack(spacing: 6) {
                 if let iso = film.iso { Text("ISO \(iso)") }
                 if let type = film.type { Text(type.label) }
+                if film.isEstimate { Text("Estimated data") }
                 if film.isCustom { Text("Custom") }
             }
             .font(.caption)
