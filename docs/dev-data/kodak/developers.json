@@ -1,0 +1,59 @@
+[
+  {
+    "id": "kodak-d76",
+    "brand": "Kodak",
+    "name": "D-76",
+    "process": "bw",
+    "dilutions": [
+      "stock",
+      "1+1"
+    ],
+    "temp_curve": "none",
+    "agitation": "kodak",
+    "notes": "Powder developer. Mix 1:1 just before use and discard after one batch. J-78's own film tables are for older emulsions, so dev times here come from the current film datasheets.",
+    "source": "https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/j78.pdf"
+  },
+  {
+    "id": "kodak-xtol",
+    "brand": "Kodak",
+    "name": "XTOL",
+    "process": "bw",
+    "dilutions": [
+      "stock",
+      "1+1"
+    ],
+    "temp_curve": "none",
+    "agitation": "kodak",
+    "notes": "Two-part powder. Use 1:1 once and discard; use at least 100 mL of stock per 135-36/120 roll when diluting. The 2018 J-109 lists only stock and 1:1.",
+    "source": "https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf"
+  },
+  {
+    "id": "kodak-hc110",
+    "brand": "Kodak",
+    "name": "HC-110",
+    "process": "bw",
+    "dilutions": [
+      "1+15",
+      "1+31"
+    ],
+    "temp_curve": "none",
+    "agitation": "kodak",
+    "notes": "Liquid concentrate. Dilutions from concentrate: A = 1:15, B = 1:31 (also C 1:19, D 1:39, E 1:47, F 1:79). J-24 does not list dilution H. Kodak film times are for dilution B only.",
+    "source": "https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/j24.pdf"
+  },
+  {
+    "id": "kodak-tmax",
+    "brand": "Kodak",
+    "name": "T-Max Developer",
+    "process": "bw",
+    "dilutions": [
+      "1+4",
+      "1+7",
+      "1+9"
+    ],
+    "temp_curve": "none",
+    "agitation": "kodak",
+    "notes": "Liquid concentrate, standard dilution 1:4. Roll film only (Kodak: do not use for sheet film). The T-Max film sheets also give 1:7 and 1:9 times at 75°F only. Kodak's recommended temperature for this developer is 24°C (75°F).",
+    "source": "https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/j86.pdf"
+  }
+]

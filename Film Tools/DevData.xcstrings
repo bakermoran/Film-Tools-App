@@ -1,0 +1,3253 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "1+47 times appear only in the ILFOTEC HC developer datasheet, not in the film's own datasheet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los tiempos a 1+47 solo aparecen en la ficha técnica del revelador ILFOTEC HC, no en la de la propia película."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les temps à 1+47 ne figurent que dans la fiche technique du révélateur ILFOTEC HC, pas dans celle du film."
+          }
+        }
+      }
+    },
+    "24°C time from the developer's own datasheet; the film's datasheet gives only 20°C spiral-tank times." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempo a 24 °C de la ficha técnica del propio revelador; la ficha de la película solo da tiempos a 20 °C en tanque de espiral."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps à 24 °C tiré de la fiche technique du révélateur ; celle du film ne donne que des temps à 20 °C en cuve à spirale."
+          }
+        }
+      }
+    },
+    "24°C time from the developer's own datasheet; the film's datasheet gives only 20°C spiral-tank times. EI 80 daylight; sheet lists EI 40 tungsten with the same time." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempo a 24 °C de la ficha técnica del propio revelador; la ficha de la película solo da tiempos a 20 °C en tanque de espiral. IE 80 con luz de día; la ficha indica IE 40 con tungsteno y el mismo tiempo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps à 24 °C tiré de la fiche technique du révélateur ; celle du film ne donne que des temps à 20 °C en cuve à spirale. IE 80 en lumière du jour ; la fiche indique IE 40 en tungstène avec le même temps."
+          }
+        }
+      }
+    },
+    "Agfa agitation: continuously for the first minute, then one tilt every 30 s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agitación Agfa: continua el primer minuto y luego una inclinación cada 30 s"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agitation Agfa : continue la première minute, puis une inclinaison toutes les 30 s"
+          }
+        }
+      }
+    },
+    "Agitate by inverting with a quarter turn, about once a second." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agita invirtiendo el tanque con un cuarto de giro, más o menos una vez por segundo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agitez en retournant la cuve avec un quart de tour, environ une fois par seconde."
+          }
+        }
+      }
+    },
+    "Agitate continuously for the first 30 s, then 10 s every minute (Adox's FX-39 remark on the CHS 100 II sheet)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agita de forma continua los primeros 30 s y luego 10 s cada minuto (nota de Adox sobre el FX-39 en la ficha de la CHS 100 II)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agitez en continu les 30 premières secondes, puis 10 s chaque minute (remarque d'Adox sur le FX-39 dans la fiche du CHS 100 II)"
+          }
+        }
+      }
+    },
+    "Agitate or invert continuously for the first 30 s, then for the first 10 s of every minute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agita o invierte de forma continua los primeros 30 s y luego durante los primeros 10 s de cada minuto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agitez ou retournez en continu les 30 premières secondes, puis pendant les 10 premières secondes de chaque minute"
+          }
+        }
+      }
+    },
+    "Bellini C41 bleach/fixer/stabilizer: continuous agitation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blanqueo/fijador/estabilizador Bellini C41: agitación continua"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blanchiment/fixateur/stabilisateur Bellini C41 : agitation continue"
+          }
+        }
+      }
+    },
+    "Bellini C41 developer: continuous first 15 s, then 5 s every 30 s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revelador Bellini C41: continua los primeros 15 s y luego 5 s cada 30 s"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révélateur Bellini C41 : continue les 15 premières secondes, puis 5 s toutes les 30 s"
+          }
+        }
+      }
+    },
+    "Bleach" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blanqueo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blanchiment"
+          }
+        }
+      }
+    },
+    "Blix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blix"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blix"
+          }
+        }
+      }
+    },
+    "Blix works from 75 to 105 °F (24–41 °C), and reusing it doesn't change its time." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El blix funciona de 75 a 105 °F (24–41 °C), y reutilizarlo no cambia su tiempo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le blix fonctionne de 75 à 105 °F (24–41 °C), et sa réutilisation ne change pas son temps."
+          }
+        }
+      }
+    },
+    "Box/nominal rating EI 3200; the sheet gives the ISO speed as 1000/31° to daylight." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sensibilidad nominal de caja IE 3200; la ficha da una sensibilidad ISO de 1000/31° con luz de día."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sensibilité nominale IE 3200 ; la fiche donne une sensibilité ISO de 1000/31° en lumière du jour."
+          }
+        }
+      }
+    },
+    "CineStill Cs41 (72-80F): continuous first minute, then 4 inversions every 2 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill Cs41 (72-80 °F): continua el primer minuto y luego 4 inversiones cada 2 minutos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill Cs41 (72-80 °F) : continue la première minute, puis 4 retournements toutes les 2 minutes"
+          }
+        }
+      }
+    },
+    "CineStill Cs41 (85-90F): continuous first 30 s, then 4 inversions every minute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill Cs41 (85-90 °F): continua los primeros 30 s y luego 4 inversiones cada minuto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill Cs41 (85-90 °F) : continue les 30 premières secondes, puis 4 retournements chaque minute"
+          }
+        }
+      }
+    },
+    "CineStill Cs41 (95-102F): continuous first 10 s, then 4 inversions every 30 s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill Cs41 (95-102 °F): continua los primeros 10 s y luego 4 inversiones cada 30 s"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill Cs41 (95-102 °F) : continue les 10 premières secondes, puis 4 retournements toutes les 30 s"
+          }
+        }
+      }
+    },
+    "CineStill Cs41 stabilizer: agitate first 15 s only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estabilizador CineStill Cs41: agita solo los primeros 15 s"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stabilisateur CineStill Cs41 : agitez seulement les 15 premières secondes"
+          }
+        }
+      }
+    },
+    "CineStill Cs6 (72-80F): continuous first minute, then 6 inversions every 2 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill Cs6 (72-80 °F): continua el primer minuto y luego 6 inversiones cada 2 minutos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill Cs6 (72-80 °F) : continue la première minute, puis 6 retournements toutes les 2 minutes"
+          }
+        }
+      }
+    },
+    "CineStill Cs6 (85-90F): continuous first 30 s, then 6 inversions every minute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill Cs6 (85-90 °F): continua los primeros 30 s y luego 6 inversiones cada minuto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill Cs6 (85-90 °F) : continue les 30 premières secondes, puis 6 retournements chaque minute"
+          }
+        }
+      }
+    },
+    "CineStill Cs6 (95-104F): continuous, or 15 s (6 inversions) every 30 s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill Cs6 (95-104 °F): continua, o 15 s (6 inversiones) cada 30 s"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill Cs6 (95-104 °F) : continue, ou 15 s (6 retournements) toutes les 30 s"
+          }
+        }
+      }
+    },
+    "CineStill allows adjusting the first developer by 1 to 2 minutes to taste." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill permite ajustar el primer revelador de 1 a 2 minutos al gusto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill permet d'ajuster le premier révélateur de 1 à 2 minutes selon vos goûts."
+          }
+        }
+      }
+    },
+    "CineStill suggests an optional pre-soak in tempered water before the first developer." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill sugiere un remojo previo opcional en agua templada antes del primer revelador."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CineStill suggère un pré-trempage facultatif dans de l'eau tempérée avant le premier révélateur."
+          }
+        }
+      }
+    },
+    "Color & reversal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color e inversión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couleur et inversion"
+          }
+        }
+      }
+    },
+    "Color developer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revelador cromógeno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révélateur chromogène"
+          }
+        }
+      }
+    },
+    "Developer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revelador"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révélateur"
+          }
+        }
+      }
+    },
+    "Developer at 38.0 °C ± 0.2 (100.4 °F)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revelador a 38,0 °C ± 0,2 (100,4 °F)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révélateur à 38,0 °C ± 0,2 (100,4 °F)."
+          }
+        }
+      }
+    },
+    "Don't reuse the Single-Use Chemistry Kit in a small tank." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No reutilices el Single-Use Chemistry Kit en un tanque pequeño."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne réutilisez pas le Single-Use Chemistry Kit en petite cuve."
+          }
+        }
+      }
+    },
+    "EI 100 and 200 from p. 4 'Manual Processing ... accidental exposure only' table (EI 200 = '200/24 and above')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 100 y 200 de la tabla «Manual Processing ... accidental exposure only» de la pág. 4 (IE 200 = «200/24 and above»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 100 et 200 tirés du tableau « Manual Processing ... accidental exposure only » de la p. 4 (IE 200 = « 200/24 and above »)."
+          }
+        }
+      }
+    },
+    "EI 12 from p. 4 'Manual Processing ... accidental exposure only' table ('EI 12/12 and below')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 12 de la tabla «Manual Processing ... accidental exposure only» de la pág. 4 («EI 12/12 and below»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 12 tiré du tableau « Manual Processing ... accidental exposure only » de la p. 4 (« EI 12/12 and below »)."
+          }
+        }
+      }
+    },
+    "EI 200 at 70/72°F uses the normal time (p. 1: EI 200 = normal processing with T-MAX Developer)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 200 a 70/72 °F usa el tiempo normal (pág. 1: IE 200 = revelado normal con T-MAX Developer)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 200 à 70/72 °F utilise le temps normal (p. 1 : IE 200 = développement normal au T-MAX Developer)."
+          }
+        }
+      }
+    },
+    "EI 25 from p. 4 'Manual Processing ... accidental exposure only' table ('EI 25/15 and below')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 25 de la tabla «Manual Processing ... accidental exposure only» de la pág. 4 («EI 25/15 and below»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 25 tiré du tableau « Manual Processing ... accidental exposure only » de la p. 4 (« EI 25/15 and below »)."
+          }
+        }
+      }
+    },
+    "EI 25 from p. 4 'Manual processing ... accidental exposure only' table ('25/15 and below')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 25 de la tabla «Manual processing ... accidental exposure only» de la pág. 4 («25/15 and below»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 25 tiré du tableau « Manual processing ... accidental exposure only » de la p. 4 (« 25/15 and below »)."
+          }
+        }
+      }
+    },
+    "EI 250 from p. 3 table; EI 50/100/200 from p. 4 'Manual processing ... accidental exposure only' table (inadvertent exposure below EI 250, lower quality)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 250 de la tabla de la pág. 3; IE 50/100/200 de la tabla «Manual processing ... accidental exposure only» de la pág. 4 (exposición involuntaria por debajo de IE 250, menor calidad)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 250 tiré du tableau de la p. 3 ; IE 50/100/200 tirés du tableau « Manual processing ... accidental exposure only » de la p. 4 (exposition involontaire sous IE 250, qualité moindre)."
+          }
+        }
+      }
+    },
+    "EI 400 from p. 4 'Manual Processing ... accidental exposure only' table ('EI 400/27 and above')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 400 de la tabla «Manual Processing ... accidental exposure only» de la pág. 4 («EI 400/27 and above»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 400 tiré du tableau « Manual Processing ... accidental exposure only » de la p. 4 (« EI 400/27 and above »)."
+          }
+        }
+      }
+    },
+    "EI 400 from p. 4 'Manual processing ... accidental exposure only' table ('400/27 and above')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 400 de la tabla «Manual processing ... accidental exposure only» de la pág. 4 («400/27 and above»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 400 tiré du tableau « Manual processing ... accidental exposure only » de la p. 4 (« 400/27 and above »)."
+          }
+        }
+      }
+    },
+    "EI 800 uses the normal time (p. 2 push table / p. 5: no extra time for a 1-stop push)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 800 usa el tiempo normal (tabla de push de la pág. 2 / pág. 5: sin tiempo extra para forzar 1 paso)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 800 utilise le temps normal (tableau de push p. 2 / p. 5 : pas de temps supplémentaire pour pousser d'1 IL)."
+          }
+        }
+      }
+    },
+    "EI 800 uses the normal time (p. 5: one stop under, normal processing)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 800 usa el tiempo normal (pág. 5: un paso de subexposición, revelado normal)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IE 800 utilise le temps normal (p. 5 : un IL de sous-exposition, développement normal)."
+          }
+        }
+      }
+    },
+    "Final rinse" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjuague final"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rinçage final"
+          }
+        }
+      }
+    },
+    "First developer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primer revelador"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premier révélateur"
+          }
+        }
+      }
+    },
+    "First developer at 38.0 °C ± 0.3 (100.4 °F). Kodak allows 5 to 8½ minutes between 36 and 40 °C." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primer revelador a 38,0 °C ± 0,3 (100,4 °F). Kodak admite de 5 a 8½ minutos entre 36 y 40 °C."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premier révélateur à 38,0 °C ± 0,3 (100,4 °F). Kodak admet de 5 à 8½ minutes entre 36 et 40 °C."
+          }
+        }
+      }
+    },
+    "Fixer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fijador"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixateur"
+          }
+        }
+      }
+    },
+    "Foma catalogue marks this time as medium contrast (gamma 0.65). Same value in Foma's developer leaflet (04/23)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El catálogo de Foma marca este tiempo como contraste medio (gamma 0,65). El mismo valor aparece en el folleto de reveladores de Foma (04/23)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le catalogue Foma indique ce temps comme contraste moyen (gamma 0,65). Même valeur dans la notice des révélateurs Foma (04/23)."
+          }
+        }
+      }
+    },
+    "Foma gives a range; 'minutes' is the lower value, 'minutes_max' the upper. Foma: lower value = lower gradient, upper value = higher contrast." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma da un intervalo; «minutes» es el valor inferior y «minutes_max» el superior. Foma: valor inferior = gradiente más bajo, valor superior = más contraste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma donne une plage ; « minutes » est la valeur basse, « minutes_max » la valeur haute. Foma : valeur basse = gradient plus faible, valeur haute = contraste plus fort."
+          }
+        }
+      }
+    },
+    "Foma gives a range; 'minutes' is the lower value, 'minutes_max' the upper. Foma: lower value = lower gradient, upper value = higher contrast. Foma lists 'Ilford ID 11 / Kodak D76 - stock' as one line." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma da un intervalo; «minutes» es el valor inferior y «minutes_max» el superior. Foma: valor inferior = gradiente más bajo, valor superior = más contraste. Foma agrupa «Ilford ID 11 / Kodak D76 - stock» en una sola línea."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma donne une plage ; « minutes » est la valeur basse, « minutes_max » la valeur haute. Foma : valeur basse = gradient plus faible, valeur haute = contraste plus fort. Foma regroupe « Ilford ID 11 / Kodak D76 - stock » sur une seule ligne."
+          }
+        }
+      }
+    },
+    "Foma gives a range; 'minutes' is the lower value, 'minutes_max' the upper. Foma: lower value = lower gradient, upper value = higher contrast. Foma's developer leaflet (04/23) and products catalogue give 10 min (medium contrast, gamma 0.65)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma da un intervalo; «minutes» es el valor inferior y «minutes_max» el superior. Foma: valor inferior = gradiente más bajo, valor superior = más contraste. El folleto de reveladores (04/23) y el catálogo de productos de Foma dan 10 min (contraste medio, gamma 0,65)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma donne une plage ; « minutes » est la valeur basse, « minutes_max » la valeur haute. Foma : valeur basse = gradient plus faible, valeur haute = contraste plus fort. La notice des révélateurs (04/23) et le catalogue de produits Foma donnent 10 min (contraste moyen, gamma 0,65)."
+          }
+        }
+      }
+    },
+    "Foma gives a range; 'minutes' is the lower value, 'minutes_max' the upper. Foma: lower value = lower gradient, upper value = higher contrast. Foma's developer leaflet (04/23) and products catalogue give 12 min (medium contrast, gamma 0.65)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma da un intervalo; «minutes» es el valor inferior y «minutes_max» el superior. Foma: valor inferior = gradiente más bajo, valor superior = más contraste. El folleto de reveladores (04/23) y el catálogo de productos de Foma dan 12 min (contraste medio, gamma 0,65)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma donne une plage ; « minutes » est la valeur basse, « minutes_max » la valeur haute. Foma : valeur basse = gradient plus faible, valeur haute = contraste plus fort. La notice des révélateurs (04/23) et le catalogue de produits Foma donnent 12 min (contraste moyen, gamma 0,65)."
+          }
+        }
+      }
+    },
+    "Foma gives a range; 'minutes' is the lower value, 'minutes_max' the upper. Foma: lower value = lower gradient, upper value = higher contrast. Foma's developer leaflet (04/23) and products catalogue give 9 min (medium contrast, gamma 0.65)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma da un intervalo; «minutes» es el valor inferior y «minutes_max» el superior. Foma: valor inferior = gradiente más bajo, valor superior = más contraste. El folleto de reveladores (04/23) y el catálogo de productos de Foma dan 9 min (contraste medio, gamma 0,65)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma donne une plage ; « minutes » est la valeur basse, « minutes_max » la valeur haute. Foma : valeur basse = gradient plus faible, valeur haute = contraste plus fort. La notice des révélateurs (04/23) et le catalogue de produits Foma donnent 9 min (contraste moyen, gamma 0,65)."
+          }
+        }
+      }
+    },
+    "Foma gives a range; 'minutes' is the lower value, 'minutes_max' the upper. Foma: lower value = lower gradient, upper value = higher contrast. Sheet gives beta 0.65." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma da un intervalo; «minutes» es el valor inferior y «minutes_max» el superior. Foma: valor inferior = gradiente más bajo, valor superior = más contraste. La ficha da beta 0,65."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma donne une plage ; « minutes » est la valeur basse, « minutes_max » la valeur haute. Foma : valeur basse = gradient plus faible, valeur haute = contraste plus fort. La fiche donne bêta 0,65."
+          }
+        }
+      }
+    },
+    "Foma gives a range; 'minutes' is the lower value, 'minutes_max' the upper. Foma: lower value = lower gradient, upper value = higher contrast. Sheet says 'Kodak HC 110 B (1+31)'." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma da un intervalo; «minutes» es el valor inferior y «minutes_max» el superior. Foma: valor inferior = gradiente más bajo, valor superior = más contraste. La ficha dice «Kodak HC 110 B (1+31)»."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma donne une plage ; « minutes » est la valeur basse, « minutes_max » la valeur haute. Foma : valeur basse = gradient plus faible, valeur haute = contraste plus fort. La fiche indique « Kodak HC 110 B (1+31) »."
+          }
+        }
+      }
+    },
+    "Foma gives a range; 'minutes' is the lower value, 'minutes_max' the upper. Foma: lower value = lower gradient, upper value = higher contrast. Sheet says 'Kodak Xtol'; its development-curve page labels it 'Kodak Xtol - stock'." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma da un intervalo; «minutes» es el valor inferior y «minutes_max» el superior. Foma: valor inferior = gradiente más bajo, valor superior = más contraste. La ficha dice «Kodak Xtol»; su página de curvas de revelado lo indica como «Kodak Xtol - stock»."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma donne une plage ; « minutes » est la valeur basse, « minutes_max » la valeur haute. Foma : valeur basse = gradient plus faible, valeur haute = contraste plus fort. La fiche indique « Kodak Xtol » ; sa page de courbes de développement l'appelle « Kodak Xtol - stock »."
+          }
+        }
+      }
+    },
+    "Foma gives a range; 'minutes' is the lower value, 'minutes_max' the upper. Foma: lower value = lower gradient, upper value = higher contrast. Times are for 35mm/120; Adox says reduce sheet-film times by about 10%." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma da un intervalo; «minutes» es el valor inferior y «minutes_max» el superior. Foma: valor inferior = gradiente más bajo, valor superior = más contraste. Los tiempos son para 35 mm/120; Adox indica reducir los tiempos de película plana en torno a un 10 %."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma donne une plage ; « minutes » est la valeur basse, « minutes_max » la valeur haute. Foma : valeur basse = gradient plus faible, valeur haute = contraste plus fort. Les temps sont pour le 35 mm/120 ; Adox conseille de réduire d'environ 10 % les temps des plan-films."
+          }
+        }
+      }
+    },
+    "Foma lists 'Ilford ID 11 / Kodak D76 - stock' as one line." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma agrupa «Ilford ID 11 / Kodak D76 - stock» en una sola línea."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foma regroupe « Ilford ID 11 / Kodak D76 - stock » sur une seule ligne."
+          }
+        }
+      }
+    },
+    "For DynamicChrome D9 at 104 °F: 9:15 at 1+1, 11:00 at 1+2, 13:00 at 1+3. CineStill's older sheet advises against pushing D9." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para DynamicChrome D9 a 104 °F: 9:15 a 1+1, 11:00 a 1+2, 13:00 a 1+3. La ficha antigua de CineStill desaconseja forzar el D9."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour DynamicChrome D9 à 104 °F : 9:15 à 1+1, 11:00 à 1+2, 13:00 à 1+3. L'ancienne fiche de CineStill déconseille de pousser le D9."
+          }
+        }
+      }
+    },
+    "From the a&o imaging (Agfa-licensed) RODINAL instruction leaflet that ADOX links as its Rodinal/Adonal datasheet; ADOX states its Rodinal/Adonal is the same formula. Leaflet appears to date from ~2006." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Del folleto de instrucciones de RODINAL de a&o imaging (con licencia de Agfa) que ADOX enlaza como ficha técnica de su Rodinal/Adonal; ADOX afirma que su Rodinal/Adonal tiene la misma fórmula. El folleto parece ser de ~2006."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiré de la notice RODINAL d'a&o imaging (sous licence Agfa) qu'ADOX propose comme fiche technique de son Rodinal/Adonal ; ADOX affirme que son Rodinal/Adonal a la même formule. La notice semble dater de ~2006."
+          }
+        }
+      }
+    },
+    "From the a&o imaging (Agfa-licensed) RODINAL instruction leaflet that ADOX links as its Rodinal/Adonal datasheet; ADOX states its Rodinal/Adonal is the same formula. Leaflet appears to date from ~2006. Leaflet predates the 2007 T-Max 400 (TMY-2) reformulation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Del folleto de instrucciones de RODINAL de a&o imaging (con licencia de Agfa) que ADOX enlaza como ficha técnica de su Rodinal/Adonal; ADOX afirma que su Rodinal/Adonal tiene la misma fórmula. El folleto parece ser de ~2006. El folleto es anterior a la reformulación de la T-Max 400 (TMY-2) de 2007."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiré de la notice RODINAL d'a&o imaging (sous licence Agfa) qu'ADOX propose comme fiche technique de son Rodinal/Adonal ; ADOX affirme que son Rodinal/Adonal a la même formule. La notice semble dater de ~2006. La notice est antérieure à la reformulation du T-Max 400 (TMY-2) de 2007."
+          }
+        }
+      }
+    },
+    "From the a&o imaging (Agfa-licensed) RODINAL instruction leaflet that ADOX links as its Rodinal/Adonal datasheet; ADOX states its Rodinal/Adonal is the same formula. Leaflet appears to date from ~2006. Sheet gives no EI; iso set to 3200 (Kodak's marketed speed)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Del folleto de instrucciones de RODINAL de a&o imaging (con licencia de Agfa) que ADOX enlaza como ficha técnica de su Rodinal/Adonal; ADOX afirma que su Rodinal/Adonal tiene la misma fórmula. El folleto parece ser de ~2006. La ficha no da IE; se usa ISO 3200 (la sensibilidad comercial de Kodak)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiré de la notice RODINAL d'a&o imaging (sous licence Agfa) qu'ADOX propose comme fiche technique de son Rodinal/Adonal ; ADOX affirme que son Rodinal/Adonal a la même formule. La notice semble dater de ~2006. La fiche ne donne pas d'IE ; ISO réglé sur 3200 (sensibilité commerciale de Kodak)."
+          }
+        }
+      }
+    },
+    "From the a&o imaging (Agfa-licensed) RODINAL instruction leaflet that ADOX links as its Rodinal/Adonal datasheet; ADOX states its Rodinal/Adonal is the same formula. Leaflet appears to date from ~2006. Sheet says only 'Kodak Tri-X' (mapped to Tri-X 400). Leaflet predates Kodak's 2007 Tri-X 400 reformulation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Del folleto de instrucciones de RODINAL de a&o imaging (con licencia de Agfa) que ADOX enlaza como ficha técnica de su Rodinal/Adonal; ADOX afirma que su Rodinal/Adonal tiene la misma fórmula. El folleto parece ser de ~2006. La ficha solo dice «Kodak Tri-X» (se asigna a Tri-X 400). El folleto es anterior a la reformulación de la Tri-X 400 de Kodak en 2007."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiré de la notice RODINAL d'a&o imaging (sous licence Agfa) qu'ADOX propose comme fiche technique de son Rodinal/Adonal ; ADOX affirme que son Rodinal/Adonal a la même formule. La notice semble dater de ~2006. La fiche indique seulement « Kodak Tri-X » (associé au Tri-X 400). La notice est antérieure à la reformulation du Tri-X 400 par Kodak en 2007."
+          }
+        }
+      }
+    },
+    "From the sheet's 'Non-ILFORD Developers' section (Ilford: 'only a general guide')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De la sección «Non-ILFORD Developers» de la ficha (Ilford: «only a general guide»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiré de la section « Non-ILFORD Developers » de la fiche (Ilford : « only a general guide »)."
+          }
+        }
+      }
+    },
+    "Good for up to 24 rolls with reuse. Without reuse, a litre does 8 rolls of 135-36." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da para hasta 24 carretes reutilizándola. Sin reutilizar, un litro revela 8 carretes de 135-36."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jusqu'à 24 films en réutilisant les bains. Sans réutilisation, un litre traite 8 films 135-36."
+          }
+        }
+      }
+    },
+    "Highly concentrated liquid. Dilutions are from the concentrate; the sheet recommends first making a 1+3 stock and diluting that (e.g. 1+31 = stock 1+7). Spiral tank: 1+15, 1+31 or 1+47 (1+47 one-shot); recommended 20–24°C." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Líquido muy concentrado. Las diluciones son a partir del concentrado; la ficha recomienda preparar primero una solución madre 1+3 y diluirla (p. ej., 1+31 = madre 1+7). Tanque de espiral: 1+15, 1+31 o 1+47 (1+47 de un solo uso); recomendado 20–24 °C."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquide très concentré. Les dilutions s'entendent à partir du concentré ; la fiche recommande de préparer d'abord une solution mère 1+3 puis de la diluer (p. ex. 1+31 = mère 1+7). Cuve à spirale : 1+15, 1+31 ou 1+47 (1+47 à usage unique) ; 20–24 °C recommandés."
+          }
+        }
+      }
+    },
+    "Hold the developer at 100 °F ± 0.25 (37.8 °C) in a 38 °C water bath. The other steps can run from 24 to 41 °C." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén el revelador a 100 °F ± 0,25 (37,8 °C) en un baño maría a 38 °C. Los demás pasos pueden ir de 24 a 41 °C."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez le révélateur à 100 °F ± 0,25 (37,8 °C) dans un bain-marie à 38 °C. Les autres étapes peuvent se faire entre 24 et 41 °C."
+          }
+        }
+      }
+    },
+    "Invert the tank 4 times in the first 10 s, then 4 inversions in the first 10 s of each further minute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invierte el tanque 4 veces en los primeros 10 s y luego 4 inversiones en los primeros 10 s de cada minuto siguiente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retournez la cuve 4 fois dans les 10 premières secondes, puis 4 retournements dans les 10 premières secondes de chaque minute suivante"
+          }
+        }
+      }
+    },
+    "Kodak C-41 bleach/fixer: 30 s initial, then 5 s every 30 s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blanqueo/fijador Kodak C-41: 30 s al inicio y luego 5 s cada 30 s"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blanchiment/fixateur Kodak C-41 : 30 s au début, puis 5 s toutes les 30 s"
+          }
+        }
+      }
+    },
+    "Kodak C-41 developer: 30 s initial, then 2 s every 15 s (inversion with quarter turn)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revelador Kodak C-41: 30 s al inicio y luego 2 s cada 15 s (inversión con cuarto de giro)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révélateur Kodak C-41 : 30 s au début, puis 2 s toutes les 15 s (retournement avec quart de tour)"
+          }
+        }
+      }
+    },
+    "Kodak C-41 final rinse: 30 s initial, no further agitation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjuague final Kodak C-41: 30 s al inicio, sin más agitación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rinçage final Kodak C-41 : 30 s au début, sans autre agitation"
+          }
+        }
+      }
+    },
+    "Kodak E-6 small tank: 7-8 inversions in first 15 s, then every 30 s quickly turn tank over 2-3 times" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak E-6 en tanque pequeño: 7-8 inversiones en los primeros 15 s y luego, cada 30 s, voltea el tanque rápidamente 2-3 veces"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak E-6 en petite cuve : 7-8 retournements dans les 15 premières secondes, puis toutes les 30 s retournez vivement la cuve 2-3 fois"
+          }
+        }
+      }
+    },
+    "Kodak E-6 small tank: initial agitation only (7-8 inversions in 15 s)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak E-6 en tanque pequeño: solo agitación inicial (7-8 inversiones en 15 s)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak E-6 en petite cuve : agitation initiale seulement (7-8 retournements en 15 s)"
+          }
+        }
+      }
+    },
+    "Kodak data for 320TXP in 120/220 rolls; F-4017 (2021) now lists Tri-X 320 as sheet film only with no small-tank times." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de Kodak para 320TXP en carretes 120/220; la F-4017 (2021) ya solo incluye la Tri-X 320 como película plana, sin tiempos para tanque pequeño."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données Kodak pour le 320TXP en bobines 120/220 ; la F-4017 (2021) ne présente plus le Tri-X 320 qu'en plan-film, sans temps en petite cuve."
+          }
+        }
+      }
+    },
+    "Kodak data for 320TXP in 120/220 rolls; F-4017 (2021) now lists Tri-X 320 as sheet film only with no small-tank times. Kodak: tank times under 5 min may give uneven development." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de Kodak para 320TXP en carretes 120/220; la F-4017 (2021) ya solo incluye la Tri-X 320 como película plana, sin tiempos para tanque pequeño. Kodak: tiempos de tanque de menos de 5 min pueden dar un revelado irregular."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données Kodak pour le 320TXP en bobines 120/220 ; la F-4017 (2021) ne présente plus le Tri-X 320 qu'en plan-film, sans temps en petite cuve. Kodak : des temps en cuve de moins de 5 min peuvent donner un développement irrégulier."
+          }
+        }
+      }
+    },
+    "Kodak footnote: do not use more dilute than listed; longer times, slightly more speed and grain." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nota de Kodak: no diluir más de lo indicado; tiempos más largos, algo más de sensibilidad y de grano."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note de Kodak : ne pas diluer davantage qu'indiqué ; temps plus longs, un peu plus de sensibilité et de grain."
+          }
+        }
+      }
+    },
+    "Kodak rates T-Max 400 at EI 320 in HC-110 (B)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak expone la T-Max 400 a IE 320 en HC-110 (B)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak expose le T-Max 400 à IE 320 dans le HC-110 (B)."
+          }
+        }
+      }
+    },
+    "Kodak rates T-Max 400 at EI 320 in HC-110 (B). Kodak: tank times under 5 min may give uneven development." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak expone la T-Max 400 a IE 320 en HC-110 (B). Kodak: tiempos de tanque de menos de 5 min pueden dar un revelado irregular."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak expose le T-Max 400 à IE 320 dans le HC-110 (B). Kodak : des temps en cuve de moins de 5 min peuvent donner un développement irrégulier."
+          }
+        }
+      }
+    },
+    "Kodak: EI 12,500/25,000 need a test roll first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak: IE 12.500/25.000 requieren antes un carrete de prueba."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak : IE 12 500/25 000 nécessitent d'abord un film test."
+          }
+        }
+      }
+    },
+    "Kodak: tank times under 5 min may give uneven development." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak: tiempos de tanque de menos de 5 min pueden dar un revelado irregular."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak : des temps en cuve de moins de 5 min peuvent donner un développement irrégulier."
+          }
+        }
+      }
+    },
+    "Kodak: tank times under 5 min may give uneven development. EI 800 uses the normal time (p. 5: one stop under, normal processing)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak: tiempos de tanque de menos de 5 min pueden dar un revelado irregular. IE 800 usa el tiempo normal (pág. 5: un paso de subexposición, revelado normal)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak : des temps en cuve de moins de 5 min peuvent donner un développement irrégulier. IE 800 utilise le temps normal (p. 5 : un IL de sous-exposition, développement normal)."
+          }
+        }
+      }
+    },
+    "Kodak: tank times under 5 min may give uneven development. Kodak: EI 12,500/25,000 need a test roll first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak: tiempos de tanque de menos de 5 min pueden dar un revelado irregular. Kodak: IE 12.500/25.000 requieren antes un carrete de prueba."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodak : des temps en cuve de moins de 5 min peuvent donner un développement irrégulier. Kodak : IE 12 500/25 000 nécessitent d'abord un film test."
+          }
+        }
+      }
+    },
+    "Liquid concentrate based on ILFOTEC HC technology; one-shot or reused within one working session." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentrado líquido basado en la tecnología ILFOTEC HC; de un solo uso o reutilizable dentro de una misma sesión de trabajo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentré liquide basé sur la technologie ILFOTEC HC ; à usage unique ou réutilisable au cours d'une même séance de travail."
+          }
+        }
+      }
+    },
+    "Liquid concentrate, diluted 1+4; one-shot for best quality, can be reused with slight quality loss." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentrado líquido, diluido 1+4; de un solo uso para la mejor calidad, se puede reutilizar con una ligera pérdida de calidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentré liquide, dilué à 1+4 ; à usage unique pour la meilleure qualité, réutilisable avec une légère perte de qualité."
+          }
+        }
+      }
+    },
+    "Liquid concentrate, fine-grain phenidone-hydroquinone developer. Diluted 1+10 to 1+14." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentrado líquido, revelador de grano fino de fenidona-hidroquinona. Diluido de 1+10 a 1+14."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentré liquide, révélateur à grain fin phénidone-hydroquinone. Dilué de 1+10 à 1+14."
+          }
+        }
+      }
+    },
+    "Liquid concentrate, one-shot only (1+9 normal, 1+14 for economy). Not for reuse or replenishment." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentrado líquido, solo de un uso (1+9 normal, 1+14 económico). No se reutiliza ni se regenera."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentré liquide, à usage unique seulement (1+9 normal, 1+14 économique). Ni réutilisation ni régénération."
+          }
+        }
+      }
+    },
+    "Liquid concentrate, one-shot. ADOX says Rodinal and Adonal are identical (original Agfa formula). Adox lists 1+25 to 1+200 (EN page: to 1+500) and asks for at least 5 ml concentrate per 35mm/120 film; manufacturer times only published for 1+25 and 1+50." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentrado líquido, de un solo uso. ADOX dice que Rodinal y Adonal son idénticos (fórmula original de Agfa). Adox indica de 1+25 a 1+200 (página en inglés: hasta 1+500) y pide al menos 5 ml de concentrado por película de 35 mm/120; el fabricante solo publica tiempos para 1+25 y 1+50."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentré liquide, à usage unique. ADOX indique que Rodinal et Adonal sont identiques (formule Agfa d'origine). Adox donne de 1+25 à 1+200 (page anglaise : jusqu'à 1+500) et demande au moins 5 ml de concentré par film 35 mm/120 ; le fabricant ne publie des temps que pour 1+25 et 1+50."
+          }
+        }
+      }
+    },
+    "Liquid concentrate, para-aminophenol (Rodinal-type) one-shot developer. Foma lists 1+25 to 1+100." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentrado líquido, revelador de para-aminofenol (tipo Rodinal) de un solo uso. Foma indica de 1+25 a 1+100."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentré liquide, révélateur au para-aminophénol (type Rodinal) à usage unique. Foma donne de 1+25 à 1+100."
+          }
+        }
+      }
+    },
+    "Liquid concentrate, standard dilution 1:4. Roll film only (Kodak: do not use for sheet film). The T-Max film sheets also give 1:7 and 1:9 times at 75°F only. Kodak's recommended temperature for this developer is 24°C (75°F)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentrado líquido, dilución estándar 1:4. Solo para película en carrete (Kodak: no usar con película plana). Las fichas de las películas T-Max también dan tiempos para 1:7 y 1:9, solo a 75 °F. La temperatura recomendada por Kodak para este revelador es 24 °C (75 °F)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentré liquide, dilution standard 1:4. Films en bobine uniquement (Kodak : ne pas utiliser pour les plan-films). Les fiches des films T-Max donnent aussi des temps à 1:7 et 1:9, à 75 °F seulement. La température recommandée par Kodak pour ce révélateur est 24 °C (75 °F)."
+          }
+        }
+      }
+    },
+    "Liquid concentrate. Dilutions from concentrate: A = 1:15, B = 1:31 (also C 1:19, D 1:39, E 1:47, F 1:79). J-24 does not list dilution H. Kodak film times are for dilution B only." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentrado líquido. Diluciones a partir del concentrado: A = 1:15, B = 1:31 (también C 1:19, D 1:39, E 1:47, F 1:79). La J-24 no incluye la dilución H. Los tiempos de las películas Kodak son solo para la dilución B."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentré liquide. Dilutions à partir du concentré : A = 1:15, B = 1:31 (aussi C 1:19, D 1:39, E 1:47, F 1:79). La J-24 ne mentionne pas la dilution H. Les temps des films Kodak ne concernent que la dilution B."
+          }
+        }
+      }
+    },
+    "Mixed developer keeps 6 weeks, the other baths 8 weeks." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El revelador preparado dura 6 semanas; los demás baños, 8 semanas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le révélateur préparé se conserve 6 semaines, les autres bains 8 semaines."
+          }
+        }
+      }
+    },
+    "No bold (normal-contrast) time given for this dilution at 20°C." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay tiempo en negrita (contraste normal) para esta dilución a 20 °C."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun temps en gras (contraste normal) pour cette dilution à 20 °C."
+          }
+        }
+      }
+    },
+    "No bold time on this row at 24°C." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay tiempo en negrita en esta fila a 24 °C."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun temps en gras sur cette ligne à 24 °C."
+          }
+        }
+      }
+    },
+    "No bold time on this row. From the sheet's 'Non-ILFORD Developers' section (Ilford: 'only a general guide')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay tiempo en negrita en esta fila. De la sección «Non-ILFORD Developers» de la ficha (Ilford: «only a general guide»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun temps en gras sur cette ligne. Tiré de la section « Non-ILFORD Developers » de la fiche (Ilford : « only a general guide »)."
+          }
+        }
+      }
+    },
+    "Powder developer. Mix 1:1 just before use and discard after one batch. J-78's own film tables are for older emulsions, so dev times here come from the current film datasheets." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revelador en polvo. Diluye 1:1 justo antes de usarlo y deséchalo tras una tanda. Las tablas de películas de la propia J-78 son de emulsiones antiguas, así que estos tiempos vienen de las fichas técnicas actuales de las películas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révélateur en poudre. Diluez à 1:1 juste avant l'emploi et jetez-le après un seul développement. Les tableaux de films de la J-78 concernent d'anciennes émulsions, les temps viennent donc des fiches techniques actuelles des films."
+          }
+        }
+      }
+    },
+    "Pre-bleach" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preblanqueo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pré-blanchiment"
+          }
+        }
+      }
+    },
+    "Pre-heat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precalentamiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préchauffage"
+          }
+        }
+      }
+    },
+    "Pre-wash" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prelavado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prélavage"
+          }
+        }
+      }
+    },
+    "Push and pull times are Kodak's general guidelines." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los tiempos de push y pull son las pautas generales de Kodak."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les temps de push et de pull sont les recommandations générales de Kodak."
+          }
+        }
+      }
+    },
+    "Recommended developer (*). Box/nominal rating EI 3200; the sheet gives the ISO speed as 1000/31° to daylight." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revelador recomendado (*). Sensibilidad nominal de caja IE 3200; la ficha da una sensibilidad ISO de 1000/31° con luz de día."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révélateur recommandé (*). Sensibilité nominale IE 3200 ; la fiche donne une sensibilité ISO de 1000/31° en lumière du jour."
+          }
+        }
+      }
+    },
+    "Recommended developer (*). EI 25000 from p. 4 'Meter setting EI 25000/45 manual processing' table (test exposures advised at EI 12500 and above). Box/nominal rating EI 3200; the sheet gives the ISO speed as 1000/31° to daylight." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revelador recomendado (*). IE 25000 de la tabla «Meter setting EI 25000/45 manual processing» de la pág. 4 (se aconsejan exposiciones de prueba a partir de IE 12500). Sensibilidad nominal de caja IE 3200; la ficha da una sensibilidad ISO de 1000/31° con luz de día."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révélateur recommandé (*). IE 25000 tiré du tableau « Meter setting EI 25000/45 manual processing » de la p. 4 (expositions de test conseillées à partir de IE 12500). Sensibilité nominale IE 3200 ; la fiche donne une sensibilité ISO de 1000/31° en lumière du jour."
+          }
+        }
+      }
+    },
+    "Reversal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inversión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inversion"
+          }
+        }
+      }
+    },
+    "Rinse" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjuague"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rinçage"
+          }
+        }
+      }
+    },
+    "Sheet gives beta 0.65." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha da beta 0,65."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche donne bêta 0,65."
+          }
+        }
+      }
+    },
+    "Sheet gives beta 0.65. Sheet lists 'Kodak D76 / Ilford ID 11 - Stamm' as one line." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha da beta 0,65. La ficha agrupa «Kodak D76 / Ilford ID 11 - Stamm» en una sola línea."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche donne bêta 0,65. La fiche regroupe « Kodak D76 / Ilford ID 11 - Stamm » sur une seule ligne."
+          }
+        }
+      }
+    },
+    "Sheet gives beta 0.65. Sheet says 'ADOX FX 39 II'." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha da beta 0,65. La ficha dice «ADOX FX 39 II»."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche donne bêta 0,65. La fiche indique « ADOX FX 39 II »."
+          }
+        }
+      }
+    },
+    "Sheet lists 'Agfa Rodinal'/'Rodinal'; mapped to adox-adonal (Rodinal formula). From the sheet's 'Non-ILFORD Developers' section (Ilford: 'only a general guide')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha indica «Agfa Rodinal»/«Rodinal»; se asigna a Adox Adonal (fórmula Rodinal). De la sección «Non-ILFORD Developers» de la ficha (Ilford: «only a general guide»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche indique « Agfa Rodinal »/« Rodinal » ; associé à l'Adox Adonal (formule Rodinal). Tiré de la section « Non-ILFORD Developers » de la fiche (Ilford : « only a general guide »)."
+          }
+        }
+      }
+    },
+    "Sheet lists 'Agfa Rodinal'/'Rodinal'; mapped to adox-adonal (Rodinal formula). No bold time on this row. From the sheet's 'Non-ILFORD Developers' section (Ilford: 'only a general guide')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha indica «Agfa Rodinal»/«Rodinal»; se asigna a Adox Adonal (fórmula Rodinal). No hay tiempo en negrita en esta fila. De la sección «Non-ILFORD Developers» de la ficha (Ilford: «only a general guide»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche indique « Agfa Rodinal »/« Rodinal » ; associé à l'Adox Adonal (formule Rodinal). Aucun temps en gras sur cette ligne. Tiré de la section « Non-ILFORD Developers » de la fiche (Ilford : « only a general guide »)."
+          }
+        }
+      }
+    },
+    "Sheet lists 'Agfa Rodinal'/'Rodinal'; mapped to adox-adonal (Rodinal formula). Sheet prints the EI 400 time in bold = normal contrast (Gbar 0.62); other times on the row are not bold. From the sheet's 'Non-ILFORD Developers' section (Ilford: 'only a general guide')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha indica «Agfa Rodinal»/«Rodinal»; se asigna a Adox Adonal (fórmula Rodinal). La ficha imprime en negrita el tiempo de IE 400 = contraste normal (Gbar 0,62); los demás tiempos de la fila no están en negrita. De la sección «Non-ILFORD Developers» de la ficha (Ilford: «only a general guide»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche indique « Agfa Rodinal »/« Rodinal » ; associé à l'Adox Adonal (formule Rodinal). La fiche imprime en gras le temps à IE 400 = contraste normal (Gbar 0,62) ; les autres temps de la ligne ne sont pas en gras. Tiré de la section « Non-ILFORD Developers » de la fiche (Ilford : « only a general guide »)."
+          }
+        }
+      }
+    },
+    "Sheet lists 'Rodinal'; mapped to adox-adonal (Rodinal formula). From the sheet's 'Non-ILFORD Developers' section (Ilford: 'only a general guide')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha indica «Rodinal»; se asigna a Adox Adonal (fórmula Rodinal). De la sección «Non-ILFORD Developers» de la ficha (Ilford: «only a general guide»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche indique « Rodinal » ; associé à l'Adox Adonal (formule Rodinal). Tiré de la section « Non-ILFORD Developers » de la fiche (Ilford : « only a general guide »)."
+          }
+        }
+      }
+    },
+    "Sheet lists Kodak HC-110 dilution A (= 1+15). From the sheet's 'Non-ILFORD Developers' section (Ilford: 'only a general guide')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha indica Kodak HC-110 dilución A (= 1+15). De la sección «Non-ILFORD Developers» de la ficha (Ilford: «only a general guide»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche indique Kodak HC-110 dilution A (= 1+15). Tiré de la section « Non-ILFORD Developers » de la fiche (Ilford : « only a general guide »)."
+          }
+        }
+      }
+    },
+    "Sheet lists Kodak HC-110 dilution A (= 1+15). No bold time on this row at 24°C. From the sheet's 'Non-ILFORD Developers' section (Ilford: 'only a general guide')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha indica Kodak HC-110 dilución A (= 1+15). No hay tiempo en negrita en esta fila a 24 °C. De la sección «Non-ILFORD Developers» de la ficha (Ilford: «only a general guide»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche indique Kodak HC-110 dilution A (= 1+15). Aucun temps en gras sur cette ligne à 24 °C. Tiré de la section « Non-ILFORD Developers » de la fiche (Ilford : « only a general guide »)."
+          }
+        }
+      }
+    },
+    "Sheet lists Kodak HC-110 dilution A (= 1+15). Sheet prints the EI 320 time in bold = normal contrast (Gbar 0.62); other times on the row are not bold. From the sheet's 'Non-ILFORD Developers' section (Ilford: 'only a general guide')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha indica Kodak HC-110 dilución A (= 1+15). La ficha imprime en negrita el tiempo de IE 320 = contraste normal (Gbar 0,62); los demás tiempos de la fila no están en negrita. De la sección «Non-ILFORD Developers» de la ficha (Ilford: «only a general guide»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche indique Kodak HC-110 dilution A (= 1+15). La fiche imprime en gras le temps à IE 320 = contraste normal (Gbar 0,62) ; les autres temps de la ligne ne sont pas en gras. Tiré de la section « Non-ILFORD Developers » de la fiche (Ilford : « only a general guide »)."
+          }
+        }
+      }
+    },
+    "Sheet lists Kodak HC-110 dilution B (= 1+31). From the sheet's 'Non-ILFORD Developers' section (Ilford: 'only a general guide')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha indica Kodak HC-110 dilución B (= 1+31). De la sección «Non-ILFORD Developers» de la ficha (Ilford: «only a general guide»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche indique Kodak HC-110 dilution B (= 1+31). Tiré de la section « Non-ILFORD Developers » de la fiche (Ilford : « only a general guide »)."
+          }
+        }
+      }
+    },
+    "Sheet lists Kodak HC-110 dilution B (= 1+31). Sheet prints the EI 400 time in bold = normal contrast (Gbar 0.62); other times on the row are not bold. From the sheet's 'Non-ILFORD Developers' section (Ilford: 'only a general guide')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha indica Kodak HC-110 dilución B (= 1+31). La ficha imprime en negrita el tiempo de IE 400 = contraste normal (Gbar 0,62); los demás tiempos de la fila no están en negrita. De la sección «Non-ILFORD Developers» de la ficha (Ilford: «only a general guide»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche indique Kodak HC-110 dilution B (= 1+31). La fiche imprime en gras le temps à IE 400 = contraste normal (Gbar 0,62) ; les autres temps de la ligne ne sont pas en gras. Tiré de la section « Non-ILFORD Developers » de la fiche (Ilford : « only a general guide »)."
+          }
+        }
+      }
+    },
+    "Sheet prints the EI 250 time in bold = normal contrast (Gbar 0.62); other times on the row are not bold." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha imprime en negrita el tiempo de IE 250 = contraste normal (Gbar 0,62); los demás tiempos de la fila no están en negrita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche imprime en gras le temps à IE 250 = contraste normal (Gbar 0,62) ; les autres temps de la ligne ne sont pas en gras."
+          }
+        }
+      }
+    },
+    "Sheet prints the EI 320 time in bold = normal contrast (Gbar 0.62); other times on the row are not bold." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha imprime en negrita el tiempo de IE 320 = contraste normal (Gbar 0,62); los demás tiempos de la fila no están en negrita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche imprime en gras le temps à IE 320 = contraste normal (Gbar 0,62) ; les autres temps de la ligne ne sont pas en gras."
+          }
+        }
+      }
+    },
+    "Sheet prints the EI 400 time in bold = normal contrast (Gbar 0.62); other times on the row are not bold." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha imprime en negrita el tiempo de IE 400 = contraste normal (Gbar 0,62); los demás tiempos de la fila no están en negrita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche imprime en gras le temps à IE 400 = contraste normal (Gbar 0,62) ; les autres temps de la ligne ne sont pas en gras."
+          }
+        }
+      }
+    },
+    "Sheet prints the EI 400 time in bold = normal contrast (Gbar 0.62); other times on the row are not bold. From the sheet's 'Non-ILFORD Developers' section (Ilford: 'only a general guide')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha imprime en negrita el tiempo de IE 400 = contraste normal (Gbar 0,62); los demás tiempos de la fila no están en negrita. De la sección «Non-ILFORD Developers» de la ficha (Ilford: «only a general guide»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche imprime en gras le temps à IE 400 = contraste normal (Gbar 0,62) ; les autres temps de la ligne ne sont pas en gras. Tiré de la section « Non-ILFORD Developers » de la fiche (Ilford : « only a general guide »)."
+          }
+        }
+      }
+    },
+    "Sheet prints the EI 500 time in bold = normal contrast (Gbar 0.62); other times on the row are not bold." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha imprime en negrita el tiempo de IE 500 = contraste normal (Gbar 0,62); los demás tiempos de la fila no están en negrita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche imprime en gras le temps à IE 500 = contraste normal (Gbar 0,62) ; les autres temps de la ligne ne sont pas en gras."
+          }
+        }
+      }
+    },
+    "Sheet prints the EI 500 time in bold = normal contrast (Gbar 0.62); other times on the row are not bold. From the sheet's 'Non-ILFORD Developers' section (Ilford: 'only a general guide')." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha imprime en negrita el tiempo de IE 500 = contraste normal (Gbar 0,62); los demás tiempos de la fila no están en negrita. De la sección «Non-ILFORD Developers» de la ficha (Ilford: «only a general guide»)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche imprime en gras le temps à IE 500 = contraste normal (Gbar 0,62) ; les autres temps de la ligne ne sont pas en gras. Tiré de la section « Non-ILFORD Developers » de la fiche (Ilford : « only a general guide »)."
+          }
+        }
+      }
+    },
+    "Sheet says 'Kodak Xtol' (stock assumed, as on the Fomapan sheets' curve pages)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha dice «Kodak Xtol» (se supone solución madre, como en las páginas de curvas de las fichas de Fomapan)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche indique « Kodak Xtol » (solution mère supposée, comme sur les pages de courbes des fiches Fomapan)."
+          }
+        }
+      }
+    },
+    "Sheet says 'Kodak Xtol'; its development-curve page labels it 'Kodak Xtol - stock'." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha dice «Kodak Xtol»; su página de curvas de revelado lo indica como «Kodak Xtol - stock»."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche indique « Kodak Xtol » ; sa page de courbes de développement l'appelle « Kodak Xtol - stock »."
+          }
+        }
+      }
+    },
+    "Sheet tabulates by contrast, not EI: this is the Gbar 0.62 time (normal for in-camera use, per the sheet 'Gbar 0.62-0.70'); the sheet gives 10 min for Gbar 0.70. EI 80 = daylight rating; the sheet's tungsten rating EI 40 uses the same times (per the ILFOTEC HC and DD-X sheets)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha organiza por contraste, no por IE: este es el tiempo para Gbar 0,62 (normal para uso en cámara, según la ficha «Gbar 0.62-0.70»); la ficha da 10 min para Gbar 0,70. IE 80 = sensibilidad con luz de día; la sensibilidad para tungsteno de la ficha, IE 40, usa los mismos tiempos (según las fichas de ILFOTEC HC y DD-X)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche est organisée par contraste, pas par IE : c'est le temps pour Gbar 0,62 (normal pour la prise de vue, selon la fiche « Gbar 0.62-0.70 ») ; la fiche donne 10 min pour Gbar 0,70. IE 80 = sensibilité en lumière du jour ; la sensibilité tungstène de la fiche, IE 40, utilise les mêmes temps (selon les fiches ILFOTEC HC et DD-X)."
+          }
+        }
+      }
+    },
+    "Sheet tabulates by contrast, not EI: this is the Gbar 0.62 time (normal for in-camera use, per the sheet 'Gbar 0.62-0.70'); the sheet gives 12 min for Gbar 0.70. EI 80 = daylight rating; the sheet's tungsten rating EI 40 uses the same times (per the ILFOTEC HC and DD-X sheets)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha organiza por contraste, no por IE: este es el tiempo para Gbar 0,62 (normal para uso en cámara, según la ficha «Gbar 0.62-0.70»); la ficha da 12 min para Gbar 0,70. IE 80 = sensibilidad con luz de día; la sensibilidad para tungsteno de la ficha, IE 40, usa los mismos tiempos (según las fichas de ILFOTEC HC y DD-X)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche est organisée par contraste, pas par IE : c'est le temps pour Gbar 0,62 (normal pour la prise de vue, selon la fiche « Gbar 0.62-0.70 ») ; la fiche donne 12 min pour Gbar 0,70. IE 80 = sensibilité en lumière du jour ; la sensibilité tungstène de la fiche, IE 40, utilise les mêmes temps (selon les fiches ILFOTEC HC et DD-X)."
+          }
+        }
+      }
+    },
+    "Sheet tabulates by contrast, not EI: this is the Gbar 0.62 time (normal for in-camera use, per the sheet 'Gbar 0.62-0.70'); the sheet gives 13 min for Gbar 0.70. EI 80 = daylight rating; the sheet's tungsten rating EI 40 uses the same times (per the ILFOTEC HC and DD-X sheets)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha organiza por contraste, no por IE: este es el tiempo para Gbar 0,62 (normal para uso en cámara, según la ficha «Gbar 0.62-0.70»); la ficha da 13 min para Gbar 0,70. IE 80 = sensibilidad con luz de día; la sensibilidad para tungsteno de la ficha, IE 40, usa los mismos tiempos (según las fichas de ILFOTEC HC y DD-X)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche est organisée par contraste, pas par IE : c'est le temps pour Gbar 0,62 (normal pour la prise de vue, selon la fiche « Gbar 0.62-0.70 ») ; la fiche donne 13 min pour Gbar 0,70. IE 80 = sensibilité en lumière du jour ; la sensibilité tungstène de la fiche, IE 40, utilise les mêmes temps (selon les fiches ILFOTEC HC et DD-X)."
+          }
+        }
+      }
+    },
+    "Sheet tabulates by contrast, not EI: this is the Gbar 0.62 time (normal for in-camera use, per the sheet 'Gbar 0.62-0.70'); the sheet gives 14.5 min for Gbar 0.70. EI 80 = daylight rating; the sheet's tungsten rating EI 40 uses the same times (per the ILFOTEC HC and DD-X sheets)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha organiza por contraste, no por IE: este es el tiempo para Gbar 0,62 (normal para uso en cámara, según la ficha «Gbar 0.62-0.70»); la ficha da 14,5 min para Gbar 0,70. IE 80 = sensibilidad con luz de día; la sensibilidad para tungsteno de la ficha, IE 40, usa los mismos tiempos (según las fichas de ILFOTEC HC y DD-X)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche est organisée par contraste, pas par IE : c'est le temps pour Gbar 0,62 (normal pour la prise de vue, selon la fiche « Gbar 0.62-0.70 ») ; la fiche donne 14,5 min pour Gbar 0,70. IE 80 = sensibilité en lumière du jour ; la sensibilité tungstène de la fiche, IE 40, utilise les mêmes temps (selon les fiches ILFOTEC HC et DD-X)."
+          }
+        }
+      }
+    },
+    "Sheet tabulates by contrast, not EI: this is the Gbar 0.62 time (normal for in-camera use, per the sheet 'Gbar 0.62-0.70'); the sheet gives 16 min for Gbar 0.70. EI 80 = daylight rating; the sheet's tungsten rating EI 40 uses the same times (per the ILFOTEC HC and DD-X sheets)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha organiza por contraste, no por IE: este es el tiempo para Gbar 0,62 (normal para uso en cámara, según la ficha «Gbar 0.62-0.70»); la ficha da 16 min para Gbar 0,70. IE 80 = sensibilidad con luz de día; la sensibilidad para tungsteno de la ficha, IE 40, usa los mismos tiempos (según las fichas de ILFOTEC HC y DD-X)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche est organisée par contraste, pas par IE : c'est le temps pour Gbar 0,62 (normal pour la prise de vue, selon la fiche « Gbar 0.62-0.70 ») ; la fiche donne 16 min pour Gbar 0,70. IE 80 = sensibilité en lumière du jour ; la sensibilité tungstène de la fiche, IE 40, utilise les mêmes temps (selon les fiches ILFOTEC HC et DD-X)."
+          }
+        }
+      }
+    },
+    "Sheet tabulates by contrast, not EI: this is the Gbar 0.62 time (normal for in-camera use, per the sheet 'Gbar 0.62-0.70'); the sheet gives 17 min for Gbar 0.70. EI 80 = daylight rating; the sheet's tungsten rating EI 40 uses the same times (per the ILFOTEC HC and DD-X sheets)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha organiza por contraste, no por IE: este es el tiempo para Gbar 0,62 (normal para uso en cámara, según la ficha «Gbar 0.62-0.70»); la ficha da 17 min para Gbar 0,70. IE 80 = sensibilidad con luz de día; la sensibilidad para tungsteno de la ficha, IE 40, usa los mismos tiempos (según las fichas de ILFOTEC HC y DD-X)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche est organisée par contraste, pas par IE : c'est le temps pour Gbar 0,62 (normal pour la prise de vue, selon la fiche « Gbar 0.62-0.70 ») ; la fiche donne 17 min pour Gbar 0,70. IE 80 = sensibilité en lumière du jour ; la sensibilité tungstène de la fiche, IE 40, utilise les mêmes temps (selon les fiches ILFOTEC HC et DD-X)."
+          }
+        }
+      }
+    },
+    "Sheet tabulates by contrast, not EI: this is the Gbar 0.62 time (normal for in-camera use, per the sheet 'Gbar 0.62-0.70'); the sheet gives 20 min for Gbar 0.70. EI 80 = daylight rating; the sheet's tungsten rating EI 40 uses the same times (per the ILFOTEC HC and DD-X sheets)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha organiza por contraste, no por IE: este es el tiempo para Gbar 0,62 (normal para uso en cámara, según la ficha «Gbar 0.62-0.70»); la ficha da 20 min para Gbar 0,70. IE 80 = sensibilidad con luz de día; la sensibilidad para tungsteno de la ficha, IE 40, usa los mismos tiempos (según las fichas de ILFOTEC HC y DD-X)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche est organisée par contraste, pas par IE : c'est le temps pour Gbar 0,62 (normal pour la prise de vue, selon la fiche « Gbar 0.62-0.70 ») ; la fiche donne 20 min pour Gbar 0,70. IE 80 = sensibilité en lumière du jour ; la sensibilité tungstène de la fiche, IE 40, utilise les mêmes temps (selon les fiches ILFOTEC HC et DD-X)."
+          }
+        }
+      }
+    },
+    "Sheet tabulates by contrast, not EI: this is the Gbar 0.62 time (normal for in-camera use, per the sheet 'Gbar 0.62-0.70'); the sheet gives 5 min for Gbar 0.70. EI 80 = daylight rating; the sheet's tungsten rating EI 40 uses the same times (per the ILFOTEC HC and DD-X sheets)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha organiza por contraste, no por IE: este es el tiempo para Gbar 0,62 (normal para uso en cámara, según la ficha «Gbar 0.62-0.70»); la ficha da 5 min para Gbar 0,70. IE 80 = sensibilidad con luz de día; la sensibilidad para tungsteno de la ficha, IE 40, usa los mismos tiempos (según las fichas de ILFOTEC HC y DD-X)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche est organisée par contraste, pas par IE : c'est le temps pour Gbar 0,62 (normal pour la prise de vue, selon la fiche « Gbar 0.62-0.70 ») ; la fiche donne 5 min pour Gbar 0,70. IE 80 = sensibilité en lumière du jour ; la sensibilité tungstène de la fiche, IE 40, utilise les mêmes temps (selon les fiches ILFOTEC HC et DD-X)."
+          }
+        }
+      }
+    },
+    "Sheet tabulates by contrast, not EI: this is the Gbar 0.62 time (normal for in-camera use, per the sheet 'Gbar 0.62-0.70'); the sheet gives 6.5 min for Gbar 0.70. EI 80 = daylight rating; the sheet's tungsten rating EI 40 uses the same times (per the ILFOTEC HC and DD-X sheets)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha organiza por contraste, no por IE: este es el tiempo para Gbar 0,62 (normal para uso en cámara, según la ficha «Gbar 0.62-0.70»); la ficha da 6,5 min para Gbar 0,70. IE 80 = sensibilidad con luz de día; la sensibilidad para tungsteno de la ficha, IE 40, usa los mismos tiempos (según las fichas de ILFOTEC HC y DD-X)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche est organisée par contraste, pas par IE : c'est le temps pour Gbar 0,62 (normal pour la prise de vue, selon la fiche « Gbar 0.62-0.70 ») ; la fiche donne 6,5 min pour Gbar 0,70. IE 80 = sensibilité en lumière du jour ; la sensibilité tungstène de la fiche, IE 40, utilise les mêmes temps (selon les fiches ILFOTEC HC et DD-X)."
+          }
+        }
+      }
+    },
+    "Sheet tabulates by contrast, not EI: this is the Gbar 0.62 time (normal for in-camera use, per the sheet 'Gbar 0.62-0.70'); the sheet gives 8 min for Gbar 0.70. EI 80 = daylight rating; the sheet's tungsten rating EI 40 uses the same times (per the ILFOTEC HC and DD-X sheets)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha organiza por contraste, no por IE: este es el tiempo para Gbar 0,62 (normal para uso en cámara, según la ficha «Gbar 0.62-0.70»); la ficha da 8 min para Gbar 0,70. IE 80 = sensibilidad con luz de día; la sensibilidad para tungsteno de la ficha, IE 40, usa los mismos tiempos (según las fichas de ILFOTEC HC y DD-X)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche est organisée par contraste, pas par IE : c'est le temps pour Gbar 0,62 (normal pour la prise de vue, selon la fiche « Gbar 0.62-0.70 ») ; la fiche donne 8 min pour Gbar 0,70. IE 80 = sensibilité en lumière du jour ; la sensibilité tungstène de la fiche, IE 40, utilise les mêmes temps (selon les fiches ILFOTEC HC et DD-X)."
+          }
+        }
+      }
+    },
+    "Sheet tabulates by contrast, not EI: this is the Gbar 0.62 time (normal for in-camera use, per the sheet 'Gbar 0.62-0.70'); the sheet gives 8.5 min for Gbar 0.70. EI 80 = daylight rating; the sheet's tungsten rating EI 40 uses the same times (per the ILFOTEC HC and DD-X sheets)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ficha organiza por contraste, no por IE: este es el tiempo para Gbar 0,62 (normal para uso en cámara, según la ficha «Gbar 0.62-0.70»); la ficha da 8,5 min para Gbar 0,70. IE 80 = sensibilidad con luz de día; la sensibilidad para tungsteno de la ficha, IE 40, usa los mismos tiempos (según las fichas de ILFOTEC HC y DD-X)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiche est organisée par contraste, pas par IE : c'est le temps pour Gbar 0,62 (normal pour la prise de vue, selon la fiche « Gbar 0.62-0.70 ») ; la fiche donne 8,5 min pour Gbar 0,70. IE 80 = sensibilité en lumière du jour ; la sensibilité tungstène de la fiche, IE 40, utilise les mêmes temps (selon les fiches ILFOTEC HC et DD-X)."
+          }
+        }
+      }
+    },
+    "Stabilizer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estabilizador"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stabilisateur"
+          }
+        }
+      }
+    },
+    "Tap the tank to free air bubbles, give 5 to 7 inversions in the first 5 s, then repeat 5 s of inversions every 30 s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Golpea el tanque para soltar las burbujas de aire, haz de 5 a 7 inversiones en los primeros 5 s y luego repite 5 s de inversiones cada 30 s"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapotez la cuve pour libérer les bulles d'air, faites 5 à 7 retournements dans les 5 premières secondes, puis répétez 5 s de retournements toutes les 30 s"
+          }
+        }
+      }
+    },
+    "The 1 L kit does 16 rolls of 135-36. No push or pull times are published." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El kit de 1 L revela 16 carretes de 135-36. No se publican tiempos de push ni de pull."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le kit de 1 L traite 16 films 135-36. Aucun temps de push ou de pull n'est publié."
+          }
+        }
+      }
+    },
+    "The color developer's published range is 80–104 °F, so this temperature is outside it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El rango publicado del revelador cromógeno es 80–104 °F, así que esta temperatura queda fuera."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La plage publiée du révélateur chromogène est de 80 à 104 °F, cette température est donc en dehors."
+          }
+        }
+      }
+    },
+    "The developer is one-shot. Bleach, fixer and final rinse do 10 rolls of 135-36 per litre." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El revelador es de un solo uso. El blanqueo, el fijador y el enjuague final revelan 10 carretes de 135-36 por litro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le révélateur est à usage unique. Le blanchiment, le fixateur et le rinçage final traitent 10 films 135-36 par litre."
+          }
+        }
+      }
+    },
+    "The roll count adds 2% to the developer time per roll, which is right for the 1 qt / 1 L kit. CineStill gives 4% for 1 pt / 500 ml, 1% for the 2 L powder kit and 0.5% for 1 gal." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El contador de carretes añade un 2 % al tiempo de revelado por carrete, lo correcto para el kit de 1 qt / 1 L. CineStill indica un 4 % para 1 pt / 500 ml, un 1 % para el kit en polvo de 2 L y un 0,5 % para 1 gal."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le compteur de films ajoute 2 % au temps de révélateur par film, ce qui convient au kit de 1 qt / 1 L. CineStill indique 4 % pour 1 pt / 500 ml, 1 % pour le kit en poudre de 2 L et 0,5 % pour 1 gal."
+          }
+        }
+      }
+    },
+    "The roll count follows Bellini's table: the time goes up 15 s every 4 rolls, from 3:15 to 4:00." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El contador de carretes sigue la tabla de Bellini: el tiempo sube 15 s cada 4 carretes, de 3:15 a 4:00."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le compteur de films suit le tableau de Bellini : le temps augmente de 15 s tous les 4 films, de 3:15 à 4:00."
+          }
+        }
+      }
+    },
+    "The roll count follows Kodak's table for the 1 gal chemicals: rolls 1–22 at the normal time, 23–33 with 30 s more, then discard." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El contador de carretes sigue la tabla de Kodak para la química de 1 gal: carretes 1–22 con el tiempo normal, 23–33 con 30 s más, y después se desecha."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le compteur de films suit le tableau de Kodak pour la chimie de 1 gal : films 1 à 22 au temps normal, 23 à 33 avec 30 s de plus, puis jetez les bains."
+          }
+        }
+      }
+    },
+    "Times are for 35mm/120; Adox says reduce sheet-film times by about 10%." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los tiempos son para 35 mm/120; Adox indica reducir los tiempos de película plana en torno a un 10 %."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les temps sont pour le 35 mm/120 ; Adox conseille de réduire d'environ 10 % les temps des plan-films."
+          }
+        }
+      }
+    },
+    "Times are for 35mm/120; Adox says reduce sheet-film times by about 10%. Sheet agitation remark: 30 s continuous, then 10 s per minute." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los tiempos son para 35 mm/120; Adox indica reducir los tiempos de película plana en torno a un 10 %. Nota de agitación de la ficha: 30 s continuos y luego 10 s por minuto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les temps sont pour le 35 mm/120 ; Adox conseille de réduire d'environ 10 % les temps des plan-films. Remarque d'agitation de la fiche : 30 s en continu, puis 10 s par minute."
+          }
+        }
+      }
+    },
+    "Times are for 35mm/120; Adox says reduce sheet-film times by about 10%. Sheet gives beta 0.65 at ISO 100 and beta 0.70 at ISO 125." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los tiempos son para 35 mm/120; Adox indica reducir los tiempos de película plana en torno a un 10 %. La ficha da beta 0,65 a ISO 100 y beta 0,70 a ISO 125."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les temps sont pour le 35 mm/120 ; Adox conseille de réduire d'environ 10 % les temps des plan-films. La fiche donne bêta 0,65 à ISO 100 et bêta 0,70 à ISO 125."
+          }
+        }
+      }
+    },
+    "Times are for 35mm/120; Adox says reduce sheet-film times by about 10%. Sheet: HC-110 dilution B; agitation 'Kodak-Kipp (alle 30s für 5 Sek)'." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los tiempos son para 35 mm/120; Adox indica reducir los tiempos de película plana en torno a un 10 %. Ficha: HC-110 dilución B; agitación «Kodak-Kipp (alle 30s für 5 Sek)»."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les temps sont pour le 35 mm/120 ; Adox conseille de réduire d'environ 10 % les temps des plan-films. Fiche : HC-110 dilution B ; agitation « Kodak-Kipp (alle 30s für 5 Sek) »."
+          }
+        }
+      }
+    },
+    "Times are for 35mm/120; Adox says reduce sheet-film times by about 10%. Sheet: HC-110 dilution D; agitation 'Kodak-Kipp (alle 30s für 5 Sek)'." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los tiempos son para 35 mm/120; Adox indica reducir los tiempos de película plana en torno a un 10 %. Ficha: HC-110 dilución D; agitación «Kodak-Kipp (alle 30s für 5 Sek)»."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les temps sont pour le 35 mm/120 ; Adox conseille de réduire d'environ 10 % les temps des plan-films. Fiche : HC-110 dilution D ; agitation « Kodak-Kipp (alle 30s für 5 Sek) »."
+          }
+        }
+      }
+    },
+    "Times are for 35mm/120; Adox says reduce sheet-film times by about 10%. Sheet: HC-110 dilution E; agitation 'Kodak-Kipp (alle 30s für 5 Sek)'." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los tiempos son para 35 mm/120; Adox indica reducir los tiempos de película plana en torno a un 10 %. Ficha: HC-110 dilución E; agitación «Kodak-Kipp (alle 30s für 5 Sek)»."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les temps sont pour le 35 mm/120 ; Adox conseille de réduire d'environ 10 % les temps des plan-films. Fiche : HC-110 dilution E ; agitation « Kodak-Kipp (alle 30s für 5 Sek) »."
+          }
+        }
+      }
+    },
+    "Times are for D6 diluted 1+1. Undiluted D6 pushes one stop further, so for a normal result in stock D6 use the Pull −1 time." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los tiempos son para D6 diluido 1+1. El D6 sin diluir fuerza un paso más, así que para un resultado normal con D6 puro usa el tiempo de Pull −1."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les temps sont pour le D6 dilué à 1+1. Le D6 non dilué pousse d'un IL de plus : pour un résultat normal en D6 pur, utilisez le temps Pull −1."
+          }
+        }
+      }
+    },
+    "Times include a 10 s drain." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los tiempos incluyen 10 s de escurrido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les temps incluent 10 s d'égouttage."
+          }
+        }
+      }
+    },
+    "Times include a 10–20 s drain." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los tiempos incluyen 10–20 s de escurrido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les temps incluent 10 à 20 s d'égouttage."
+          }
+        }
+      }
+    },
+    "Times only from the Adox CHS 100 II and Silvermax film datasheets (current product is sold as Atomal 49)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempos solo de las fichas técnicas de las películas Adox CHS 100 II y Silvermax (el producto actual se vende como Atomal 49)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps tirés uniquement des fiches techniques des films Adox CHS 100 II et Silvermax (le produit actuel est vendu sous le nom Atomal 49)."
+          }
+        }
+      }
+    },
+    "Times only from the Adox CHS 100 II and Silvermax film datasheets." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempos solo de las fichas técnicas de las películas Adox CHS 100 II y Silvermax."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps tirés uniquement des fiches techniques des films Adox CHS 100 II et Silvermax."
+          }
+        }
+      }
+    },
+    "Times only from the Adox CHS 100 II and Silvermax film datasheets. CHS 100 II sheet specifies 30 s continuous then 10 s per minute for FX-39 (row-level agitation override)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempos solo de las fichas técnicas de las películas Adox CHS 100 II y Silvermax. La ficha de la CHS 100 II indica para el FX-39 30 s continuos y luego 10 s por minuto (agitación propia de esa fila)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps tirés uniquement des fiches techniques des films Adox CHS 100 II et Silvermax. La fiche du CHS 100 II indique pour le FX-39 30 s en continu puis 10 s par minute (agitation propre à cette ligne)."
+          }
+        }
+      }
+    },
+    "To reuse, pour the used and unused developer back together and top up to full volume. Reuse isn't recommended for push processing and works less well at lower temperatures." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para reutilizarlo, junta el revelador usado con el no usado y completa hasta el volumen total. No se recomienda reutilizarlo para forzar y funciona peor a temperaturas más bajas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour réutiliser, reversez ensemble le révélateur usagé et le neuf, puis complétez jusqu'au volume total. La réutilisation est déconseillée pour le développement poussé et fonctionne moins bien à basse température."
+          }
+        }
+      }
+    },
+    "Two-part powder (A + B) made up to a stock solution; use stock or dilute 1+1 / 1+3 for one-shot use." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polvo en dos partes (A + B) que se prepara como solución madre; úsala pura o diluida 1+1 / 1+3 para un solo uso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poudre en deux parties (A + B) à préparer en solution mère ; utilisez-la pure ou diluée à 1+1 / 1+3 en usage unique."
+          }
+        }
+      }
+    },
+    "Two-part powder making 1 litre of working solution; Foma publishes times for undiluted (stock) use only." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polvo en dos partes que da 1 litro de solución de trabajo; Foma solo publica tiempos para uso sin diluir (solución madre)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poudre en deux parties donnant 1 litre de solution de travail ; Foma ne publie des temps que pour l'usage non dilué (solution mère)."
+          }
+        }
+      }
+    },
+    "Two-part powder, extra-fine-grain developer; loses some film speed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polvo en dos partes, revelador de grano extrafino; pierde algo de sensibilidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poudre en deux parties, révélateur à grain extra-fin ; fait perdre un peu de sensibilité."
+          }
+        }
+      }
+    },
+    "Two-part powder, fine-grain speed-enhancing developer; suited to push processing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polvo en dos partes, revelador de grano fino que aumenta la sensibilidad; adecuado para forzar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poudre en deux parties, révélateur à grain fin qui augmente la sensibilité ; adapté au développement poussé."
+          }
+        }
+      }
+    },
+    "Two-part powder. Use 1:1 once and discard; use at least 100 mL of stock per 135-36/120 roll when diluting. The 2018 J-109 lists only stock and 1:1." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polvo en dos partes. Úsalo a 1:1 una vez y deséchalo; al diluir, usa al menos 100 mL de solución madre por carrete 135-36/120. La J-109 de 2018 solo incluye solución madre y 1:1."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poudre en deux parties. À 1:1, utilisez-le une fois puis jetez-le ; en dilution, comptez au moins 100 mL de solution mère par film 135-36/120. La J-109 de 2018 ne donne que la solution mère et 1:1."
+          }
+        }
+      }
+    },
+    "Wash" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavage"
+          }
+        }
+      }
+    },
+    "Without a temperature-controlled water bath, mix the developer 2 °F (1 °C) warmer." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin un baño maría con control de temperatura, prepara el revelador 2 °F (1 °C) más caliente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans bain-marie régulé en température, préparez le révélateur 2 °F (1 °C) plus chaud."
+          }
+        }
+      }
+    },
+    "Without a water bath, mix 2–4 °F (1–2 °C) warmer." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin baño maría, prepara los baños 2–4 °F (1–2 °C) más calientes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans bain-marie, préparez les bains 2 à 4 °F (1 à 2 °C) plus chauds."
+          }
+        }
+      }
+    },
+    "p. 1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 1"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 1"
+          }
+        }
+      }
+    },
+    "p. 1, 'Processing by hand at 20 °C' table" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 1, tabla «Processing by hand at 20 °C»"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 1, tableau « Processing by hand at 20 °C »"
+          }
+        }
+      }
+    },
+    "p. 1, Development table" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 1, tabla de revelado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 1, tableau de développement"
+          }
+        }
+      }
+    },
+    "p. 1, Development table (20 °C column)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 1, tabla de revelado (columna de 20 °C)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 1, tableau de développement (colonne 20 °C)"
+          }
+        }
+      }
+    },
+    "p. 1, Development table (30 °C column)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 1, tabla de revelado (columna de 30 °C)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 1, tableau de développement (colonne 30 °C)"
+          }
+        }
+      }
+    },
+    "p. 10, T-MAX Developer Small-Tank table (PROFESSIONAL TRI-X 320 / 320TXP)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 10, tabla T-MAX Developer Small-Tank (PROFESSIONAL TRI-X 320 / 320TXP)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 10, tableau T-MAX Developer Small-Tank (PROFESSIONAL TRI-X 320 / 320TXP)"
+          }
+        }
+      }
+    },
+    "p. 2, Choosing the best ILFORD developer (Pictorial Contrast table, 20°C)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 2, Choosing the best ILFORD developer (tabla Pictorial Contrast, 20 °C)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 2, Choosing the best ILFORD developer (tableau Pictorial Contrast, 20 °C)"
+          }
+        }
+      }
+    },
+    "p. 2, Developing times ADOX CHS 100 II table" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 2, tabla Developing times ADOX CHS 100 II"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 2, tableau Developing times ADOX CHS 100 II"
+          }
+        }
+      }
+    },
+    "p. 2, Development times (spiral tank, 20°C)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 2, tiempos de revelado (tanque de espiral, 20 °C)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 2, temps de développement (cuve à spirale, 20 °C)"
+          }
+        }
+      }
+    },
+    "p. 2, Diagram 1 (contrast gamma 0.65, small tank)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 2, diagrama 1 (contraste gamma 0,65, tanque pequeño)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 2, diagramme 1 (contraste gamma 0,65, petite cuve)"
+          }
+        }
+      }
+    },
+    "p. 2, Entwicklungszeiten SILVERMAX table" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 2, tabla Entwicklungszeiten SILVERMAX"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 2, tableau Entwicklungszeiten SILVERMAX"
+          }
+        }
+      }
+    },
+    "p. 3, Development times (spiral tank, 20°C)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 3, tiempos de revelado (tanque de espiral, 20 °C)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 3, temps de développement (cuve à spirale, 20 °C)"
+          }
+        }
+      }
+    },
+    "p. 3, Small Tank Processing—Rolls" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 3, Small Tank Processing—Rolls"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 3, Small Tank Processing—Rolls"
+          }
+        }
+      }
+    },
+    "p. 3, Small Tank Processing—Rolls; p. 1, Pushing Exposure table (EI 200 = normal processing)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 3, Small Tank Processing—Rolls; pág. 1, tabla Pushing Exposure (IE 200 = revelado normal)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 3, Small Tank Processing—Rolls ; p. 1, tableau Pushing Exposure (IE 200 = développement normal)"
+          }
+        }
+      }
+    },
+    "p. 3, Small Tank Processing—Rolls; p. 2, EI table (HC-110 B = EI 320)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 3, Small Tank Processing—Rolls; pág. 2, tabla de IE (HC-110 B = IE 320)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 3, Small Tank Processing—Rolls ; p. 2, tableau des IE (HC-110 B = IE 320)"
+          }
+        }
+      }
+    },
+    "p. 3, Small Tank Processing—Rolls; p. 2, EI table (HC-110 B = EI 320); p. 5, Push Processing, Small Tank—Rolls" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 3, Small Tank Processing—Rolls; pág. 2, tabla de IE (HC-110 B = IE 320); pág. 5, Push Processing, Small Tank—Rolls"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 3, Small Tank Processing—Rolls ; p. 2, tableau des IE (HC-110 B = IE 320) ; p. 5, Push Processing, Small Tank—Rolls"
+          }
+        }
+      }
+    },
+    "p. 3, Small Tank Processing—Rolls; p. 2, Pushing Exposure table (EI 800 = normal processing)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 3, Small Tank Processing—Rolls; pág. 2, tabla Pushing Exposure (IE 800 = revelado normal)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 3, Small Tank Processing—Rolls ; p. 2, tableau Pushing Exposure (IE 800 = développement normal)"
+          }
+        }
+      }
+    },
+    "p. 3, Small Tank Processing—Rolls; p. 2, Pushing Exposure table (EI 800 = normal processing); p. 5, Push Processing, Small Tank—Rolls" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 3, Small Tank Processing—Rolls; pág. 2, tabla Pushing Exposure (IE 800 = revelado normal); pág. 5, Push Processing, Small Tank—Rolls"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 3, Small Tank Processing—Rolls ; p. 2, tableau Pushing Exposure (IE 800 = développement normal) ; p. 5, Push Processing, Small Tank—Rolls"
+          }
+        }
+      }
+    },
+    "p. 3, Small Tank Processing—Rolls; p. 5, Push Processing, Small Tank—Rolls" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 3, Small Tank Processing—Rolls; pág. 5, Push Processing, Small Tank—Rolls"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 3, Small Tank Processing—Rolls ; p. 5, Push Processing, Small Tank—Rolls"
+          }
+        }
+      }
+    },
+    "p. 3, Small-Tank table (TRI-X 400); p. 5, Push Processing text; p. 6, Small Tank push table (EI 1600/3200)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 3, tabla Small-Tank (TRI-X 400); pág. 5, texto Push Processing; pág. 6, tabla de push Small Tank (IE 1600/3200)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 3, tableau Small-Tank (TRI-X 400) ; p. 5, texte Push Processing ; p. 6, tableau de push Small Tank (IE 1600/3200)"
+          }
+        }
+      }
+    },
+    "p. 4, Development times (spiral tank, 20°C)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 4, tiempos de revelado (tanque de espiral, 20 °C)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 4, temps de développement (cuve à spirale, 20 °C)"
+          }
+        }
+      }
+    },
+    "p. 4, Development times (spiral tank, 24°C)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 4, tiempos de revelado (tanque de espiral, 24 °C)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 4, temps de développement (cuve à spirale, 24 °C)"
+          }
+        }
+      }
+    },
+    "p. 4, Development times table (24°C/75°F column)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 4, tabla de tiempos de revelado (columna de 24 °C/75 °F)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 4, tableau des temps de développement (colonne 24 °C/75 °F)"
+          }
+        }
+      }
+    },
+    "p. 4, Development times table (24°C/75°F columns)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 4, tabla de tiempos de revelado (columnas de 24 °C/75 °F)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 4, tableau des temps de développement (colonnes 24 °C/75 °F)"
+          }
+        }
+      }
+    },
+    "p. 4, Roll Films, Small Tank, Dilution B (PROFESSIONAL TRI-X 320 / 320TXP)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 4, Roll Films, Small Tank, Dilution B (PROFESSIONAL TRI-X 320 / 320TXP)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 4, Roll Films, Small Tank, Dilution B (PROFESSIONAL TRI-X 320 / 320TXP)"
+          }
+        }
+      }
+    },
+    "p. 4, Small-Tank Processing table" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 4, tabla Small-Tank Processing"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 4, tableau Small-Tank Processing"
+          }
+        }
+      }
+    },
+    "p. 5 (PDF p. 8), 1.4 Developing times of FOMAPAN films" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 5 (pág. 8 del PDF), 1.4 Developing times of FOMAPAN films"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 5 (p. 8 du PDF), 1.4 Developing times of FOMAPAN films"
+          }
+        }
+      }
+    },
+    "p. 6 (PDF p. 9), Developing times of FOMAPAN films in other manufacturer's developers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 6 (pág. 9 del PDF), Developing times of FOMAPAN films in other manufacturer's developers"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 6 (p. 9 du PDF), Developing times of FOMAPAN films in other manufacturer's developers"
+          }
+        }
+      }
+    },
+    "p. 6, Table 1 Small Tanks (TRI-X 320 / 320TXP, 120/220)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 6, Table 1 Small Tanks (TRI-X 320 / 320TXP, 120/220)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 6, Table 1 Small Tanks (TRI-X 320 / 320TXP, 120/220)"
+          }
+        }
+      }
+    },
+    "p. 7, ILFORD & KENTMERE FILMS table (1+47 column, 20°C)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 7, tabla ILFORD & KENTMERE FILMS (columna 1+47, 20 °C)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 7, tableau ILFORD & KENTMERE FILMS (colonne 1+47, 20 °C)"
+          }
+        }
+      }
+    },
+    "p. 9 (cycle, agitation), p. 13 (push/pull), p. 6 (capacity)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pág. 9 (ciclo, agitación), pág. 13 (push/pull), pág. 6 (capacidad)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 9 (cycle, agitation), p. 13 (push/pull), p. 6 (capacité)"
+          }
+        }
+      }
+    },
+    "pp. 1–2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "págs. 1–2"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 1–2"
+          }
+        }
+      }
+    },
+    "pp. 2–3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "págs. 2–3"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 2–3"
+          }
+        }
+      }
+    },
+    "pp. 3–4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "págs. 3–4"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 3–4"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

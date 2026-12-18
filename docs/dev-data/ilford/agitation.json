@@ -1,0 +1,10 @@
+[
+  {
+    "id": "ilford",
+    "initial_seconds": 10,
+    "interval_seconds": 60,
+    "duration_seconds": 10,
+    "label": "Invert the tank 4 times in the first 10 s, then 4 inversions in the first 10 s of each further minute",
+    "source": "https://web.archive.org/web/20250908220715id_/https://www.ilfordphoto.com/amfile/file/download/file/1903/product/693/"
+  }
+]

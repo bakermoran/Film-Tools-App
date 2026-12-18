@@ -1,0 +1,740 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CAFE0000000000000000000B /* ExposureTimerWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CAFE00000000000000000002 /* ExposureTimerWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		881D224F2D5AE7CA00FBE100 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 881D22362D5AE7C800FBE100 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 881D223D2D5AE7C800FBE100;
+			remoteInfo = "Film Tools";
+		};
+		881D22592D5AE7CA00FBE100 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 881D22362D5AE7C800FBE100 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 881D223D2D5AE7C800FBE100;
+			remoteInfo = "Film Tools";
+		};
+		CAFE0000000000000000000C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 881D22362D5AE7C800FBE100 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CAFE00000000000000000001;
+			remoteInfo = ExposureTimerWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CAFE0000000000000000000A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CAFE0000000000000000000B /* ExposureTimerWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		881D223E2D5AE7C800FBE100 /* Film Tools.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Film Tools.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		881D224E2D5AE7CA00FBE100 /* Film ToolsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Film ToolsTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		881D22582D5AE7CA00FBE100 /* Film ToolsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Film ToolsUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAFE00000000000000000002 /* ExposureTimerWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ExposureTimerWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		CAFE0000000000000000000E /* Exceptions for "ExposureTimerWidget" folder in "ExposureTimerWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = CAFE00000000000000000001 /* ExposureTimerWidget */;
+		};
+		CAFE0000000000000000000F /* Exceptions for "Film Tools" folder in "ExposureTimerWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/ExposureTimerAttributes.swift,
+			);
+			target = CAFE00000000000000000001 /* ExposureTimerWidget */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		881D22402D5AE7C800FBE100 /* Film Tools */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CAFE0000000000000000000F /* Exceptions for "Film Tools" folder in "ExposureTimerWidget" target */,
+			);
+			path = "Film Tools";
+			sourceTree = "<group>";
+		};
+		881D22512D5AE7CA00FBE100 /* Film ToolsTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Film ToolsTests";
+			sourceTree = "<group>";
+		};
+		881D225B2D5AE7CA00FBE100 /* Film ToolsUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Film ToolsUITests";
+			sourceTree = "<group>";
+		};
+		CAFE00000000000000000003 /* ExposureTimerWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CAFE0000000000000000000E /* Exceptions for "ExposureTimerWidget" folder in "ExposureTimerWidget" target */,
+			);
+			path = ExposureTimerWidget;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		881D223B2D5AE7C800FBE100 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		881D224B2D5AE7CA00FBE100 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		881D22552D5AE7CA00FBE100 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFE00000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		881D22352D5AE7C800FBE100 = {
+			isa = PBXGroup;
+			children = (
+				881D22402D5AE7C800FBE100 /* Film Tools */,
+				881D22512D5AE7CA00FBE100 /* Film ToolsTests */,
+				881D225B2D5AE7CA00FBE100 /* Film ToolsUITests */,
+				CAFE00000000000000000003 /* ExposureTimerWidget */,
+				881D223F2D5AE7C800FBE100 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		881D223F2D5AE7C800FBE100 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				881D223E2D5AE7C800FBE100 /* Film Tools.app */,
+				881D224E2D5AE7CA00FBE100 /* Film ToolsTests.xctest */,
+				881D22582D5AE7CA00FBE100 /* Film ToolsUITests.xctest */,
+				CAFE00000000000000000002 /* ExposureTimerWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		881D223D2D5AE7C800FBE100 /* Film Tools */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 881D22622D5AE7CA00FBE100 /* Build configuration list for PBXNativeTarget "Film Tools" */;
+			buildPhases = (
+				881D223A2D5AE7C800FBE100 /* Sources */,
+				881D223B2D5AE7C800FBE100 /* Frameworks */,
+				881D223C2D5AE7C800FBE100 /* Resources */,
+				CAFE0000000000000000000A /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CAFE0000000000000000000D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				881D22402D5AE7C800FBE100 /* Film Tools */,
+			);
+			name = "Film Tools";
+			packageProductDependencies = (
+			);
+			productName = "Film Tools";
+			productReference = 881D223E2D5AE7C800FBE100 /* Film Tools.app */;
+			productType = "com.apple.product-type.application";
+		};
+		881D224D2D5AE7CA00FBE100 /* Film ToolsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 881D22652D5AE7CA00FBE100 /* Build configuration list for PBXNativeTarget "Film ToolsTests" */;
+			buildPhases = (
+				881D224A2D5AE7CA00FBE100 /* Sources */,
+				881D224B2D5AE7CA00FBE100 /* Frameworks */,
+				881D224C2D5AE7CA00FBE100 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				881D22502D5AE7CA00FBE100 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				881D22512D5AE7CA00FBE100 /* Film ToolsTests */,
+			);
+			name = "Film ToolsTests";
+			packageProductDependencies = (
+			);
+			productName = "Film ToolsTests";
+			productReference = 881D224E2D5AE7CA00FBE100 /* Film ToolsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		881D22572D5AE7CA00FBE100 /* Film ToolsUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 881D22682D5AE7CA00FBE100 /* Build configuration list for PBXNativeTarget "Film ToolsUITests" */;
+			buildPhases = (
+				881D22542D5AE7CA00FBE100 /* Sources */,
+				881D22552D5AE7CA00FBE100 /* Frameworks */,
+				881D22562D5AE7CA00FBE100 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				881D225A2D5AE7CA00FBE100 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				881D225B2D5AE7CA00FBE100 /* Film ToolsUITests */,
+			);
+			name = "Film ToolsUITests";
+			packageProductDependencies = (
+			);
+			productName = "Film ToolsUITests";
+			productReference = 881D22582D5AE7CA00FBE100 /* Film ToolsUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		CAFE00000000000000000001 /* ExposureTimerWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAFE00000000000000000007 /* Build configuration list for PBXNativeTarget "ExposureTimerWidget" */;
+			buildPhases = (
+				CAFE00000000000000000004 /* Sources */,
+				CAFE00000000000000000005 /* Frameworks */,
+				CAFE00000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CAFE00000000000000000003 /* ExposureTimerWidget */,
+			);
+			name = ExposureTimerWidget;
+			packageProductDependencies = (
+			);
+			productName = ExposureTimerWidget;
+			productReference = CAFE00000000000000000002 /* ExposureTimerWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		881D22362D5AE7C800FBE100 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					881D223D2D5AE7C800FBE100 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					881D224D2D5AE7CA00FBE100 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = 881D223D2D5AE7C800FBE100;
+					};
+					881D22572D5AE7CA00FBE100 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = 881D223D2D5AE7C800FBE100;
+					};
+					CAFE00000000000000000001 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+				};
+			};
+			buildConfigurationList = 881D22392D5AE7C800FBE100 /* Build configuration list for PBXProject "Film Tools" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				es,
+				fr,
+			);
+			mainGroup = 881D22352D5AE7C800FBE100;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 881D223F2D5AE7C800FBE100 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				881D223D2D5AE7C800FBE100 /* Film Tools */,
+				881D224D2D5AE7CA00FBE100 /* Film ToolsTests */,
+				881D22572D5AE7CA00FBE100 /* Film ToolsUITests */,
+				CAFE00000000000000000001 /* ExposureTimerWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		881D223C2D5AE7C800FBE100 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		881D224C2D5AE7CA00FBE100 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		881D22562D5AE7CA00FBE100 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFE00000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		881D223A2D5AE7C800FBE100 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		881D224A2D5AE7CA00FBE100 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		881D22542D5AE7CA00FBE100 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFE00000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		881D22502D5AE7CA00FBE100 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 881D223D2D5AE7C800FBE100 /* Film Tools */;
+			targetProxy = 881D224F2D5AE7CA00FBE100 /* PBXContainerItemProxy */;
+		};
+		881D225A2D5AE7CA00FBE100 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 881D223D2D5AE7C800FBE100 /* Film Tools */;
+			targetProxy = 881D22592D5AE7CA00FBE100 /* PBXContainerItemProxy */;
+		};
+		CAFE0000000000000000000D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CAFE00000000000000000001 /* ExposureTimerWidget */;
+			targetProxy = CAFE0000000000000000000C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		881D22602D5AE7CA00FBE100 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		881D22612D5AE7CA00FBE100 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		881D22632D5AE7CA00FBE100 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Film Tools/Preview Content\"";
+				DEVELOPMENT_TEAM = T7VLZ88WL5;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Film Tools";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The light meter measures how bright your scene is through the camera. Nothing is recorded or saved.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bakermoran.FilmUtilities;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		881D22642D5AE7CA00FBE100 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Film Tools/Preview Content\"";
+				DEVELOPMENT_TEAM = T7VLZ88WL5;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Film Tools";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The light meter measures how bright your scene is through the camera. Nothing is recorded or saved.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bakermoran.FilmUtilities;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		881D22662D5AE7CA00FBE100 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bakermoran.FilmUtilitiesTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Film Tools.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Film Tools";
+			};
+			name = Debug;
+		};
+		881D22672D5AE7CA00FBE100 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bakermoran.FilmUtilitiesTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Film Tools.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Film Tools";
+			};
+			name = Release;
+		};
+		881D22692D5AE7CA00FBE100 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bakermoran.FilmUtilitiesUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "Film Tools";
+			};
+			name = Debug;
+		};
+		881D226A2D5AE7CA00FBE100 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bakermoran.FilmUtilitiesUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "Film Tools";
+			};
+			name = Release;
+		};
+		CAFE00000000000000000008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T7VLZ88WL5;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ExposureTimerWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Exposure Timer";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bakermoran.FilmUtilities.ExposureTimerWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CAFE00000000000000000009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T7VLZ88WL5;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ExposureTimerWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Exposure Timer";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bakermoran.FilmUtilities.ExposureTimerWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		881D22392D5AE7C800FBE100 /* Build configuration list for PBXProject "Film Tools" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				881D22602D5AE7CA00FBE100 /* Debug */,
+				881D22612D5AE7CA00FBE100 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		881D22622D5AE7CA00FBE100 /* Build configuration list for PBXNativeTarget "Film Tools" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				881D22632D5AE7CA00FBE100 /* Debug */,
+				881D22642D5AE7CA00FBE100 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		881D22652D5AE7CA00FBE100 /* Build configuration list for PBXNativeTarget "Film ToolsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				881D22662D5AE7CA00FBE100 /* Debug */,
+				881D22672D5AE7CA00FBE100 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		881D22682D5AE7CA00FBE100 /* Build configuration list for PBXNativeTarget "Film ToolsUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				881D22692D5AE7CA00FBE100 /* Debug */,
+				881D226A2D5AE7CA00FBE100 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAFE00000000000000000007 /* Build configuration list for PBXNativeTarget "ExposureTimerWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAFE00000000000000000008 /* Debug */,
+				CAFE00000000000000000009 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 881D22362D5AE7C800FBE100 /* Project object */;
+}

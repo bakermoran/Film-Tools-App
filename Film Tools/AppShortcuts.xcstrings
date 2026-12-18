@@ -1,0 +1,41 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Reciprocity for ${film} in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Reciprocity for ${film} in ${applicationName}",
+              "Correct for reciprocity in ${applicationName}",
+              "${applicationName} reciprocity"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Reciprocidad de ${film} en ${applicationName}",
+              "Corregir la reciprocidad en ${applicationName}",
+              "Reciprocidad en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Réciprocité pour ${film} dans ${applicationName}",
+              "Corriger la réciprocité dans ${applicationName}",
+              "Réciprocité ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

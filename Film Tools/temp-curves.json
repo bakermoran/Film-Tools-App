@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ilford",
+    "reference_c": 20,
+    "min_c": 14,
+    "max_c": 24,
+    "points": [
+      {
+        "temp_c": 14,
+        "factor": 1.78
+      },
+      {
+        "temp_c": 15,
+        "factor": 1.62
+      },
+      {
+        "temp_c": 16,
+        "factor": 1.47
+      },
+      {
+        "temp_c": 17,
+        "factor": 1.34
+      },
+      {
+        "temp_c": 18,
+        "factor": 1.21
+      },
+      {
+        "temp_c": 19,
+        "factor": 1.1
+      },
+      {
+        "temp_c": 20,
+        "factor": 1.0
+      },
+      {
+        "temp_c": 21,
+        "factor": 0.91
+      },
+      {
+        "temp_c": 22,
+        "factor": 0.83
+      },
+      {
+        "temp_c": 23,
+        "factor": 0.75
+      },
+      {
+        "temp_c": 24,
+        "factor": 0.68
+      }
+    ],
+    "source": "https://web.archive.org/web/20250908220715id_/https://www.ilfordphoto.com/amfile/file/download/file/1903/product/693/",
+    "page": "p. 4, Processing at Different Temperatures (°C chart); same chart in every Ilford/Kentmere film sheet used"
+  },
+  {
+    "id": "foma",
+    "reference_c": 20,
+    "min_c": 16,
+    "max_c": 26,
+    "points": [
+      {
+        "temp_c": 16,
+        "factor": 1.45
+      },
+      {
+        "temp_c": 18,
+        "factor": 1.2
+      },
+      {
+        "temp_c": 20,
+        "factor": 1.0
+      },
+      {
+        "temp_c": 22,
+        "factor": 0.85
+      },
+      {
+        "temp_c": 24,
+        "factor": 0.75
+      },
+      {
+        "temp_c": 26,
+        "factor": 0.6
+      }
+    ],
+    "source": "https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information",
+    "page": "p. 5 (PDF p. 8), 'Time corrections for temperatures differing from the recommended 20 °C' table"
+  }
+]

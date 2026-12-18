@@ -1,0 +1,104 @@
+[
+  {
+    "id": "ilford-id11",
+    "brand": "Ilford",
+    "name": "ID-11",
+    "process": "bw",
+    "dilutions": [
+      "stock",
+      "1+1",
+      "1+3"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Two-part powder (A + B) made up to a stock solution; use stock or dilute 1+1 / 1+3 for one-shot use.",
+    "source": "https://web.archive.org/web/20240914113546id_/https://www.ilfordphoto.com/amfile/file/download/file/1829/product/2151/"
+  },
+  {
+    "id": "ilford-ddx",
+    "brand": "Ilford",
+    "name": "Ilfotec DD-X",
+    "process": "bw",
+    "dilutions": [
+      "1+4"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Liquid concentrate, diluted 1+4; one-shot for best quality, can be reused with slight quality loss.",
+    "source": "https://www.ilfordphoto.com/wp/wp-content/uploads/2019/08/ILFOTEC-DDX-AUG19.pdf"
+  },
+  {
+    "id": "ilford-ilfotec-hc",
+    "brand": "Ilford",
+    "name": "Ilfotec HC",
+    "process": "bw",
+    "dilutions": [
+      "1+15",
+      "1+31",
+      "1+47"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Highly concentrated liquid. Dilutions are from the concentrate; the sheet recommends first making a 1+3 stock and diluting that (e.g. 1+31 = stock 1+7). Spiral tank: 1+15, 1+31 or 1+47 (1+47 one-shot); recommended 20–24°C.",
+    "source": "https://www.ilfordphoto.com/wp/wp-content/uploads/2025/02/ILFOTEC-HC-200225.pdf"
+  },
+  {
+    "id": "ilford-ilfotec-lc29",
+    "brand": "Ilford",
+    "name": "Ilfotec LC29",
+    "process": "bw",
+    "dilutions": [
+      "1+9",
+      "1+19",
+      "1+29"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Liquid concentrate based on ILFOTEC HC technology; one-shot or reused within one working session.",
+    "source": "https://web.archive.org/web/20251221223449id_/https://www.ilfordphoto.com/amfile/file/download/file/1951/product/547/"
+  },
+  {
+    "id": "ilford-ilfosol-3",
+    "brand": "Ilford",
+    "name": "Ilfosol 3",
+    "process": "bw",
+    "dilutions": [
+      "1+9",
+      "1+14"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Liquid concentrate, one-shot only (1+9 normal, 1+14 for economy). Not for reuse or replenishment.",
+    "source": "https://www.ilfordphoto.com/wp/wp-content/uploads/2024/09/Ilfosol3-Sept2024.pdf"
+  },
+  {
+    "id": "ilford-perceptol",
+    "brand": "Ilford",
+    "name": "Perceptol",
+    "process": "bw",
+    "dilutions": [
+      "stock",
+      "1+1",
+      "1+3"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Two-part powder, extra-fine-grain developer; loses some film speed.",
+    "source": "https://web.archive.org/web/20240914113546id_/https://www.ilfordphoto.com/amfile/file/download/file/1829/product/2151/"
+  },
+  {
+    "id": "ilford-microphen",
+    "brand": "Ilford",
+    "name": "Microphen",
+    "process": "bw",
+    "dilutions": [
+      "stock",
+      "1+1",
+      "1+3"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Two-part powder, fine-grain speed-enhancing developer; suited to push processing.",
+    "source": "https://web.archive.org/web/20240914113546id_/https://www.ilfordphoto.com/amfile/file/download/file/1829/product/2151/"
+  }
+]

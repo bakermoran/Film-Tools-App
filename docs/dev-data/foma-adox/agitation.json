@@ -1,0 +1,26 @@
+[
+  {
+    "id": "foma",
+    "initial_seconds": 30,
+    "interval_seconds": 60,
+    "duration_seconds": 10,
+    "label": "Agitate or invert continuously for the first 30 s, then for the first 10 s of every minute",
+    "source": "https://www.foma.cz/en/fomapan-100"
+  },
+  {
+    "id": "adox",
+    "initial_seconds": 60,
+    "interval_seconds": 30,
+    "duration_seconds": null,
+    "label": "Agfa agitation: continuously for the first minute, then one tilt every 30 s",
+    "source": "https://www.fotoimpex.com/shop/images/products/media/44450_5_PDF-Datasheet.pdf"
+  },
+  {
+    "id": "adox-fx39",
+    "initial_seconds": 30,
+    "interval_seconds": 60,
+    "duration_seconds": 10,
+    "label": "Agitate continuously for the first 30 s, then 10 s every minute (Adox's FX-39 remark on the CHS 100 II sheet)",
+    "source": "https://www.fotoimpex.com/shop/images/products/media/44450_5_PDF-Datasheet.pdf"
+  }
+]

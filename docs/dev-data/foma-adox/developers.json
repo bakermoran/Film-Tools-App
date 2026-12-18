@@ -1,0 +1,100 @@
+[
+  {
+    "id": "foma-fomadon-r09",
+    "brand": "Foma",
+    "name": "Fomadon R09",
+    "process": "bw",
+    "dilutions": [
+      "1+25",
+      "1+50",
+      "1+100"
+    ],
+    "temp_curve": "foma",
+    "agitation": "foma",
+    "notes": "Liquid concentrate, para-aminophenol (Rodinal-type) one-shot developer. Foma lists 1+25 to 1+100.",
+    "source": "https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information"
+  },
+  {
+    "id": "foma-fomadon-excel",
+    "brand": "Foma",
+    "name": "Fomadon Excel",
+    "process": "bw",
+    "dilutions": [
+      "stock"
+    ],
+    "temp_curve": "foma",
+    "agitation": "foma",
+    "notes": "Two-part powder making 1 litre of working solution; Foma publishes times for undiluted (stock) use only.",
+    "source": "https://www.foma.cz/en/film"
+  },
+  {
+    "id": "foma-fomadon-lqn",
+    "brand": "Foma",
+    "name": "Fomadon LQN",
+    "process": "bw",
+    "dilutions": [
+      "1+10",
+      "1+14"
+    ],
+    "temp_curve": "foma",
+    "agitation": "foma",
+    "notes": "Liquid concentrate, fine-grain phenidone-hydroquinone developer. Diluted 1+10 to 1+14.",
+    "source": "https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information"
+  },
+  {
+    "id": "adox-adonal",
+    "brand": "Adox",
+    "name": "Adonal (Rodinal)",
+    "process": "bw",
+    "dilutions": [
+      "1+25",
+      "1+50"
+    ],
+    "temp_curve": "none",
+    "agitation": "adox",
+    "notes": "Liquid concentrate, one-shot. ADOX says Rodinal and Adonal are identical (original Agfa formula). Adox lists 1+25 to 1+200 (EN page: to 1+500) and asks for at least 5 ml concentrate per 35mm/120 film; manufacturer times only published for 1+25 and 1+50.",
+    "source": "https://www.fotoimpex.com/shop/images/products/media/56415_4_PDF-Datenblatt.pdf"
+  },
+  {
+    "id": "adox-atomal",
+    "brand": "Adox",
+    "name": "Atomal",
+    "process": "bw",
+    "dilutions": [
+      "stock",
+      "1+1"
+    ],
+    "temp_curve": "none",
+    "agitation": "adox",
+    "notes": "Times only from the Adox CHS 100 II and Silvermax film datasheets (current product is sold as Atomal 49).",
+    "source": "https://www.fotoimpex.com/shop/images/products/media/44450_5_PDF-Datasheet.pdf"
+  },
+  {
+    "id": "adox-fx-39",
+    "brand": "Adox",
+    "name": "FX-39 II",
+    "process": "bw",
+    "dilutions": [
+      "1+9",
+      "1+19"
+    ],
+    "temp_curve": "none",
+    "agitation": "adox",
+    "notes": "Times only from the Adox CHS 100 II and Silvermax film datasheets. CHS 100 II sheet specifies 30 s continuous then 10 s per minute for FX-39 (row-level agitation override).",
+    "source": "https://www.fotoimpex.com/shop/images/products/media/44450_5_PDF-Datasheet.pdf"
+  },
+  {
+    "id": "adox-silvermax-developer",
+    "brand": "Adox",
+    "name": "Silvermax Developer",
+    "process": "bw",
+    "dilutions": [
+      "1+19",
+      "1+29"
+    ],
+    "temp_curve": "none",
+    "agitation": "adox",
+    "notes": "Times only from the Adox CHS 100 II and Silvermax film datasheets.",
+    "source": "https://www.fotoimpex.com/shop/images/products/media/44450_5_PDF-Datasheet.pdf"
+  }
+]

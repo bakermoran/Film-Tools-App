@@ -1,0 +1,121 @@
+[
+  {
+    "id": "c41-kodak",
+    "initial_seconds": 30,
+    "interval_seconds": 15,
+    "duration_seconds": 2,
+    "label": "Kodak C-41 developer: 30 s initial, then 2 s every 15 s (inversion with quarter turn)",
+    "source": "https://125px.com/docs/chemicals/kodak/cis211-2010_08.pdf"
+  },
+  {
+    "id": "c41-kodak-bleach-fix",
+    "initial_seconds": 30,
+    "interval_seconds": 30,
+    "duration_seconds": 5,
+    "label": "Kodak C-41 bleach/fixer: 30 s initial, then 5 s every 30 s",
+    "source": "https://125px.com/docs/chemicals/kodak/cis211-2010_08.pdf"
+  },
+  {
+    "id": "c41-kodak-final-rinse",
+    "initial_seconds": 30,
+    "interval_seconds": null,
+    "duration_seconds": null,
+    "label": "Kodak C-41 final rinse: 30 s initial, no further agitation",
+    "source": "https://125px.com/docs/chemicals/kodak/cis211-2010_08.pdf"
+  },
+  {
+    "id": "c41-cinestill",
+    "initial_seconds": 10,
+    "interval_seconds": 30,
+    "duration_seconds": null,
+    "inversions": 4,
+    "label": "CineStill Cs41 (95-102F): continuous first 10 s, then 4 inversions every 30 s",
+    "source": "https://cdn.shopify.com/s/files/1/0339/5113/files/CS41_pint-qt-gal_Instructions_Complete.pdf?17109640844553486778"
+  },
+  {
+    "id": "c41-cinestill-mid",
+    "initial_seconds": 30,
+    "interval_seconds": 60,
+    "duration_seconds": null,
+    "inversions": 4,
+    "label": "CineStill Cs41 (85-90F): continuous first 30 s, then 4 inversions every minute",
+    "source": "https://cdn.shopify.com/s/files/1/0339/5113/files/CS41_pint-qt-gal_Instructions_Complete.pdf?17109640844553486778"
+  },
+  {
+    "id": "c41-cinestill-low",
+    "initial_seconds": 60,
+    "interval_seconds": 120,
+    "duration_seconds": null,
+    "inversions": 4,
+    "label": "CineStill Cs41 (72-80F): continuous first minute, then 4 inversions every 2 minutes",
+    "source": "https://cdn.shopify.com/s/files/1/0339/5113/files/CS41_pint-qt-gal_Instructions_Complete.pdf?17109640844553486778"
+  },
+  {
+    "id": "c41-cinestill-stabilizer",
+    "initial_seconds": 15,
+    "interval_seconds": null,
+    "duration_seconds": null,
+    "label": "CineStill Cs41 stabilizer: agitate first 15 s only",
+    "source": "https://cdn.shopify.com/s/files/1/0339/5113/files/CS41_pint-qt-gal_Instructions_Complete.pdf?17109640844553486778"
+  },
+  {
+    "id": "c41-bellini",
+    "initial_seconds": 15,
+    "interval_seconds": 30,
+    "duration_seconds": 5,
+    "label": "Bellini C41 developer: continuous first 15 s, then 5 s every 30 s",
+    "source": "https://www.bellinifoto.it/wp-content/uploads/2019/07/C41_scheda-tecnica.pdf"
+  },
+  {
+    "id": "c41-bellini-continuous",
+    "initial_seconds": null,
+    "interval_seconds": null,
+    "duration_seconds": null,
+    "continuous": true,
+    "label": "Bellini C41 bleach/fixer/stabilizer: continuous agitation",
+    "source": "https://www.bellinifoto.it/wp-content/uploads/2019/07/C41_scheda-tecnica.pdf"
+  },
+  {
+    "id": "e6-cinestill",
+    "initial_seconds": 15,
+    "interval_seconds": 30,
+    "duration_seconds": 15,
+    "inversions": 6,
+    "label": "CineStill Cs6 (95-104F): continuous, or 15 s (6 inversions) every 30 s",
+    "source": "https://cdn.shopify.com/s/files/1/0339/5113/files/Cs6_Instruction_2023.pdf?v=1749492805"
+  },
+  {
+    "id": "e6-cinestill-mid",
+    "initial_seconds": 30,
+    "interval_seconds": 60,
+    "duration_seconds": null,
+    "inversions": 6,
+    "label": "CineStill Cs6 (85-90F): continuous first 30 s, then 6 inversions every minute",
+    "source": "https://cdn.shopify.com/s/files/1/0339/5113/files/Cs6_Instruction_2023.pdf?v=1749492805"
+  },
+  {
+    "id": "e6-cinestill-low",
+    "initial_seconds": 60,
+    "interval_seconds": 120,
+    "duration_seconds": null,
+    "inversions": 6,
+    "label": "CineStill Cs6 (72-80F): continuous first minute, then 6 inversions every 2 minutes",
+    "source": "https://cdn.shopify.com/s/files/1/0339/5113/files/Cs6_Instruction_2023.pdf?v=1749492805"
+  },
+  {
+    "id": "e6-kodak",
+    "initial_seconds": 15,
+    "interval_seconds": 30,
+    "duration_seconds": null,
+    "label": "Kodak E-6 small tank: 7-8 inversions in first 15 s, then every 30 s quickly turn tank over 2-3 times",
+    "source": "https://125px.com/docs/chemicals/kodak/j83-2005_11.pdf"
+  },
+  {
+    "id": "e6-kodak-initial",
+    "initial_seconds": 15,
+    "interval_seconds": null,
+    "duration_seconds": null,
+    "label": "Kodak E-6 small tank: initial agitation only (7-8 inversions in 15 s)",
+    "source": "https://125px.com/docs/chemicals/kodak/j83-2005_11.pdf"
+  }
+]

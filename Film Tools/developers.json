@@ -1,0 +1,262 @@
+[
+  {
+    "id": "adox-adonal",
+    "brand": "Adox",
+    "name": "Adonal (Rodinal)",
+    "process": "bw",
+    "dilutions": [
+      "1+25",
+      "1+50"
+    ],
+    "temp_curve": "none",
+    "agitation": "adox",
+    "notes": "Liquid concentrate, one-shot. ADOX says Rodinal and Adonal are identical (original Agfa formula). Adox lists 1+25 to 1+200 (EN page: to 1+500) and asks for at least 5 ml concentrate per 35mm/120 film; manufacturer times only published for 1+25 and 1+50.",
+    "source": "https://www.fotoimpex.com/shop/images/products/media/56415_4_PDF-Datenblatt.pdf"
+  },
+  {
+    "id": "adox-atomal",
+    "brand": "Adox",
+    "name": "Atomal",
+    "process": "bw",
+    "dilutions": [
+      "stock",
+      "1+1"
+    ],
+    "temp_curve": "none",
+    "agitation": "adox",
+    "notes": "Times only from the Adox CHS 100 II and Silvermax film datasheets (current product is sold as Atomal 49).",
+    "source": "https://www.fotoimpex.com/shop/images/products/media/44450_5_PDF-Datasheet.pdf"
+  },
+  {
+    "id": "adox-fx-39",
+    "brand": "Adox",
+    "name": "FX-39 II",
+    "process": "bw",
+    "dilutions": [
+      "1+9",
+      "1+19"
+    ],
+    "temp_curve": "none",
+    "agitation": "adox",
+    "notes": "Times only from the Adox CHS 100 II and Silvermax film datasheets. CHS 100 II sheet specifies 30 s continuous then 10 s per minute for FX-39 (row-level agitation override).",
+    "source": "https://www.fotoimpex.com/shop/images/products/media/44450_5_PDF-Datasheet.pdf"
+  },
+  {
+    "id": "adox-silvermax-developer",
+    "brand": "Adox",
+    "name": "Silvermax Developer",
+    "process": "bw",
+    "dilutions": [
+      "1+19",
+      "1+29"
+    ],
+    "temp_curve": "none",
+    "agitation": "adox",
+    "notes": "Times only from the Adox CHS 100 II and Silvermax film datasheets.",
+    "source": "https://www.fotoimpex.com/shop/images/products/media/44450_5_PDF-Datasheet.pdf"
+  },
+  {
+    "id": "foma-fomadon-excel",
+    "brand": "Foma",
+    "name": "Fomadon Excel",
+    "process": "bw",
+    "dilutions": [
+      "stock"
+    ],
+    "temp_curve": "foma",
+    "agitation": "foma",
+    "notes": "Two-part powder making 1 litre of working solution; Foma publishes times for undiluted (stock) use only.",
+    "source": "https://www.foma.cz/en/film"
+  },
+  {
+    "id": "foma-fomadon-lqn",
+    "brand": "Foma",
+    "name": "Fomadon LQN",
+    "process": "bw",
+    "dilutions": [
+      "1+10",
+      "1+14"
+    ],
+    "temp_curve": "foma",
+    "agitation": "foma",
+    "notes": "Liquid concentrate, fine-grain phenidone-hydroquinone developer. Diluted 1+10 to 1+14.",
+    "source": "https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information"
+  },
+  {
+    "id": "foma-fomadon-r09",
+    "brand": "Foma",
+    "name": "Fomadon R09",
+    "process": "bw",
+    "dilutions": [
+      "1+25",
+      "1+50",
+      "1+100"
+    ],
+    "temp_curve": "foma",
+    "agitation": "foma",
+    "notes": "Liquid concentrate, para-aminophenol (Rodinal-type) one-shot developer. Foma lists 1+25 to 1+100.",
+    "source": "https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information"
+  },
+  {
+    "id": "ilford-id11",
+    "brand": "Ilford",
+    "name": "ID-11",
+    "process": "bw",
+    "dilutions": [
+      "stock",
+      "1+1",
+      "1+3"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Two-part powder (A + B) made up to a stock solution; use stock or dilute 1+1 / 1+3 for one-shot use.",
+    "source": "https://web.archive.org/web/20240914113546id_/https://www.ilfordphoto.com/amfile/file/download/file/1829/product/2151/"
+  },
+  {
+    "id": "ilford-ilfosol-3",
+    "brand": "Ilford",
+    "name": "Ilfosol 3",
+    "process": "bw",
+    "dilutions": [
+      "1+9",
+      "1+14"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Liquid concentrate, one-shot only (1+9 normal, 1+14 for economy). Not for reuse or replenishment.",
+    "source": "https://www.ilfordphoto.com/wp/wp-content/uploads/2024/09/Ilfosol3-Sept2024.pdf"
+  },
+  {
+    "id": "ilford-ddx",
+    "brand": "Ilford",
+    "name": "Ilfotec DD-X",
+    "process": "bw",
+    "dilutions": [
+      "1+4"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Liquid concentrate, diluted 1+4; one-shot for best quality, can be reused with slight quality loss.",
+    "source": "https://www.ilfordphoto.com/wp/wp-content/uploads/2019/08/ILFOTEC-DDX-AUG19.pdf"
+  },
+  {
+    "id": "ilford-ilfotec-hc",
+    "brand": "Ilford",
+    "name": "Ilfotec HC",
+    "process": "bw",
+    "dilutions": [
+      "1+15",
+      "1+31",
+      "1+47"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Highly concentrated liquid. Dilutions are from the concentrate; the sheet recommends first making a 1+3 stock and diluting that (e.g. 1+31 = stock 1+7). Spiral tank: 1+15, 1+31 or 1+47 (1+47 one-shot); recommended 20–24°C.",
+    "source": "https://www.ilfordphoto.com/wp/wp-content/uploads/2025/02/ILFOTEC-HC-200225.pdf"
+  },
+  {
+    "id": "ilford-ilfotec-lc29",
+    "brand": "Ilford",
+    "name": "Ilfotec LC29",
+    "process": "bw",
+    "dilutions": [
+      "1+9",
+      "1+19",
+      "1+29"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Liquid concentrate based on ILFOTEC HC technology; one-shot or reused within one working session.",
+    "source": "https://web.archive.org/web/20251221223449id_/https://www.ilfordphoto.com/amfile/file/download/file/1951/product/547/"
+  },
+  {
+    "id": "ilford-microphen",
+    "brand": "Ilford",
+    "name": "Microphen",
+    "process": "bw",
+    "dilutions": [
+      "stock",
+      "1+1",
+      "1+3"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Two-part powder, fine-grain speed-enhancing developer; suited to push processing.",
+    "source": "https://web.archive.org/web/20240914113546id_/https://www.ilfordphoto.com/amfile/file/download/file/1829/product/2151/"
+  },
+  {
+    "id": "ilford-perceptol",
+    "brand": "Ilford",
+    "name": "Perceptol",
+    "process": "bw",
+    "dilutions": [
+      "stock",
+      "1+1",
+      "1+3"
+    ],
+    "temp_curve": "ilford",
+    "agitation": "ilford",
+    "notes": "Two-part powder, extra-fine-grain developer; loses some film speed.",
+    "source": "https://web.archive.org/web/20240914113546id_/https://www.ilfordphoto.com/amfile/file/download/file/1829/product/2151/"
+  },
+  {
+    "id": "kodak-d76",
+    "brand": "Kodak",
+    "name": "D-76",
+    "process": "bw",
+    "dilutions": [
+      "stock",
+      "1+1",
+      "1+3"
+    ],
+    "temp_curve": "none",
+    "agitation": "kodak",
+    "notes": "Powder developer. Mix 1:1 just before use and discard after one batch. J-78's own film tables are for older emulsions, so dev times here come from the current film datasheets.",
+    "source": "https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/j78.pdf"
+  },
+  {
+    "id": "kodak-hc110",
+    "brand": "Kodak",
+    "name": "HC-110",
+    "process": "bw",
+    "dilutions": [
+      "1+15",
+      "1+31",
+      "1+39",
+      "1+47"
+    ],
+    "temp_curve": "none",
+    "agitation": "kodak",
+    "notes": "Liquid concentrate. Dilutions from concentrate: A = 1:15, B = 1:31 (also C 1:19, D 1:39, E 1:47, F 1:79). J-24 does not list dilution H. Kodak film times are for dilution B only.",
+    "source": "https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/j24.pdf"
+  },
+  {
+    "id": "kodak-tmax",
+    "brand": "Kodak",
+    "name": "T-Max Developer",
+    "process": "bw",
+    "dilutions": [
+      "1+4",
+      "1+7",
+      "1+9"
+    ],
+    "temp_curve": "none",
+    "agitation": "kodak",
+    "notes": "Liquid concentrate, standard dilution 1:4. Roll film only (Kodak: do not use for sheet film). The T-Max film sheets also give 1:7 and 1:9 times at 75°F only. Kodak's recommended temperature for this developer is 24°C (75°F).",
+    "source": "https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/j86.pdf"
+  },
+  {
+    "id": "kodak-xtol",
+    "brand": "Kodak",
+    "name": "XTOL",
+    "process": "bw",
+    "dilutions": [
+      "stock",
+      "1+1"
+    ],
+    "temp_curve": "none",
+    "agitation": "kodak",
+    "notes": "Two-part powder. Use 1:1 once and discard; use at least 100 mL of stock per 135-36/120 roll when diluting. The 2018 J-109 lists only stock and 1:1.",
+    "source": "https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf"
+  }
+]

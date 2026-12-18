@@ -1,0 +1,10 @@
+[
+  {
+    "id": "kodak",
+    "initial_seconds": 5,
+    "interval_seconds": 30,
+    "duration_seconds": 5,
+    "label": "Tap the tank to free air bubbles, give 5 to 7 inversions in the first 5 s, then repeat 5 s of inversions every 30 s",
+    "source": "https://kodakprofessional.com/sites/default/files/wysiwyg/film/f4017_trix_320400.pdf"
+  }
+]
