@@ -4,7 +4,10 @@ import Foundation
 /// Mirrors the exposure timer on the lock screen and in the Dynamic Island.
 @MainActor
 final class ExposureLiveActivity {
-    private var activity: Activity<ExposureTimerAttributes>?
+    private typealias State = ExposureTimerAttributes.ContentState
+
+    /// `Activity` isn't `Sendable` in older SDKs, so only its ID leaves the main actor.
+    private var activityID: String?
     private let attributes: ExposureTimerAttributes
 
     init(filmName: String, duration: Double) {
@@ -12,39 +15,55 @@ final class ExposureLiveActivity {
     }
 
     func running(until endDate: Date) {
-        show(.init(endDate: endDate), staleDate: endDate)
+        show(State(endDate: endDate), staleDate: endDate)
     }
 
     func paused(remaining: Double) {
-        show(.init(endDate: .now, pausedRemaining: remaining), staleDate: nil)
+        show(State(endDate: .now, pausedRemaining: remaining), staleDate: nil)
     }
 
     /// Leaves "Done" on the lock screen for a few minutes.
     func finished() {
-        guard let activity else { return }
-        self.activity = nil
-        let content = ActivityContent(state: ExposureTimerAttributes.ContentState(endDate: .now, isFinished: true),
-                                      staleDate: nil)
-        Task { await activity.end(content, dismissalPolicy: .after(.now.addingTimeInterval(5 * 60))) }
+        guard let id = activityID else { return }
+        activityID = nil
+        let state = State(endDate: .now, isFinished: true)
+        let dismissAt = Date.now.addingTimeInterval(5 * 60)
+        Task { await Self.endActivities([id], finalState: state, dismissAt: dismissAt) }
     }
 
     func end() {
-        guard let activity else { return }
-        self.activity = nil
-        Task { await activity.end(nil, dismissalPolicy: .immediate) }
+        guard let id = activityID else { return }
+        activityID = nil
+        Task { await Self.endActivities([id], finalState: nil, dismissAt: nil) }
     }
 
-    private func show(_ state: ExposureTimerAttributes.ContentState, staleDate: Date?) {
-        let content = ActivityContent(state: state, staleDate: staleDate)
-        if let activity {
-            Task { await activity.update(content) }
+    private func show(_ state: State, staleDate: Date?) {
+        if let id = activityID {
+            Task { await Self.updateActivity(id, state: state, staleDate: staleDate) }
             return
         }
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         // Left over if the app quit mid-exposure.
-        for old in Activity<ExposureTimerAttributes>.activities {
-            Task { await old.end(nil, dismissalPolicy: .immediate) }
+        let leftovers = Activity<ExposureTimerAttributes>.activities.map(\.id)
+        if !leftovers.isEmpty {
+            Task { await Self.endActivities(leftovers, finalState: nil, dismissAt: nil) }
         }
-        activity = try? Activity.request(attributes: attributes, content: content)
+        let content = ActivityContent(state: state, staleDate: staleDate)
+        activityID = try? Activity.request(attributes: attributes, content: content).id
+    }
+
+    private nonisolated static func updateActivity(_ id: String, state: State, staleDate: Date?) async {
+        for activity in Activity<ExposureTimerAttributes>.activities where activity.id == id {
+            await activity.update(ActivityContent(state: state, staleDate: staleDate))
+        }
+    }
+
+    /// Ends immediately when `dismissAt` is nil.
+    private nonisolated static func endActivities(_ ids: [String], finalState: State?, dismissAt: Date?) async {
+        let content = finalState.map { ActivityContent(state: $0, staleDate: nil) }
+        let policy: ActivityUIDismissalPolicy = dismissAt.map { .after($0) } ?? .immediate
+        for activity in Activity<ExposureTimerAttributes>.activities where ids.contains(activity.id) {
+            await activity.end(content, dismissalPolicy: policy)
+        }
     }
 }
