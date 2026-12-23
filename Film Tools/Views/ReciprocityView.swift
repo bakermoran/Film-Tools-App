@@ -6,6 +6,7 @@ struct ReciprocityView: View {
     @AppStorage(StorageKey.meteredInput) private var meteredInput = ""
     @AppStorage(StorageKey.filters) private var filters = FilterStack()
     @State private var timerSeconds: TimerDuration?
+    @State private var showingAbout = false
     @FocusState private var inputFocused: Bool
 
     private var film: Film? { store.selectedFilm(id: selectedFilmID) }
@@ -67,11 +68,17 @@ struct ReciprocityView: View {
             .scrollDismissesKeyboard(.interactively)
             .toolbar {
                 FilmToolbarItem()
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showingAbout = true } label: {
+                        Label("About", systemImage: "info.circle")
+                    }
+                }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
                     Button("Done") { inputFocused = false }
                 }
             }
+            .sheet(isPresented: $showingAbout) { AboutView() }
             .sheet(item: $timerSeconds) { duration in
                 ExposureTimerView(duration: duration.seconds, filmName: film?.name ?? "")
             }

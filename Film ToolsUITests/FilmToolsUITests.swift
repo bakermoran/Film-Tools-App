@@ -40,6 +40,13 @@ final class FilmToolsUITests: XCTestCase {
         XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Portra'")).firstMatch.exists)
     }
 
+    func testAboutLinksToSupportAndPrivacy() throws {
+        app.tabBars.buttons["Reciprocity"].tap()
+        app.navigationBars.buttons["About"].tap()
+        XCTAssertTrue(app.buttons["Privacy policy"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Support"].exists)
+    }
+
     func testFlashTabAsksForGuideNumber() throws {
         app.tabBars.buttons["Flash"].tap()
         XCTAssertTrue(app.navigationBars["Flash"].waitForExistence(timeout: 5))
