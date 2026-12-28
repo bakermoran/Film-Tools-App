@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:R;src:url(file:///System/Library/Fonts/SFNSRounded.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{overflow:hidden;background:#faf7ef}
+body{font-family:R,-apple-system,sans-serif;color:#2b1606}
+.frame{position:relative;overflow:hidden;background:#faf7ef}
+.shot{width:1320px;height:2868px}
+.wide{width:2400px;height:1260px}
+svg.art{position:absolute;inset:0;width:100%;height:100%}
+.copy{position:absolute;left:100px;right:100px;top:120px}
+h1{font-size:128px;line-height:1.04;font-weight:800;letter-spacing:-2.5px;text-wrap:balance}
+p{font-size:54px;line-height:1.25;font-weight:500;color:#7d5a3c;margin-top:30px}
+.phone{position:absolute;background:#17120e;padding:calc(var(--w)*.022);border-radius:calc(var(--w)*.175);width:var(--w);box-shadow:0 0 0 3px #4a4039 inset,0 40px 90px rgba(120,50,0,.28)}
+.phone img{display:block;width:100%;border-radius:calc(var(--w)*.153)}
+</style><body><script>
+const q=new URLSearchParams(location.search).get('f')||'1';
+const S=[
+ ['s1','Corrected times for long exposures','Reciprocity correction for each film stock','moon'],
+ ['s5','A countdown for the corrected time','Also on the lock screen and Dynamic Island','rays'],
+ ['s3','FILMCOUNT films built in','Search by name or ISO, or add your own','can'],
+ ['s6','Flash power for fill and manual','Worked out from your guide number','rays'],
+ ['s7','Development times from data sheets','Film, developer, EI and temperature','can'],
+ ['s8','A timer for every developing step','Sound and haptic cues for agitation','moon'],
+];
+const N='83';
+const defs=`<defs>
+<linearGradient id="m" x1="0" y1="0" x2=".45" y2="1"><stop offset=".1" stop-color="#fff44a"/><stop offset=".75" stop-color="#ff950a"/></linearGradient>
+<linearGradient id="r" gradientUnits="userSpaceOnUse" x1="600" y1="240" x2="960" y2="640"><stop offset="0" stop-color="#ffe03c"/><stop offset="1" stop-color="#ff950a"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbe26"/><stop offset=".65" stop-color="#ff950a"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+const moonP='M556 348A216.5 216.5 0 1 0 842 655A217 217 0 0 1 556 348Z';
+const rays=`<g stroke="url(#r)" stroke-width="33" stroke-linecap="round"><path d="M611 262L632 342M732 256L718 338M845 300L798 370M930 386L859 431M972 499L890 512M885 598L965 620"/></g>`;
+const moon=`<path d="${moonP}" fill="#faf7ef" stroke="#faf7ef" stroke-width="50" stroke-linejoin="miter" stroke-miterlimit="2"/><path d="${moonP}" fill="url(#m)"/>`;
+const can=`<g stroke="#faf7ef" stroke-width="36" stroke-linejoin="round"><path id="b" d="M116 418Q116 412 122 413Q224 446 325 413Q331 412 331 418V787C318 818 129 818 116 787Z"/></g><path d="M116 418Q116 412 122 413Q224 446 325 413Q331 412 331 418V787C318 818 129 818 116 787Z" fill="url(#c)"/><path d="M201 368Q224 363 246 368V383C330 387 330 408 224 408S118 387 201 383Z" fill="#ff9f14"/><path d="M147 434L178 446L174 760H147Z" fill="url(#g)"/>`;
+// strip is drawn in panorama coordinates, so it lines up from one frame to the next
+function strip(x0,w,y,h){const hs=h*.15,step=h*.33;let o=`<rect x="0" y="${y}" width="${w}" height="${h}" fill="#ff5c00"/>`;
+ for(let k=Math.floor(x0/step)-1;k*step<x0+w+step;k++){const x=k*step-x0;for(const yy of [y+h*.095,y+h*(1-.095)-hs])o+=`<rect x="${x}" y="${yy}" width="${hs}" height="${hs}" fill="#faf7ef"/>`}return o}
+const place=(g,s,tx,ty)=>`<g transform="translate(${tx} ${ty}) scale(${s})">${g}</g>`;
+const phone=(img,w,css)=>`<div class="phone" style="--w:${w}px;${css}"><img src="${img}.png"></div>`;
+const guide=(x,y,w,h)=>new URLSearchParams(location.search).has('guide')?`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;outline:6px dashed #06f"></div>`:'';
+if(q==='header'){ // Apple safe area: 1646x661 at 1097,493
+ document.body.innerHTML=`<div class="frame" style="width:3840px;height:1646px"><svg class="art" viewBox="0 0 3840 1646">${defs}${strip(0,3840,982,400)}${place(rays+moon+can,1.12,1302,232)}</svg>${guide(1097,493,1646,661)}</div>`;
+}else if(q==='search'){ // Apple safe area: 2168x1030 at 836,765
+ document.body.innerHTML=`<div class="frame" style="width:3840px;height:2560px"><svg class="art" viewBox="0 0 3840 2560">${defs}${strip(0,3840,1880,480)}${place(rays+moon+can,.74,764,592)}</svg>
+ ${phone('s1',1000,'left:1980px;top:200px')}<div class="copy" style="left:850px;top:1230px;right:1880px"><h1 style="font-size:172px;letter-spacing:-4px">Corrected times for long exposures</h1></div>${guide(836,765,2168,1030)}</div>`;
+}else if(q.startsWith('ipad-')){
+ const P={'ipad-reciprocity':[0,'Corrected times for long exposures','Reciprocity correction for each film stock',place(rays+moon,.46,1300,373)],
+  'ipad-flash':[1,'Flash power for fill and manual','Worked out from your guide number',place(rays,.9,1160,390)],
+  'ipad-develop':[2,'Development times from data sheets','Film, developer, EI and temperature',place(can,.62,1480,218)]};
+ const [n,h,sub,art]=P[q];
+ document.body.innerHTML=`<div class="frame" style="width:2064px;height:2752px"><svg class="art" viewBox="0 0 2064 2752">${defs}${strip(n*2064,2064,1250,860)}${art}</svg>
+ <div class="phone" style="--w:1440px;left:312px;top:720px;padding:44px;border-radius:84px"><img src="${q}.png" style="border-radius:42px"></div>
+ <div class="copy" style="left:150px;right:150px;top:140px"><h1 style="font-size:160px">${h}</h1><p style="font-size:66px">${sub}</p></div></div>`;
+}else if(q==='wide'){
+ document.body.innerHTML=`<div class="frame wide"><svg class="art" viewBox="0 0 2400 1260">${defs}${strip(0,2400,870,300)}</svg>
+ ${phone('s7',480,'left:1840px;top:190px')}${phone('s1',540,'left:1290px;top:60px')}
+ <svg class="art" viewBox="0 0 2400 1260">${place(rays+moon+can,.86,20,290)}</svg>
+ <div class="copy" style="top:110px;left:110px;right:1180px"><h1 style="font-size:150px">Film Tools</h1><p style="font-size:50px;margin-top:20px">Reciprocity, metering, flash and developing for film photography</p></div></div>`;
+}else{
+ const i=+q-1,[img,h,p,a]=S[i];
+ const art={moon:place(rays+moon,.46,660,428),rays:place(rays,.8,520,407),can:place(can,.56,860,322)}[a];
+ document.body.innerHTML=`<div class="frame shot"><svg class="art" viewBox="0 0 1320 2868">${defs}${strip(i*1320,1320,1240,900)}${art}</svg>
+ ${phone(img,900,'left:210px;top:780px')}<div class="copy"><h1>${h.replace('FILMCOUNT',N)}</h1><p>${p.replace('FILMCOUNT',N)}</p></div></div>`;
+}
+</script>

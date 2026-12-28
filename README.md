@@ -1,8 +1,12 @@
 # Film tools
 
+![Film Tools app banner](docs/images/banner.png)
+
 I've created this to solve a few problems I have when shooting film. It will be on the app store, but here is a free version if you want to build it yourself locally.
 
 ## Reciprocity failure calculator
+
+<img src="docs/images/reciprocity.png" alt="Reciprocity tab with a corrected exposure time" width="250">
 
 In low light, film gets less sensitive the longer it's exposed. At night, an exposure that matches your light meter reading comes out underexposed. This is [reciprocity failure](<https://en.wikipedia.org/wiki/Reciprocity_(photography)?useskin=vector>).
 
@@ -51,6 +55,8 @@ Films you add are saved separately on the device, in `custom-films.json`.
 
 ## Shooting with flash
 
+<img src="docs/images/flash.png" alt="Flash tab in fill flash mode" width="250">
+
 With manual flash, the burst of light is far shorter than the shutter speed, so exposure comes down to two things: how far the light travels to the subject, and how wide the aperture is. Flash manufacturers rate their flashes with a [guide number](https://en.wikipedia.org/wiki/Guide_number) (GN) that ties the two together.
 
 The guide number on the spec sheet is for full power at a rated ISO (usually 100) and one zoom setting. Light falls off with the square of distance, so doubling the ISO or the flash power multiplies the guide number by √2 rather than 2. The app does that math and gives you the distance, aperture, or power setting to use.
@@ -80,6 +86,8 @@ In daylight, the sun sets the exposure and the flash fills in the shadows. The a
 - [Sunny 16 rule](https://en.wikipedia.org/wiki/Sunny_16_rule)
 
 ## Developing film
+
+<img src="docs/images/develop.png" alt="Develop tab with a black and white development time" width="250">
 
 Black and white development time depends on the film, the developer, how much it's diluted, the speed you shot the film at, and the temperature. Film and developer makers publish tables of tested times at 20 °C (68 °F) for box speed, plus a few push and pull speeds, and a chart for adjusting to other temperatures. The Develop tab looks those up, fills the gaps it safely can, and runs the timer.
 
