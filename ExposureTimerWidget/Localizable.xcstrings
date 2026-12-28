@@ -1,6 +1,66 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ done. Next: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ done. Next: %2$@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: listo. Siguiente paso: %2$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ : terminé. Étape suivante : %2$@."
+          }
+        }
+      }
+    },
+    "%@ · Paused" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · En pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · En pause"
+          }
+        }
+      }
+    },
+    "%@ · Step %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · Step %2$lld of %3$lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · Paso %2$lld de %3$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · Étape %2$lld sur %3$lld"
+          }
+        }
+      }
+    },
     "Close the shutter" : {
       "localizations" : {
         "es" : {
@@ -13,6 +73,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermez l'obturateur"
+          }
+        }
+      }
+    },
+    "Development complete" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revelado terminado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Développement fini"
           }
         }
       }
@@ -65,6 +141,22 @@
         }
       }
     },
+    "Next: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivant : %@"
+          }
+        }
+      }
+    },
     "Paused" : {
       "localizations" : {
         "es" : {
@@ -77,6 +169,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En pause"
+          }
+        }
+      }
+    },
+    "Time left for all steps" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempo restante de todos los pasos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps restant pour toutes les étapes"
           }
         }
       }

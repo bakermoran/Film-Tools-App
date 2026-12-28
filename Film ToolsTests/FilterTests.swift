@@ -48,11 +48,11 @@ struct FilterTests {
 }
 
 struct ExposureTimerPhaseTests {
-    let attributes = ExposureTimerAttributes(filmName: "Ilford HP5+", duration: 100)
+    typealias State = ExposureTimerAttributes.ContentState
 
     @Test func running() {
         let end = Date(timeIntervalSinceReferenceDate: 1000)
-        guard case let .running(range) = attributes.phase(.init(endDate: end), isStale: false) else {
+        guard case let .running(range) = State(endDate: end, duration: 100).phase(isStale: false) else {
             Issue.record("Expected running")
             return
         }
@@ -61,8 +61,8 @@ struct ExposureTimerPhaseTests {
     }
 
     @Test func paused() {
-        let state = ExposureTimerAttributes.ContentState(endDate: .now, pausedRemaining: 40)
-        guard case let .paused(remaining) = attributes.phase(state, isStale: false) else {
+        let state = State(endDate: .now, duration: 100, pausedRemaining: 40)
+        guard case let .paused(remaining) = state.phase(isStale: false) else {
             Issue.record("Expected paused")
             return
         }
@@ -71,7 +71,7 @@ struct ExposureTimerPhaseTests {
 
     @Test func finishedWhenStaleOrDone() {
         let finished: (ExposureTimerPhase) -> Bool = { if case .finished = $0 { true } else { false } }
-        #expect(finished(attributes.phase(.init(endDate: .now), isStale: true)))
-        #expect(finished(attributes.phase(.init(endDate: .now, isFinished: true), isStale: false)))
+        #expect(finished(State(endDate: .now, duration: 100).phase(isStale: true)))
+        #expect(finished(State(endDate: .now, duration: 100, isFinished: true).phase(isStale: false)))
     }
 }

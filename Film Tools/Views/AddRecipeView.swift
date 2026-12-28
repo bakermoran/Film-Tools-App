@@ -143,6 +143,7 @@ struct AddRecipeView: View {
                     Section { Text(message).foregroundStyle(.secondary).font(.footnote) }
                 }
             }
+            .keyboardDoneButton()
             .navigationTitle("Add Recipe")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -282,6 +283,7 @@ struct AddDeveloperView: View {
                     }
                 }
             }
+            .keyboardDoneButton()
             .navigationTitle("Add Developer")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -88,6 +88,7 @@ struct AddFilmView: View {
                     Section { Text(message).foregroundStyle(.secondary).font(.footnote) }
                 }
             }
+            .keyboardDoneButton()
             .navigationTitle("Add Film")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

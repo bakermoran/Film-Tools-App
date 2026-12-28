@@ -74,6 +74,20 @@ struct FilmRow: View {
     }
 }
 
+extension View {
+    /// A Done button above the keyboard that closes it, whichever field in the view is being edited.
+    func keyboardDoneButton() -> some View {
+        toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") {
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                }
+            }
+        }
+    }
+}
+
 extension Optional {
     /// Setting false clears the value, so `$error.isPresent` can drive an alert.
     var isPresent: Bool {

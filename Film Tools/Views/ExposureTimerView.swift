@@ -17,7 +17,7 @@ struct ExposureTimerView: View {
     init(duration: Double, filmName: String) {
         self.duration = duration
         self.filmName = filmName
-        _liveActivity = State(initialValue: ExposureLiveActivity(filmName: filmName, duration: duration))
+        _liveActivity = State(initialValue: ExposureLiveActivity(title: filmName))
     }
 
     var body: some View {
@@ -97,7 +97,7 @@ struct ExposureTimerView: View {
         finished = false
         UIApplication.shared.isIdleTimerDisabled = true
         scheduleNotification(in: seconds)
-        liveActivity.running(until: endDate)
+        liveActivity.running(until: endDate, duration: duration)
     }
 
     private func pause() {
@@ -107,7 +107,7 @@ struct ExposureTimerView: View {
         self.endDate = nil
         cancelNotification()
         UIApplication.shared.isIdleTimerDisabled = false
-        liveActivity.paused(remaining: remaining)
+        liveActivity.paused(remaining: remaining, duration: duration)
     }
 
     private func reset() {

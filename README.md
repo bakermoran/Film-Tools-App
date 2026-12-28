@@ -100,7 +100,7 @@ Up to one stop past the last published EI, the app extends the last step in the 
 - Pick a film, developer, dilution, EI and temperature (°C or °F) and get the time, how it was worked out, the agitation, and a link to the data sheet page it came from.
 - Kodak publishes times at each temperature instead of a chart. The app interpolates between them and won't go outside their range.
 - Color: C-41 and E-6 kits and standard processes, with push and pull times and the extra time reused chemistry needs. Count the rolls through each kit and the app adjusts the developer time until the kit is used up.
-- A step timer for developer, stop, fix, wash and wetting agent. You can edit the steps after the developer to match your chemistry. It cues each agitation with a haptic and a sound, keeps the screen awake, and sends a notification when a step ends while the phone is locked. Each step waits for a tap to start, because pouring takes a different amount of time with each tank. Turn on auto-advance to skip the tap.
+- A step timer for developer, stop, fix, wash and wetting agent. You can edit the steps after the developer to match your chemistry. It cues each agitation with a haptic and a sound, keeps the screen awake, shows a Live Activity on the lock screen and in the Dynamic Island, and sends a notification when a step ends while the phone is locked. Each step waits for a tap to start, because pouring takes a different amount of time with each tank. Turn on auto-advance to skip the tap.
 - Add your own recipes and developers, and a personal ± adjustment for any recipe ("HP5+ in HC always needs 10% more").
 
 ### Developing data

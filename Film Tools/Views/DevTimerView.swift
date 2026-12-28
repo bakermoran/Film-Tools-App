@@ -10,7 +10,7 @@ import UserNotifications
 struct DevTimerView: View {
     let title: String
     let steps: [TimerStep]
-    var tempUnit: TempUnit = .celsius
+    let tempUnit: TempUnit
 
     @Environment(\.dismiss) private var dismiss
     @AppStorage("develop.autoAdvance") private var autoAdvance = false
@@ -20,8 +20,16 @@ struct DevTimerView: View {
     /// The current step has finished and is waiting for you to start the next.
     @State private var stepDone = false
     @State private var confirmingClose = false
+    @State private var liveActivity: ExposureLiveActivity
 
     private static let notificationPrefix = "dev-step-"
+
+    init(title: String, steps: [TimerStep], tempUnit: TempUnit = .celsius) {
+        self.title = title
+        self.steps = steps
+        self.tempUnit = tempUnit
+        _liveActivity = State(initialValue: ExposureLiveActivity(title: title))
+    }
 
     private var step: TimerStep { steps[index] }
     private var isLast: Bool { index == steps.count - 1 }
@@ -85,7 +93,12 @@ struct DevTimerView: View {
             } message: {
                 Text("The timer and its notifications will be cancelled.")
             }
-            .onChange(of: autoAdvance) { if isRunning { scheduleNotifications() } }
+            .onChange(of: autoAdvance) {
+                if isRunning {
+                    scheduleNotifications()
+                    updateLiveActivity()
+                }
+            }
         }
         .interactiveDismissDisabled(isRunning)
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
@@ -198,6 +211,7 @@ struct DevTimerView: View {
         stepDone = false
         endDate = Date.now.addingTimeInterval(seconds)
         scheduleNotifications()
+        updateLiveActivity()
     }
 
     private func pause() {
@@ -205,6 +219,7 @@ struct DevTimerView: View {
         pausedRemaining = max(0, endDate.timeIntervalSinceNow)
         self.endDate = nil
         cancelNotifications()
+        updateLiveActivity()
     }
 
     private func resetStep() {
@@ -212,6 +227,7 @@ struct DevTimerView: View {
         pausedRemaining = nil
         stepDone = false
         cancelNotifications()
+        updateLiveActivity()
     }
 
     /// Called when the step's end date passes, which may be well after it if the app was suspended.
@@ -227,6 +243,7 @@ struct DevTimerView: View {
             advance(startingAt: end)
         } else {
             stepDone = true
+            updateLiveActivity()
         }
     }
 
@@ -237,6 +254,7 @@ struct DevTimerView: View {
         pausedRemaining = nil
         endDate = start.addingTimeInterval(step.seconds)
         scheduleNotifications()
+        updateLiveActivity()
     }
 
     private func skip() {
@@ -247,13 +265,35 @@ struct DevTimerView: View {
         index += 1
         stepDone = false
         pausedRemaining = nil
-        if wasRunning { start() }
+        if wasRunning { start() } else { updateLiveActivity() }
     }
 
     private func stop() {
         endDate = nil
         cancelNotifications()
         UIApplication.shared.isIdleTimerDisabled = false
+        liveActivity.end()
+    }
+
+    // MARK: Live Activity
+
+    private func updateLiveActivity() {
+        var info = ExposureLiveActivity.Step(name: step.name, number: index + 1, count: steps.count,
+                                             nextName: isLast ? nil : steps[index + 1].name)
+        if let endDate {
+            if autoAdvance, !isLast {
+                info.runEndDate = endDate.addingTimeInterval(steps[(index + 1)...].reduce(0) { $0 + $1.seconds })
+            }
+            liveActivity.running(until: endDate, duration: step.seconds, step: info)
+        } else if allDone {
+            liveActivity.finished(step: info)
+        } else if stepDone {
+            liveActivity.waiting(after: info)
+        } else if hasStarted {
+            liveActivity.paused(remaining: pausedRemaining ?? step.seconds, duration: step.seconds, step: info)
+        } else {
+            liveActivity.end()
+        }
     }
 
     // MARK: Cues

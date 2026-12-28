@@ -23,6 +23,7 @@ struct DevelopView: View {
     @AppStorage("develop.mode") private var mode = DevelopMode.bw
     @AppStorage("develop.tempUnit") private var tempUnit = TempUnit.preferred
     @State private var run: TimerRun?
+    @State private var saveError: String?
 
     var body: some View {
         NavigationStack {
@@ -39,7 +40,7 @@ struct DevelopView: View {
                 .listRowInsets(EdgeInsets())
 
                 switch mode {
-                case .bw: BlackAndWhiteSections(tempUnit: tempUnit) { run = $0 }
+                case .bw: BlackAndWhiteSections(tempUnit: tempUnit, saveError: $saveError) { run = $0 }
                 case .color: ColorSections(tempUnit: tempUnit) { run = $0 }
                 }
             }
@@ -54,6 +55,11 @@ struct DevelopView: View {
                 } else {
                     ToolbarItem(placement: .topBarTrailing) { unitPicker }
                 }
+            }
+            .alert("Couldn't delete", isPresented: $saveError.isPresent) {
+                Button("OK") {}
+            } message: {
+                Text(saveError ?? "")
             }
             .fullScreenCover(item: $run) { run in
                 DevTimerView(title: run.title, steps: run.steps, tempUnit: tempUnit)
@@ -75,6 +81,7 @@ struct DevelopView: View {
 
 private struct BlackAndWhiteSections: View {
     let tempUnit: TempUnit
+    @Binding var saveError: String?
     let startRun: (TimerRun) -> Void
 
     @Environment(DevStore.self) private var store
@@ -87,8 +94,6 @@ private struct BlackAndWhiteSections: View {
     @AppStorage("develop.adjustments") private var adjustments = KeyedInts()
     @AppStorage("develop.postSteps") private var postSteps = PostDevSteps.standard
     @State private var showingFilms = false
-    @State private var addingRecipe = false
-    @State private var saveError: String?
     @FocusState private var eiFocused: Bool
     /// What's typed in the EI field. Kept apart from `ei` so the field can be cleared mid-edit.
     @State private var eiText = ""
@@ -128,6 +133,15 @@ private struct BlackAndWhiteSections: View {
                 }
             }
             .foregroundStyle(.primary)
+            // On the button: a sheet on a Section goes to each of its rows, and then none of them open it.
+            .sheet(isPresented: $showingFilms) {
+                NavigationStack {
+                    DevFilmPickerView(selectedID: film?.id ?? "") { picked in
+                        filmID = picked.id
+                        ei = picked.iso
+                    }
+                }
+            }
             if !developers.isEmpty {
                 Picker("Developer", selection: Binding(get: { developer?.id ?? "" }, set: { developerID = $0 })) {
                     ForEach(developers) { Text($0.fullName).tag($0.id) }
@@ -160,30 +174,18 @@ private struct BlackAndWhiteSections: View {
                         .lineLimit(1)
                 }
             }
-            Button("Add your own recipe", systemImage: "plus") { addingRecipe = true }
+            addRecipeButton
         } footer: {
             Text("Stop, fix, wash and the other steps depend on your chemistry more than the film. They're set once here for every film.")
         }
-        .sheet(isPresented: $showingFilms) {
-            NavigationStack {
-                DevFilmPickerView(selectedID: film?.id ?? "") { picked in
-                    filmID = picked.id
-                    ei = picked.iso
-                }
-            }
-        }
-        .sheet(isPresented: $addingRecipe) {
-            AddRecipeView(prefill: combo.map { .init(film: $0.film, developerID: $0.developer.id, dilution: $0.dilution) },
-                          ei: ei, tempC: tempC, tempUnit: tempUnit) { saved in
-                filmID = saved.filmID
-                developerID = saved.developer
-                dilutionChoice = saved.dilution
-            }
-        }
-        .alert("Couldn't delete", isPresented: $saveError.isPresent) {
-            Button("OK") {}
-        } message: {
-            Text(saveError ?? "")
+    }
+
+    private var addRecipeButton: some View {
+        AddRecipeButton(prefill: combo.map { .init(film: $0.film, developerID: $0.developer.id, dilution: $0.dilution) },
+                        ei: ei, tempC: tempC, tempUnit: tempUnit) { saved in
+            filmID = saved.filmID
+            developerID = saved.developer
+            dilutionChoice = saved.dilution
         }
     }
 
@@ -323,7 +325,7 @@ private struct BlackAndWhiteSections: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            Button("Add your own recipe", systemImage: "plus") { addingRecipe = true }
+            addRecipeButton
         case let .temperatureOutOfRange(minC, maxC):
             VStack(alignment: .leading, spacing: 6) {
                 Text("Outside the published temperatures").font(.headline)
@@ -542,6 +544,23 @@ private struct ColorSections: View {
     }
 }
 
+private struct AddRecipeButton: View {
+    let prefill: AddRecipeView.Prefill?
+    let ei: Int
+    let tempC: Double
+    let tempUnit: TempUnit
+    let onSave: (DevRecipe) -> Void
+
+    @State private var showing = false
+
+    var body: some View {
+        Button("Add your own recipe", systemImage: "plus") { showing = true }
+            .sheet(isPresented: $showing) {
+                AddRecipeView(prefill: prefill, ei: ei, tempC: tempC, tempUnit: tempUnit, onSave: onSave)
+            }
+    }
+}
+
 // MARK: - Post-developer steps
 
 private struct PostStepsEditor: View {
@@ -584,6 +603,7 @@ private struct PostStepsEditor: View {
                 }
             }
         }
+        .keyboardDoneButton()
         .navigationTitle("After the developer")
         .toolbar { EditButton() }
         .onAppear(perform: load)
