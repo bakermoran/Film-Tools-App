@@ -35,15 +35,17 @@ struct MeterView: View {
                     preview
                         .listRowInsets(EdgeInsets())
                 } footer: {
-                    Text(mode == .spot
-                         ? "Tap to meter a different spot. The phone meters a small area around the circle. Zoom in to narrow it."
-                         : "Cover the front camera with a white diffuser, like paper or half a ping-pong ball. Hold the phone at your subject with the screen facing where you'll shoot from, then tap Hold.")
+                    SectionNote {
+                        Text(mode == .spot
+                             ? "Tap to meter a different spot. The phone meters a small area around the circle. Zoom in to narrow it."
+                             : "Cover the front camera with a white diffuser, like paper or half a ping-pong ball. Hold the phone at your subject with the screen facing where you'll shoot from, then tap Hold.")
+                    }
                 }
 
                 notesSection
                 settingsSection
                 if let ev100 {
-                    Section(filters.isEmpty
+                    TitledSection(filters.isEmpty
                             ? "Equivalent exposures at ISO \(iso)"
                             : "Equivalent exposures at ISO \(iso) with filters") {
                         PairsTable(ev: LightMeter.ev(ev100, iso: Double(iso)) - filters.stops,
@@ -51,6 +53,7 @@ struct MeterView: View {
                     }
                 }
             }
+            .groundBackground()
             .navigationTitle("Meter")
             .safeAreaInset(edge: .bottom) {
                 Picker("Mode", selection: $mode) {
@@ -147,16 +150,16 @@ struct MeterView: View {
                 if let result {
                     Text(result.value)
                         .font(.system(size: 40, weight: .semibold, design: .rounded).monospacedDigit())
-                        .foregroundStyle(result.warnings.isEmpty ? Color.primary : .orange)
+                        .foregroundStyle(result.warnings.isEmpty ? Color.primary : .caution)
                         .contentTransition(.numericText())
                         .animation(.default, value: result.value)
                     Text(result.detail)
                         .font(.subheadline.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.secondaryText)
                 } else {
                     Text(camera.status == .running ? "Reading…" : "Starting the camera…")
                         .font(.headline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.secondaryText)
                 }
             }
             Spacer(minLength: 0)
@@ -332,7 +335,7 @@ struct MeterView: View {
     }
 
     private var settingsSection: some View {
-        Section("Exposure") {
+        TitledSection("Exposure") {
             FilmISOPicker()
             FiltersRow(filters: $filters)
             Picker("Priority", selection: $priority) {
@@ -369,19 +372,21 @@ private struct PairsTable: View {
     let highlight: Int?
 
     var body: some View {
-        Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
+        Grid(horizontalSpacing: 12, verticalSpacing: 8) {
             GridRow {
-                Text("Aperture"); Text("Shutter")
+                Text("Aperture").tableCell(.leading); Text("Shutter").tableCell()
             }
             .font(.caption.weight(.semibold))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.secondaryText)
             ForEach(LightMeter.pairApertures, id: \.self) { thirds in
                 let seconds = LightMeter.seconds(ev: ev, fNumber: Aperture.fNumber(thirds))
                 let tooFast = seconds < Shutter.seconds(Shutter.fastest) * 0.9
+                TableDivider()
                 GridRow {
-                    Text(Aperture.label(thirds))
+                    Text(Aperture.label(thirds)).tableCell(.leading)
                     Text(MeterFormat.shutter(seconds))
-                        .foregroundStyle(tooFast ? .orange : .primary)
+                        .foregroundStyle(tooFast ? Color.caution : .primary)
+                        .tableCell()
                 }
                 .font(.subheadline.monospacedDigit())
                 .fontWeight(thirds == highlight ? .semibold : .regular)
@@ -409,17 +414,23 @@ private struct MeterCalibrationView: View {
                             .monospacedDigit()
                     }
                 } footer: {
-                    Text("Calibration matches this phone to a handheld meter. Both meter the same evenly lit surface, and the offset makes the readings agree. EV here is at ISO 100.")
+                    SectionNote {
+                        Text("Calibration matches this phone to a handheld meter. Both meter the same evenly lit surface, and the offset makes the readings agree. EV here is at ISO 100.")
+                    }
                 }
                 Section {
                     stepper("Spot", value: $spot)
                 } footer: {
-                    Text("If the phone reads EV 12 and your meter reads EV 11⅔, the offset is −⅓.")
+                    SectionNote {
+                        Text("If the phone reads EV 12 and your meter reads EV 11⅔, the offset is −⅓.")
+                    }
                 }
                 Section {
                     stepper("Incident", value: $incident)
                 } footer: {
-                    Text("Each diffuser passes a different amount of light. A calibration only applies to the diffuser it was made with.")
+                    SectionNote {
+                        Text("Each diffuser passes a different amount of light. A calibration only applies to the diffuser it was made with.")
+                    }
                 }
                 Section {
                     Button("Reset", role: .destructive) {
@@ -428,6 +439,7 @@ private struct MeterCalibrationView: View {
                     }
                 }
             }
+            .groundBackground()
             .navigationTitle("Calibration")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

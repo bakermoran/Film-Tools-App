@@ -12,14 +12,77 @@ struct ResultText: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(value)
-                .font(.system(size: 44, weight: .semibold, design: .rounded).monospacedDigit())
+                .font(.system(size: 52, weight: .bold, design: .rounded).monospacedDigit())
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
                 .contentTransition(.numericText())
                 .animation(.default, value: value)
             if let detail {
-                Text(detail).foregroundStyle(.secondary)
+                Text(detail)
             }
         }
         .padding(.vertical, 4)
+    }
+}
+
+struct StartButton: View {
+    let title: LocalizedStringKey
+    let action: () -> Void
+
+    init(_ title: LocalizedStringKey, action: @escaping () -> Void) {
+        self.title = title
+        self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            Label(title, systemImage: "timer")
+                .fontWeight(.semibold)
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .foregroundStyle(Color.onAccent)
+        .controlSize(.large)
+        .padding(.vertical, 4)
+    }
+}
+
+struct TitledSection<Content: View>: View {
+    private let title: Text
+    private let content: Content
+
+    init(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) {
+        self.title = Text(title)
+        self.content = content()
+    }
+
+    @_disfavoredOverload
+    init(_ title: String, @ViewBuilder content: () -> Content) {
+        self.title = Text(title)
+        self.content = content()
+    }
+
+    var body: some View {
+        Section {
+            content
+        } header: {
+            title.foregroundStyle(Color.secondaryText)
+        }
+    }
+}
+
+struct SectionNote<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        Group { content }.foregroundStyle(Color.secondaryText)
+    }
+}
+
+/// The line between rows of a reference table.
+struct TableDivider: View {
+    var body: some View {
+        Divider().gridCellUnsizedAxes(.horizontal)
     }
 }
 
@@ -31,9 +94,34 @@ struct WarningLabel: View {
     }
 
     var body: some View {
-        Label(text, systemImage: "exclamationmark.triangle")
-            .font(.footnote)
-            .foregroundStyle(.orange)
+        Label {
+            Text(text)
+        } icon: {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(.black, .yellow)
+        }
+        .font(.footnote)
+    }
+}
+
+struct TimerRing: View {
+    let remaining: Double
+    let finished: Bool
+
+    var body: some View {
+        ZStack {
+            Circle().stroke(.quaternary, lineWidth: 14)
+            Circle()
+                .trim(from: 0, to: remaining)
+                .stroke(finished ? AnyShapeStyle(.green) : AnyShapeStyle(gradient),
+                        style: StrokeStyle(lineWidth: 14, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+        }
+    }
+
+    private var gradient: LinearGradient {
+        LinearGradient(colors: [.ringStart, .ringEnd], startPoint: .leading, endPoint: .trailing)
     }
 }
 
@@ -48,7 +136,7 @@ struct PresetRow: View {
                 ForEach(presets, id: \.self) { preset in
                     Button(title(preset)) { text = preset }
                         .buttonStyle(.bordered)
-                        .tint(text == preset ? .accentColor : .secondary)
+                        .tint(text == preset ? .accentColor : .secondaryText)
                 }
             }
         }
@@ -69,13 +157,20 @@ struct FilmRow: View {
                 if film.isCustom { Text("Custom") }
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.secondaryText)
         }
     }
 }
 
 extension View {
-    /// A Done button above the keyboard that closes it, whichever field in the view is being edited.
+    func tableCell(_ alignment: Alignment = .trailing) -> some View {
+        frame(maxWidth: .infinity, alignment: alignment)
+    }
+
+    func groundBackground() -> some View {
+        scrollContentBackground(.hidden).background(Color.ground)
+    }
+
     func keyboardDoneButton() -> some View {
         toolbar {
             ToolbarItemGroup(placement: .keyboard) {
@@ -89,7 +184,6 @@ extension View {
 }
 
 extension Optional {
-    /// Setting false clears the value, so `$error.isPresent` can drive an alert.
     var isPresent: Bool {
         get { self != nil }
         set { if !newValue { self = nil } }

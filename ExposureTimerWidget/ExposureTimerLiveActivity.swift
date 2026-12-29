@@ -115,7 +115,7 @@ private struct PhaseIcon: View {
     var body: some View {
         switch phase {
         case .running, .remainingSteps: Image(systemName: "hourglass").foregroundStyle(Color.accentColor)
-        case .paused: Image(systemName: "pause.fill").foregroundStyle(.orange)
+        case .paused: Image(systemName: "pause.fill").foregroundStyle(.secondary)
         case .waiting: Image(systemName: "forward.end.fill").foregroundStyle(.green)
         case .finished: Image(systemName: "checkmark").foregroundStyle(.green)
         }

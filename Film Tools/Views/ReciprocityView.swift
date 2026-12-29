@@ -38,10 +38,13 @@ struct ReciprocityView: View {
                     }
                 } header: {
                     Text("Metered exposure")
+                        .foregroundStyle(Color.secondaryText)
                 } footer: {
-                    if !meteredInput.isEmpty, metered == nil {
-                        Text("Couldn't read that time. Times can be written as 30, 1/2, 2m30s or 4:00.")
-                            .foregroundStyle(.red)
+                    SectionNote {
+                        if !meteredInput.isEmpty, metered == nil {
+                            Text("Couldn't read that time. Times can be written as 30, 1/2, 2m30s or 4:00.")
+                                .foregroundStyle(.red)
+                        }
                     }
                 }
 
@@ -58,12 +61,13 @@ struct ReciprocityView: View {
                 }
 
                 if let film {
-                    Section("Quick reference") {
+                    TitledSection("Quick reference") {
                         ReferenceTable(model: film.model)
                     }
                     FilmDetailsSection(film: film)
                 }
             }
+            .groundBackground()
             .navigationTitle("Reciprocity")
             .scrollDismissesKeyboard(.interactively)
             .toolbar {
@@ -99,7 +103,7 @@ private struct ResultSection: View {
     let startTimer: (Double) -> Void
 
     var body: some View {
-        Section("Corrected exposure") {
+        TitledSection("Corrected exposure") {
             ResultText(ExposureFormat.string(fromSeconds: result.corrected), detail: detail)
 
             if !filters.isEmpty {
@@ -116,10 +120,8 @@ private struct ResultSection: View {
             }
 
             if result.corrected >= 1 {
-                Button {
+                StartButton("Start \(ExposureFormat.clock(fromSeconds: result.corrected)) timer") {
                     startTimer(result.corrected.rounded())
-                } label: {
-                    Label("Start \(ExposureFormat.clock(fromSeconds: result.corrected)) timer", systemImage: "timer")
                 }
             }
         }
@@ -140,20 +142,24 @@ private struct ReferenceTable: View {
     private let times: [Double] = [1, 2, 4, 8, 15, 30, 60, 120, 240, 480]
 
     var body: some View {
-        Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
+        Grid(horizontalSpacing: 12, verticalSpacing: 8) {
             GridRow {
-                Text("Metered"); Text("Corrected"); Text("Extra")
+                Text("Metered").tableCell(.leading); Text("Corrected").tableCell(); Text("Extra").tableCell()
             }
             .font(.caption.weight(.semibold))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.secondaryText)
             ForEach(times, id: \.self) { t in
                 let r = model.result(forMetered: t)
+                TableDivider()
                 GridRow {
-                    Text(ExposureFormat.string(fromSeconds: t))
+                    Text(ExposureFormat.string(fromSeconds: t)).tableCell(.leading)
                     Text(ExposureFormat.string(fromSeconds: r.corrected))
-                        .foregroundStyle(r.isExtrapolated ? .orange : .primary)
+                        .fontWeight(.semibold)
+                        .foregroundStyle(r.isExtrapolated ? Color.caution : .primary)
+                        .tableCell()
                     Text(r.needsCorrection ? ExposureFormat.extraStops(r.extraStops) : "—")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.secondaryText)
+                        .tableCell()
                 }
                 .font(.subheadline.monospacedDigit())
             }
@@ -166,7 +172,7 @@ private struct FilmDetailsSection: View {
     let film: Film
 
     var body: some View {
-        Section("About \(film.name)") {
+        TitledSection("About \(film.name)") {
             if film.isEstimate {
                 WarningLabel("No manufacturer data for long exposures. These numbers are a best guess based on similar films.")
             }
@@ -185,7 +191,7 @@ private struct FilmDetailsSection: View {
                 LabeledContent("Correction from", value: ExposureFormat.string(fromSeconds: points.first?.metered ?? 0))
             }
             if let notes = film.notes {
-                Text(notes).font(.footnote).foregroundStyle(.secondary)
+                Text(notes).font(.footnote).foregroundStyle(Color.secondaryText)
             }
             if let source = film.source {
                 Link(destination: source) {

@@ -66,6 +66,7 @@
 		CAFE0000000000000000000F /* Exceptions for "Film Tools" folder in "ExposureTimerWidget" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Assets.xcassets,
 				Models/ExposureTimerAttributes.swift,
 			);
 			target = CAFE00000000000000000001 /* ExposureTimerWidget */;
@@ -643,6 +644,7 @@
 		CAFE00000000000000000008 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = T7VLZ88WL5;
@@ -668,6 +670,7 @@
 		CAFE00000000000000000009 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = T7VLZ88WL5;

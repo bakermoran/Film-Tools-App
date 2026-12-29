@@ -37,7 +37,7 @@ struct AddFilmView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Film") {
+                TitledSection("Film") {
                     TextField("Brand", text: $brand)
                     TextField("Stock", text: $stock)
                     TextField("ISO (optional)", text: $iso).keyboardType(.numberPad)
@@ -64,7 +64,7 @@ struct AddFilmView: View {
                         ForEach($points) { $point in
                             HStack {
                                 TextField("Metered s", text: $point.metered)
-                                Image(systemName: "arrow.right").foregroundStyle(.secondary)
+                                Image(systemName: "arrow.right").foregroundStyle(Color.secondaryText)
                                 TextField("Corrected s", text: $point.corrected)
                             }
                         }
@@ -73,21 +73,25 @@ struct AddFilmView: View {
                     }
                 } header: {
                     Text("Reciprocity data")
+                        .foregroundStyle(Color.secondaryText)
                 } footer: {
-                    Text(kind == .power
-                         ? "Corrected = metered ^ exponent. Ilford publishes its data in this form."
-                         : "Times are in seconds. 1/2 and 2m30s also work. The first row is the longest time that needs no correction, with the same time on both sides. The manufacturer's rows go after it.")
+                    SectionNote {
+                        Text(kind == .power
+                             ? "Corrected = metered ^ exponent. Ilford publishes its data in this form."
+                             : "Times are in seconds. 1/2 and 2m30s also work. The first row is the longest time that needs no correction, with the same time on both sides. The manufacturer's rows go after it.")
+                    }
                 }
                 .keyboardType(.numbersAndPunctuation)
 
-                Section("Notes") {
+                TitledSection("Notes") {
                     TextField("Optional", text: $notes, axis: .vertical)
                 }
 
                 if let message = validationMessage {
-                    Section { Text(message).foregroundStyle(.secondary).font(.footnote) }
+                    Section { Text(message).foregroundStyle(Color.secondaryText).font(.footnote) }
                 }
             }
+            .groundBackground()
             .keyboardDoneButton()
             .navigationTitle("Add Film")
             .navigationBarTitleDisplayMode(.inline)

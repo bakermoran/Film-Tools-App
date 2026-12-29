@@ -44,6 +44,7 @@ struct DevelopView: View {
                 case .color: ColorSections(tempUnit: tempUnit) { run = $0 }
                 }
             }
+            .groundBackground()
             .navigationTitle("Develop")
             .scrollDismissesKeyboard(.interactively)
             .toolbar {
@@ -176,7 +177,9 @@ private struct BlackAndWhiteSections: View {
             }
             addRecipeButton
         } footer: {
-            Text("Stop, fix, wash and the other steps depend on your chemistry more than the film. They're set once here for every film.")
+            SectionNote {
+                Text("Stop, fix, wash and the other steps depend on your chemistry more than the film. They're set once here for every film.")
+            }
         }
     }
 
@@ -207,7 +210,7 @@ private struct BlackAndWhiteSections: View {
                     .font(.body.monospacedDigit())
                     .foregroundStyle(.tint)
                 Text(ei > 0 ? DevFormat.eiStops(ei: ei, iso: combo.film.iso) : "")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.secondaryText)
                     .fixedSize()
             }
             .contentShape(Rectangle())
@@ -230,7 +233,7 @@ private struct BlackAndWhiteSections: View {
                         ForEach(published, id: \.self) { value in
                             Button(String(value)) { ei = value; eiFocused = false }
                                 .buttonStyle(.bordered)
-                                .tint(ei == value ? .accentColor : .secondary)
+                                .tint(ei == value ? .accentColor : .secondaryText)
                         }
                     }
                 }
@@ -238,11 +241,14 @@ private struct BlackAndWhiteSections: View {
             }
         } header: {
             Text("Exposure index")
+                .foregroundStyle(Color.secondaryText)
         } footer: {
-            if published.count > 1 {
-                Text("Box speed is \(combo.film.iso). A higher EI is a push and a lower EI is a pull. The buttons are the data sheet's EIs.")
-            } else {
-                Text("Box speed is \(combo.film.iso). A higher EI is a push and a lower EI is a pull.")
+            SectionNote {
+                if published.count > 1 {
+                    Text("Box speed is \(combo.film.iso). A higher EI is a push and a lower EI is a pull. The buttons are the data sheet's EIs.")
+                } else {
+                    Text("Box speed is \(combo.film.iso). A higher EI is a push and a lower EI is a pull.")
+                }
             }
         }
     }
@@ -254,7 +260,7 @@ private struct BlackAndWhiteSections: View {
         let outcome = ei > 0
             ? store.result(film: combo.film.id, developer: combo.developer.id, dilution: combo.dilution, ei: ei, tempC: tempC)
             : .failure(.noDataForEI(published: []))
-        Section("Development time") {
+        TitledSection("Development time") {
             switch outcome {
             case let .success(result):
                 let percent = adjustments[result.recipe.comboID]
@@ -269,11 +275,9 @@ private struct BlackAndWhiteSections: View {
                     Label(pattern.label.devDataLocalized, systemImage: "arrow.triangle.2.circlepath")
                         .font(.footnote)
                 }
-                Button {
+                StartButton("Start \(DevFormat.minutes(minutes)) develop") {
                     startRun(TimerRun(title: "\(combo.film.stock) · \(combo.developer.name) \(combo.dilution)",
                                       steps: steps(developerMinutes: minutes, recipe: result.recipe)))
-                } label: {
-                    Label("Start \(DevFormat.minutes(minutes)) develop", systemImage: "timer")
                 }
             case let .failure(reason):
                 unavailable(reason)
@@ -316,13 +320,13 @@ private struct BlackAndWhiteSections: View {
     private func unavailable(_ reason: DevUnavailable) -> some View {
         switch reason {
         case .noData:
-            Text("No data for this combination.").foregroundStyle(.secondary)
+            Text("No data for this combination.").foregroundStyle(Color.secondaryText)
         case let .noDataForEI(published):
             VStack(alignment: .leading, spacing: 6) {
                 Text("No published data for EI \(ei)").font(.headline)
                 if !published.isEmpty {
                     Text("The data sheet covers EI \(published.map(String.init).formatted(.list(type: .and))). Times are only estimated up to 1 stop past those.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.secondaryText)
                 }
             }
             addRecipeButton
@@ -332,7 +336,7 @@ private struct BlackAndWhiteSections: View {
                 Text(minC == maxC
                      ? "This developer only has times for \(DevFormat.temperature(minC, unit: tempUnit))."
                      : "The temperature has to be from \(DevFormat.temperature(minC, unit: tempUnit)) to \(DevFormat.temperature(maxC, unit: tempUnit)).")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.secondaryText)
             }
         }
     }
@@ -349,10 +353,10 @@ private struct BlackAndWhiteSections: View {
         let rows = store.rows(film: combo.film.id, developer: combo.developer.id, dilution: combo.dilution)
             .sorted { $0.tempC < $1.tempC }
         let curve = store.curve(for: rows)
-        return Section("Data") {
+        return TitledSection("Data") {
             ForEach(rows) { row in
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(DevFormat.temperature(row.tempC, unit: tempUnit)).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    Text(DevFormat.temperature(row.tempC, unit: tempUnit)).font(.caption.weight(.semibold)).foregroundStyle(Color.secondaryText)
                     Text(row.times.sorted { $0.ei < $1.ei }.map { time in
                         let minutes = DevFormat.minutes(time.minutes) + (time.minutesMax.map { "–" + DevFormat.minutes($0) } ?? "")
                         return String(localized: "EI \(time.ei): \(minutes)")
@@ -360,7 +364,7 @@ private struct BlackAndWhiteSections: View {
                     .joined(separator: "   "))
                         .font(.subheadline.monospacedDigit())
                     if let notes = row.notes {
-                        Text(notes.devDataLocalized).font(.footnote).foregroundStyle(.secondary)
+                        Text(notes.devDataLocalized).font(.footnote).foregroundStyle(Color.secondaryText)
                     }
                     if let source = row.source {
                         Link(destination: source) {
@@ -381,7 +385,7 @@ private struct BlackAndWhiteSections: View {
                                value: "\(DevFormat.temperature(curve.minC, unit: tempUnit)) – \(DevFormat.temperature(curve.maxC, unit: tempUnit))")
             }
             if let notes = combo.developer.notes {
-                Text(notes.devDataLocalized).font(.footnote).foregroundStyle(.secondary)
+                Text(notes.devDataLocalized).font(.footnote).foregroundStyle(Color.secondaryText)
             }
         }
     }
@@ -396,7 +400,7 @@ struct TemperatureSection: View {
     let unit: TempUnit
 
     var body: some View {
-        Section("Temperature") {
+        TitledSection("Temperature") {
             Stepper {
                 Text(DevFormat.temperature(tempC, unit: unit)).font(.body.monospacedDigit())
             } onIncrement: {
@@ -423,7 +427,7 @@ struct InfoLabel: View {
     var body: some View {
         Label(text, systemImage: "info.circle")
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.secondaryText)
     }
 }
 
@@ -442,7 +446,7 @@ private struct ColorSections: View {
 
     var body: some View {
         if store.processes.isEmpty {
-            Section { Text("No color processes in the database.").foregroundStyle(.secondary) }
+            Section { Text("No color processes in the database.").foregroundStyle(Color.secondaryText) }
         } else if let process {
             Section {
                 Picker("Process", selection: Binding(get: { process.id }, set: { processID = $0; pushStops = 0 })) {
@@ -473,14 +477,16 @@ private struct ColorSections: View {
                     }
                 }
             } footer: {
-                if let reuse = process.reuse, let max = reuse.maxRolls {
-                    Text("This chemistry is rated for \(max) rolls. Two rolls in one tank count as two.")
+                SectionNote {
+                    if let reuse = process.reuse, let max = reuse.maxRolls {
+                        Text("This chemistry is rated for \(max) rolls. Two rolls in one tank count as two.")
+                    }
                 }
             }
 
             resultSection(process)
 
-            Section("Tips") {
+            TitledSection("Tips") {
                 ForEach(process.tips ?? [], id: \.self) { tip in
                     Text(tip.devDataLocalized).font(.subheadline)
                 }
@@ -489,7 +495,7 @@ private struct ColorSections: View {
                         Label {
                             Text("Instructions")
                             if let page = process.page {
-                                Text(page.devDataLocalized).font(.caption).foregroundStyle(Color.secondary)
+                                Text(page.devDataLocalized).font(.caption).foregroundStyle(Color.secondaryText)
                             }
                         } icon: {
                             Image(systemName: "doc.text")
@@ -504,7 +510,7 @@ private struct ColorSections: View {
     private func resultSection(_ process: ColorProcess) -> some View {
         let stops = process.pushChoices.contains(pushStops) ? pushStops : 0
         let used = rolls[process.id]
-        Section("Development") {
+        TitledSection("Development") {
             switch process.developerMinutes(pushStops: stops, rollsDeveloped: used) {
             case let .success(minutes):
                 let devStep = process.push?.step ?? process.reuse?.step ?? process.steps.first?.name ?? ""
@@ -529,14 +535,12 @@ private struct ColorSections: View {
                             }
                         }
                     }
-                    Button {
+                    StartButton("Start process") {
                         startRun(TimerRun(title: process.fullName, steps: steps))
-                    } label: {
-                        Label("Start process", systemImage: "timer")
                     }
                 }
             case let .failure(.noPushData(stops)):
-                Text("No published time for \(DevFormat.stops(stops)).").foregroundStyle(.secondary)
+                Text("No published time for \(DevFormat.stops(stops)).").foregroundStyle(Color.secondaryText)
             case let .failure(.exhausted(max)):
                 WarningLabel("This chemistry has done all \(max) of its rolls.")
             }
@@ -594,7 +598,9 @@ private struct PostStepsEditor: View {
                     save()
                 }
             } footer: {
-                Text("Times in minutes, or minutes:seconds. These run after the developer in every black and white timer.")
+                SectionNote {
+                    Text("Times in minutes, or minutes:seconds. These run after the developer in every black and white timer.")
+                }
             }
             Section {
                 Button("Restore defaults") {
@@ -603,6 +609,7 @@ private struct PostStepsEditor: View {
                 }
             }
         }
+        .groundBackground()
         .keyboardDoneButton()
         .navigationTitle("After the developer")
         .toolbar { EditButton() }

@@ -26,17 +26,14 @@ struct ExposureTimerView: View {
                 let remaining = remaining(at: context.date)
                 VStack(spacing: 32) {
                     ZStack {
-                        Circle().stroke(.quaternary, lineWidth: 14)
-                        Circle()
-                            .trim(from: 0, to: remaining / duration)
-                            .stroke(finished ? Color.green : Color.accentColor,
-                                    style: StrokeStyle(lineWidth: 14, lineCap: .round))
-                            .rotationEffect(.degrees(-90))
+                        TimerRing(remaining: remaining / duration, finished: finished)
                         VStack(spacing: 4) {
                             Text(finished ? String(localized: "Done") : ExposureFormat.clock(fromSeconds: remaining))
                                 .font(.system(size: 64, weight: .semibold, design: .rounded).monospacedDigit())
-                            Text("of \(ExposureFormat.string(fromSeconds: duration))")
-                                .foregroundStyle(.secondary)
+                            Text(finished
+                                 ? "of \(ExposureFormat.string(fromSeconds: duration))"
+                                 : "left of \(ExposureFormat.string(fromSeconds: duration))")
+                                .foregroundStyle(Color.secondaryText)
                         }
                     }
                     .frame(maxWidth: 300)
@@ -45,6 +42,8 @@ struct ExposureTimerView: View {
                     controls
                 }
                 .padding()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color.ground)
             }
             // Restarts whenever the timer starts, pauses or resets; cancelled tasks never finish.
             .task(id: endDate) {
@@ -74,10 +73,11 @@ struct ExposureTimerView: View {
                 .disabled(endDate == nil && pausedRemaining == nil && !finished)
 
             if endDate != nil {
-                Button("Pause", action: pause).buttonStyle(.borderedProminent).tint(.orange)
+                Button("Pause", action: pause).buttonStyle(.bordered).tint(.primary)
             } else if !finished {
                 Button(pausedRemaining == nil ? "Start" : "Resume", action: start)
                     .buttonStyle(.borderedProminent)
+                    .foregroundStyle(Color.onAccent)
             }
         }
         .controlSize(.large)

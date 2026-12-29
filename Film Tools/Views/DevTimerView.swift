@@ -49,6 +49,7 @@ struct DevTimerView: View {
                 }
                 .padding()
             }
+            .background(Color.ground)
             // Restarts whenever a step starts, pauses or resets; cancelled tasks never finish.
             .task(id: endDate) {
                 guard let endDate else { return }
@@ -118,17 +119,12 @@ struct DevTimerView: View {
             Text(step.name)
                 .font(.title2.weight(.semibold))
             ZStack {
-                Circle().stroke(.quaternary, lineWidth: 14)
-                Circle()
-                    .trim(from: 0, to: step.seconds > 0 ? remaining / step.seconds : 0)
-                    .stroke(stepDone ? Color.green : agitating ? Color.orange : Color.accentColor,
-                            style: StrokeStyle(lineWidth: 14, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
+                TimerRing(remaining: step.seconds > 0 ? remaining / step.seconds : 0, finished: stepDone)
                 VStack(spacing: 4) {
                     Text(stepDone ? String(localized: "Done") : ExposureFormat.clock(fromSeconds: remaining))
                         .font(.system(size: 64, weight: .semibold, design: .rounded).monospacedDigit())
                     Text("Step \(index + 1) of \(steps.count)")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.secondaryText)
                 }
             }
             .frame(maxWidth: 280)
@@ -144,17 +140,18 @@ struct DevTimerView: View {
             if agitating, let window {
                 Label("Agitate · \(ExposureFormat.clock(fromSeconds: window.end - elapsed))", systemImage: "arrow.triangle.2.circlepath")
                     .font(.title3.weight(.semibold))
-                    .padding(.horizontal, 16).padding(.vertical, 8)
-                    .background(.orange, in: Capsule())
-                    .foregroundStyle(.white)
+                    .padding(.vertical, 12)
+                    .frame(maxWidth: .infinity)
+                    .background(Color.agitate, in: Capsule())
+                    .foregroundStyle(.black)
             } else if isRunning, let next {
                 Text("Next agitation in \(ExposureFormat.clock(fromSeconds: next))")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.secondaryText)
                     .monospacedDigit()
             } else {
                 Text(pattern.label.devDataLocalized)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.secondaryText)
                     .multilineTextAlignment(.center)
             }
         }
@@ -173,28 +170,30 @@ struct DevTimerView: View {
                     Text("Start \(steps[index + 1].name)")
                 }
                 .buttonStyle(.borderedProminent)
+                .foregroundStyle(Color.onAccent)
             } else if isRunning {
-                Button("Pause", action: pause).buttonStyle(.borderedProminent).tint(.orange)
+                Button("Pause", action: pause).buttonStyle(.bordered).tint(.primary)
             } else {
                 Button("Restart step", action: resetStep)
                     .buttonStyle(.bordered)
                     .disabled(pausedRemaining == nil)
                 Button(pausedRemaining == nil ? "Start" : "Resume", action: start)
                     .buttonStyle(.borderedProminent)
+                    .foregroundStyle(Color.onAccent)
             }
         }
         .controlSize(.large)
     }
 
     private var stepList: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 0) {
             ForEach(Array(steps.enumerated()), id: \.element.id) { i, s in
                 StepRow(step: s, state: i < index || (i == index && stepDone) ? .done : i == index ? .current : .upcoming,
                         tempUnit: tempUnit)
             }
         }
-        .padding()
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12))
+        .padding(8)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
     }
 
     // MARK: State
@@ -374,23 +373,25 @@ private struct StepRow: View {
                     Text(step.name).fontWeight(state == .current ? .semibold : .regular)
                     Spacer(minLength: 8)
                     if let temp = step.tempC {
-                        Text(DevFormat.temperature(temp, unit: tempUnit)).foregroundStyle(.secondary)
+                        Text(DevFormat.temperature(temp, unit: tempUnit)).foregroundStyle(Color.secondaryText)
                     }
                     Text(ExposureFormat.clock(fromSeconds: step.seconds)).monospacedDigit()
                 }
                 if let pattern = step.agitation {
-                    Text(pattern.label.devDataLocalized).font(.caption).foregroundStyle(.secondary)
+                    Text(pattern.label.devDataLocalized).font(.caption).foregroundStyle(Color.secondaryText)
                 }
             }
         }
         .font(.subheadline)
+        .padding(8)
+        .background(state == .current ? Color.accentColor.opacity(0.14) : .clear, in: RoundedRectangle(cornerRadius: 8))
     }
 
     @ViewBuilder private var icon: some View {
         switch state {
         case .done: Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
         case .current: Image(systemName: "circle.inset.filled").foregroundStyle(.tint)
-        case .upcoming: Image(systemName: "circle").foregroundStyle(.secondary)
+        case .upcoming: Image(systemName: "circle").foregroundStyle(Color.secondaryText)
         }
     }
 }

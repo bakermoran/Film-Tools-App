@@ -31,7 +31,9 @@ struct FilterPickerView: View {
                                : FilterStack.stopsLabel(filters.stops))
                     .monospacedDigit()
             } footer: {
-                Text("The metered time is a reading without the filters, or from a meter that doesn't read through the lens. The app adds the filters before correcting for reciprocity.")
+                SectionNote {
+                    Text("The metered time is a reading without the filters, or from a meter that doesn't read through the lens. The app adds the filters before correcting for reciprocity.")
+                }
             }
 
             ForEach(FilterGroup.allCases.filter { $0 != .other }) { group in
@@ -39,12 +41,15 @@ struct FilterPickerView: View {
                     ForEach(LensFilter.all.filter { $0.group == group }) { row($0) }
                 } header: {
                     Text(group.label)
+                        .foregroundStyle(Color.secondaryText)
                 } footer: {
-                    switch group {
-                    case .blackAndWhite:
-                        Text("Typical factors. The real factor depends on the film and the light. Your filter maker's number is more accurate.")
-                    default:
-                        EmptyView()
+                    SectionNote {
+                        switch group {
+                        case .blackAndWhite:
+                            Text("Typical factors. The real factor depends on the film and the light. Your filter maker's number is more accurate.")
+                        default:
+                            EmptyView()
+                        }
                     }
                 }
             }
@@ -59,10 +64,14 @@ struct FilterPickerView: View {
                 }
             } header: {
                 Text(FilterGroup.other.label)
+                    .foregroundStyle(Color.secondaryText)
             } footer: {
-                Text("For a variable ND, bellows extension, or any filter not listed. Steps are ⅓ stop.")
+                SectionNote {
+                    Text("For a variable ND, bellows extension, or any filter not listed. Steps are ⅓ stop.")
+                }
             }
         }
+        .groundBackground()
         .navigationTitle("Filters")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -82,7 +91,7 @@ struct FilterPickerView: View {
                 Spacer()
                 Text(FilterStack.stopsLabel(filter.stops))
                     .monospacedDigit()
-                    .foregroundStyle(Color.secondary)
+                    .foregroundStyle(Color.secondaryText)
                 Image(systemName: "checkmark")
                     .fontWeight(.semibold)
                     .foregroundStyle(Color.accentColor)

@@ -75,10 +75,11 @@ struct FlashView: View {
                 } else {
                     Section {
                         Text("Enter your flash's guide number.")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.secondaryText)
                     }
                 }
             }
+            .groundBackground()
             .navigationTitle("Flash")
             .scrollDismissesKeyboard(.interactively)
             .toolbar {
@@ -114,8 +115,11 @@ struct FlashView: View {
             }
         } header: {
             Text("Your flash")
+                .foregroundStyle(Color.secondaryText)
         } footer: {
-            Text("The full-power guide number from your flash's specs, for the zoom setting you use. Most are rated at ISO 100.")
+            SectionNote {
+                Text("The full-power guide number from your flash's specs, for the zoom setting you use. Most are rated at ISO 100.")
+            }
         }
     }
 
@@ -127,7 +131,7 @@ struct FlashView: View {
                 .multilineTextAlignment(.trailing)
                 .focused($focused)
                 .font(.body.monospacedDigit())
-            Text(unit.rawValue).foregroundStyle(.secondary)
+            Text(unit.rawValue).foregroundStyle(Color.secondaryText)
         }
     }
 
@@ -195,11 +199,12 @@ private struct ManualFlashSections<DistanceField: View>: View {
             Text(solve == .aperture
                  ? "Every power at \(distance.map { FlashFormat.distance($0, unit) } ?? "—")"
                  : "Every power at \(Aperture.label(apertureThirds))")
+                .foregroundStyle(Color.secondaryText)
         }
     }
 
     @ViewBuilder private var result: some View {
-        Section("Result") {
+        TitledSection("Result") {
             switch solve {
             case .distance:
                 ResultText(FlashFormat.distance(setup.distance(iso: iso, powerThirds: powerThirds, fNumber: fNumber), unit),
@@ -216,14 +221,14 @@ private struct ManualFlashSections<DistanceField: View>: View {
                                 : "Smaller than your lens will stop down.")
                     }
                 } else {
-                    Text("Enter a subject distance.").foregroundStyle(.secondary)
+                    Text("Enter a subject distance.").foregroundStyle(Color.secondaryText)
                 }
             case .power:
                 if let distance {
                     PowerResultView(result: setup.power(iso: iso, fNumber: fNumber, distance: distance),
                                     reach: setup.reach(iso: iso, fNumber: fNumber), unit: unit)
                 } else {
-                    Text("Enter a subject distance.").foregroundStyle(.secondary)
+                    Text("Enter a subject distance.").foregroundStyle(Color.secondaryText)
                 }
             }
             LabeledContent("Guide number at ISO \(FlashFormat.number(iso))",
@@ -233,19 +238,20 @@ private struct ManualFlashSections<DistanceField: View>: View {
     }
 
     private var referenceTable: some View {
-        Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
+        Grid(horizontalSpacing: 12, verticalSpacing: 8) {
             GridRow {
-                Text("Power"); Text(solve == .aperture ? "Aperture" : "Distance")
+                Text("Power").tableCell(.leading); Text(solve == .aperture ? "Aperture" : "Distance").tableCell()
             }
             .font(.caption.weight(.semibold))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.secondaryText)
             ForEach(levels.filter { $0 % 3 == 0 }, id: \.self) { level in
+                TableDivider()
                 GridRow {
-                    Text(FlashPower.label(level))
+                    Text(FlashPower.label(level)).tableCell(.leading)
                     if solve == .aperture {
-                        Text(distance.map { Aperture.label(Aperture.nearest(to: setup.fNumber(iso: iso, powerThirds: level, distance: $0))) } ?? "—")
+                        Text(distance.map { Aperture.label(Aperture.nearest(to: setup.fNumber(iso: iso, powerThirds: level, distance: $0))) } ?? "—").tableCell()
                     } else {
-                        Text(FlashFormat.distance(setup.distance(iso: iso, powerThirds: level, fNumber: fNumber), unit))
+                        Text(FlashFormat.distance(setup.distance(iso: iso, powerThirds: level, fNumber: fNumber), unit)).tableCell()
                     }
                 }
                 .font(.subheadline.monospacedDigit())
@@ -282,8 +288,11 @@ private struct FillFlashSections<DistanceField: View>: View {
             }
         } header: {
             Text("Setup")
+                .foregroundStyle(Color.secondaryText)
         } footer: {
-            Text(fill.explanation)
+            SectionNote {
+                Text(fill.explanation)
+            }
         }
 
         if let distance {
@@ -298,9 +307,12 @@ private struct FillFlashSections<DistanceField: View>: View {
                 }
             } header: {
                 Text("Daylight · Sunny 16")
+                    .foregroundStyle(Color.secondaryText)
             } footer: {
-                if exposures.contains(where: { $0.apertureThirds > Aperture.smallestCommon }) {
-                    Text("Apertures past f/22 are smaller than most lenses go. Each stop of ND lets the lens open one stop with the same flash power.")
+                SectionNote {
+                    if exposures.contains(where: { $0.apertureThirds > Aperture.smallestCommon }) {
+                        Text("Apertures past f/22 are smaller than most lenses go. Each stop of ND lets the lens open one stop with the same flash power.")
+                    }
                 }
             }
 
@@ -314,11 +326,14 @@ private struct FillFlashSections<DistanceField: View>: View {
                         unit: unit)
             } header: {
                 Text("From your meter")
+                    .foregroundStyle(Color.secondaryText)
             } footer: {
-                Text("The aperture your meter gives for the background at your sync speed.")
+                SectionNote {
+                    Text("The aperture your meter gives for the background at your sync speed.")
+                }
             }
         } else {
-            Section { Text("Enter a subject distance.").foregroundStyle(.secondary) }
+            Section { Text("Enter a subject distance.").foregroundStyle(Color.secondaryText) }
         }
     }
 
@@ -339,14 +354,14 @@ private struct FillRow: View {
         HStack(spacing: 12) {
             Image(systemName: symbol)
                 .frame(width: 28)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.secondaryText)
             VStack(alignment: .leading, spacing: 2) {
                 Text(name)
                 if let exposure {
                     HStack(spacing: 4) {
                         Text(Aperture.label(exposure.apertureThirds))
-                            .foregroundStyle(exposure.apertureThirds > Aperture.smallestCommon ? .orange : .secondary)
-                        Text("at \(exposure.shutterLabel)").foregroundStyle(.secondary)
+                            .foregroundStyle(exposure.apertureThirds > Aperture.smallestCommon ? Color.caution : .secondaryText)
+                        Text("at \(exposure.shutterLabel)").foregroundStyle(Color.secondaryText)
                     }
                     .font(.subheadline.monospacedDigit())
                 }
@@ -358,11 +373,11 @@ private struct FillRow: View {
                     Text(FlashPower.label(thirds))
                         .font(.title3.weight(.semibold).monospacedDigit())
                 case .beyondFull:
-                    Text("Too far").font(.headline).foregroundStyle(.orange)
-                    Text("Within \(FlashFormat.distance(reach.far, unit))").font(.caption).foregroundStyle(.secondary)
+                    Text("Too far").font(.headline).foregroundStyle(Color.caution)
+                    Text("Within \(FlashFormat.distance(reach.far, unit))").font(.caption).foregroundStyle(Color.secondaryText)
                 case .belowLowest:
-                    Text("Too close").font(.headline).foregroundStyle(.orange)
-                    Text("Back to \(FlashFormat.distance(reach.near, unit))").font(.caption).foregroundStyle(.secondary)
+                    Text("Too close").font(.headline).foregroundStyle(Color.caution)
+                    Text("Back to \(FlashFormat.distance(reach.near, unit))").font(.caption).foregroundStyle(Color.secondaryText)
                 }
             }
         }

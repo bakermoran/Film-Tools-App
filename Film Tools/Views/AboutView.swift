@@ -21,12 +21,15 @@ struct AboutView: View {
                         Label("Privacy policy", systemImage: "hand.raised")
                     }
                 } footer: {
-                    Text("Film Tools collects no data.")
+                    SectionNote {
+                        Text("Film Tools collects no data.")
+                    }
                 }
                 Section {
                     LabeledContent("Version", value: version)
                 }
             }
+            .groundBackground()
             .navigationTitle("About")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

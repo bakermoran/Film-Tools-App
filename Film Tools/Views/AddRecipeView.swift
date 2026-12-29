@@ -13,7 +13,7 @@ struct DevFilmPickerView: View {
         let groups = store.groupedFilms(matching: query)
         List {
             ForEach(groups) { group in
-                Section(group.brand) {
+                TitledSection(group.brand) {
                     ForEach(group.films) { film in
                         Button {
                             onPick(film)
@@ -28,7 +28,7 @@ struct DevFilmPickerView: View {
                                         if film.hasCustom { Text("Custom") }
                                     }
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Color.secondaryText)
                                 }
                                 Spacer()
                                 if film.id == selectedID {
@@ -42,6 +42,7 @@ struct DevFilmPickerView: View {
                 }
             }
         }
+        .groundBackground()
         .overlay {
             if !query.isEmpty, groups.isEmpty {
                 ContentUnavailableView.search(text: query)
@@ -96,7 +97,7 @@ struct AddRecipeView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Film") {
+                TitledSection("Film") {
                     TextField("Brand", text: $brand)
                     TextField("Stock", text: $stock)
                     TextField("Box speed", text: $iso).keyboardType(.numberPad)
@@ -115,6 +116,7 @@ struct AddRecipeView: View {
                     Button("Add a developer", systemImage: "plus") { addingDeveloper = true }
                 } header: {
                     Text("Developer")
+                        .foregroundStyle(Color.secondaryText)
                 }
 
                 TemperatureSection(tempC: $temp.celsius, unit: tempUnit)
@@ -123,7 +125,7 @@ struct AddRecipeView: View {
                     ForEach($times) { $row in
                         HStack {
                             TextField("EI", text: $row.ei).keyboardType(.numberPad)
-                            Image(systemName: "arrow.right").foregroundStyle(.secondary)
+                            Image(systemName: "arrow.right").foregroundStyle(Color.secondaryText)
                             TextField("Time (m:ss)", text: $row.time).keyboardType(.numbersAndPunctuation)
                         }
                     }
@@ -131,18 +133,22 @@ struct AddRecipeView: View {
                     Button("Add EI", systemImage: "plus") { times.append(TimeInput()) }
                 } header: {
                     Text("Times")
+                        .foregroundStyle(Color.secondaryText)
                 } footer: {
-                    Text("Minutes, or minutes:seconds (7.5 or 7:30). With more than one EI, the app can work out the ones in between.")
+                    SectionNote {
+                        Text("Minutes, or minutes:seconds (7.5 or 7:30). With more than one EI, the app can work out the ones in between.")
+                    }
                 }
 
-                Section("Notes") {
+                TitledSection("Notes") {
                     TextField("Optional", text: $notes, axis: .vertical)
                 }
 
                 if let message = validationMessage {
-                    Section { Text(message).foregroundStyle(.secondary).font(.footnote) }
+                    Section { Text(message).foregroundStyle(Color.secondaryText).font(.footnote) }
                 }
             }
+            .groundBackground()
             .keyboardDoneButton()
             .navigationTitle("Add Recipe")
             .navigationBarTitleDisplayMode(.inline)
@@ -249,7 +255,7 @@ struct AddDeveloperView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Developer") {
+                TitledSection("Developer") {
                     TextField("Brand", text: $brand)
                     TextField("Name", text: $name)
                 }
@@ -259,8 +265,11 @@ struct AddDeveloperView: View {
                         .textInputAutocapitalization(.never)
                 } header: {
                     Text("Dilutions")
+                        .foregroundStyle(Color.secondaryText)
                 } footer: {
-                    Text("Separate with commas.")
+                    SectionNote {
+                        Text("Separate with commas.")
+                    }
                 }
                 Section {
                     Picker("Temperature chart", selection: $curveID) {
@@ -272,17 +281,20 @@ struct AddDeveloperView: View {
                         ForEach(store.agitations) { Text($0.label.devDataLocalized).tag($0.id) }
                     }
                 } footer: {
-                    Text("With a temperature chart, the app can adjust your times for other temperatures. Without one, it only uses the temperatures you enter.")
+                    SectionNote {
+                        Text("With a temperature chart, the app can adjust your times for other temperatures. Without one, it only uses the temperatures you enter.")
+                    }
                 }
-                Section("Notes") {
+                TitledSection("Notes") {
                     TextField("Optional", text: $notes, axis: .vertical)
                 }
                 if !trimmedBrand.isEmpty, !trimmedName.isEmpty, store.containsDeveloper(brand: trimmedBrand, name: trimmedName) {
                     Section {
-                        Text("\(trimmedBrand) \(trimmedName) is already in the list.").foregroundStyle(.secondary).font(.footnote)
+                        Text("\(trimmedBrand) \(trimmedName) is already in the list.").foregroundStyle(Color.secondaryText).font(.footnote)
                     }
                 }
             }
+            .groundBackground()
             .keyboardDoneButton()
             .navigationTitle("Add Developer")
             .navigationBarTitleDisplayMode(.inline)

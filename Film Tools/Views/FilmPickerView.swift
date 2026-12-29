@@ -63,7 +63,7 @@ struct FilmPickerView: View {
         let groups = store.grouped(matching: query)
         List {
             ForEach(groups) { group in
-                Section(group.brand) {
+                TitledSection(group.brand) {
                     ForEach(group.films) { film in
                         Button {
                             select(film)
@@ -88,6 +88,7 @@ struct FilmPickerView: View {
                 }
             }
         }
+        .groundBackground()
         .overlay {
             if !query.isEmpty, groups.isEmpty {
                 ContentUnavailableView.search(text: query)
