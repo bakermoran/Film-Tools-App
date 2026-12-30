@@ -1,0 +1,1 @@
+Reciprocity correction for 83 film stocks, a light meter, a flash calculator, and developing times from manufacturer data sheets. Works in English, French and Spanish.

@@ -12,18 +12,45 @@ svg.art{position:absolute;inset:0;width:100%;height:100%}
 h1{font-size:128px;line-height:1.04;font-weight:800;letter-spacing:-2.5px;text-wrap:balance}
 p{font-size:54px;line-height:1.25;font-weight:500;color:#7d5a3c;margin-top:30px}
 .phone{position:absolute;background:#17120e;padding:calc(var(--w)*.022);border-radius:calc(var(--w)*.175);width:var(--w);box-shadow:0 0 0 3px #4a4039 inset,0 40px 90px rgba(120,50,0,.28)}
+/* Screenshots from some simulators leave out the Dynamic Island. */
+.island::after{content:"";position:absolute;left:50%;top:calc(var(--w)*.055);width:calc(var(--w)*.3);height:calc(var(--w)*.088);transform:translateX(-50%);border-radius:99px;background:#000}
 .phone img{display:block;width:100%;border-radius:calc(var(--w)*.153)}
 </style><body><script>
-const q=new URLSearchParams(location.search).get('f')||'1';
-const S=[
- ['s1','Corrected times for long exposures','Reciprocity correction for each film stock','moon'],
- ['s5','A countdown for the corrected time','Also on the lock screen and Dynamic Island','rays'],
- ['s3','FILMCOUNT films built in','Search by name or ISO, or add your own','can'],
- ['s6','Flash power for fill and manual','Worked out from your guide number','rays'],
- ['s7','Development times from data sheets','Film, developer, EI and temperature','can'],
- ['s8','A timer for every developing step','Sound and haptic cues for agitation','moon'],
-];
+const params=new URLSearchParams(location.search);
+const q=params.get('f')||'1',lang=params.get('lang')||'en';
 const N='83';
+// [title, subtitle] for each frame. Terms match the app's own translations.
+const COPY={
+ en:{
+  reciprocity:['Corrected times for long exposures','Reciprocity correction for each film stock'],
+  timer:['A countdown for the corrected time','Also on the lock screen and Dynamic Island'],
+  films:[`${N} films built in`,'Search by name or ISO, or add your own'],
+  flash:['Flash power for fill and manual','Worked out from your guide number'],
+  develop:['Development times from data sheets','Film, developer, EI and temperature'],
+  steps:['A timer for every developing step','Sound and haptic cues for agitation'],
+  banner:['Film Tools','Reciprocity, metering, flash and developing for film photography']},
+ fr:{
+  reciprocity:['Temps corrigés pour les poses longues','Correction de réciprocité pour chaque film'],
+  timer:['Un compte à rebours du temps corrigé','Aussi sur l’écran verrouillé et la Dynamic Island'],
+  films:[`${N} films intégrés`,'Recherche par nom ou ISO, ajout de vos films'],
+  flash:['Puissance du flash, en appoint ou en manuel','Calculée à partir du nombre guide'],
+  develop:['Temps de développement des fiches techniques','Film, révélateur, IE et température'],
+  steps:['Un minuteur pour chaque étape du développement','Signaux sonores et haptiques pour l’agitation'],
+  banner:['Film Tools','Réciprocité, posemètre, flash et développement pour la photo argentique']},
+ es:{
+  reciprocity:['Tiempos corregidos para exposiciones largas','Corrección de reciprocidad para cada película'],
+  timer:['Cuenta atrás del tiempo corregido','También en la pantalla de bloqueo y la Dynamic Island'],
+  films:[`${N} películas incluidas`,'Búsqueda por nombre o ISO, y películas propias'],
+  flash:['Potencia de flash para relleno y manual','Calculada a partir del número guía'],
+  develop:['Tiempos de revelado de las fichas técnicas','Película, revelador, IE y temperatura'],
+  steps:['Un temporizador para cada paso del revelado','Avisos sonoros y hápticos para la agitación'],
+  banner:['Film Tools','Reciprocidad, fotómetro, flash y revelado para fotografía analógica']},
+};
+const T=COPY[lang];
+document.documentElement.lang=lang;
+const S=[['s1','reciprocity','moon'],['s5','timer','rays'],['s3','films','can'],['s6','flash','rays'],['s7','develop','can'],['s8','steps','moon']];
+// Screenshots come from the language's folder, or from en/ until that language has its own.
+const image=(name,style='')=>`<img src="${lang}/${name}.png" style="${style}" onerror="this.onerror=null;this.src='en/${name}.png'">`;
 const defs=`<defs>
 <linearGradient id="m" x1="0" y1="0" x2=".45" y2="1"><stop offset=".1" stop-color="#fff44a"/><stop offset=".75" stop-color="#ff950a"/></linearGradient>
 <linearGradient id="r" gradientUnits="userSpaceOnUse" x1="600" y1="240" x2="960" y2="640"><stop offset="0" stop-color="#ffe03c"/><stop offset="1" stop-color="#ff950a"/></linearGradient>
@@ -37,30 +64,39 @@ const can=`<g stroke="#faf7ef" stroke-width="36" stroke-linejoin="round"><path i
 function strip(x0,w,y,h){const hs=h*.15,step=h*.33;let o=`<rect x="0" y="${y}" width="${w}" height="${h}" fill="#ff5c00"/>`;
  for(let k=Math.floor(x0/step)-1;k*step<x0+w+step;k++){const x=k*step-x0;for(const yy of [y+h*.095,y+h*(1-.095)-hs])o+=`<rect x="${x}" y="${yy}" width="${hs}" height="${hs}" fill="#faf7ef"/>`}return o}
 const place=(g,s,tx,ty)=>`<g transform="translate(${tx} ${ty}) scale(${s})">${g}</g>`;
-const phone=(img,w,css)=>`<div class="phone" style="--w:${w}px;${css}"><img src="${img}.png"></div>`;
-const guide=(x,y,w,h)=>new URLSearchParams(location.search).has('guide')?`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;outline:6px dashed #06f"></div>`:'';
+const phone=(img,w,css)=>`<div class="phone island" style="--w:${w}px;${css}">${image(img)}</div>`;
+const guide=(x,y,w,h)=>params.has('guide')?`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;outline:6px dashed #06f"></div>`:'';
 if(q==='header'){ // Apple safe area: 1646x661 at 1097,493
  document.body.innerHTML=`<div class="frame" style="width:3840px;height:1646px"><svg class="art" viewBox="0 0 3840 1646">${defs}${strip(0,3840,982,400)}${place(rays+moon+can,1.12,1302,232)}</svg>${guide(1097,493,1646,661)}</div>`;
 }else if(q==='search'){ // Apple safe area: 2168x1030 at 836,765
  document.body.innerHTML=`<div class="frame" style="width:3840px;height:2560px"><svg class="art" viewBox="0 0 3840 2560">${defs}${strip(0,3840,1880,480)}${place(rays+moon+can,.74,764,592)}</svg>
- ${phone('s1',1000,'left:1980px;top:200px')}<div class="copy" style="left:850px;top:1230px;right:1880px"><h1 style="font-size:172px;letter-spacing:-4px">Corrected times for long exposures</h1></div>${guide(836,765,2168,1030)}</div>`;
+ ${phone('s1',1000,'left:1980px;top:200px')}<div class="copy" style="left:850px;top:1230px;right:1880px"><h1 data-lines="3" style="font-size:172px;letter-spacing:-4px">${T.reciprocity[0]}</h1></div>${guide(836,765,2168,1030)}</div>`;
 }else if(q.startsWith('ipad-')){
- const P={'ipad-reciprocity':[0,'Corrected times for long exposures','Reciprocity correction for each film stock',place(rays+moon,.46,1300,373)],
-  'ipad-flash':[1,'Flash power for fill and manual','Worked out from your guide number',place(rays,.9,1160,390)],
-  'ipad-develop':[2,'Development times from data sheets','Film, developer, EI and temperature',place(can,.62,1480,218)]};
- const [n,h,sub,art]=P[q];
+ const P={'ipad-reciprocity':[0,T.reciprocity,place(rays+moon,.46,1300,373)],
+  'ipad-flash':[1,T.flash,place(rays,.9,1160,390)],
+  'ipad-develop':[2,T.develop,place(can,.62,1480,218)]};
+ const [n,[h,sub],art]=P[q];
  document.body.innerHTML=`<div class="frame" style="width:2064px;height:2752px"><svg class="art" viewBox="0 0 2064 2752">${defs}${strip(n*2064,2064,1250,860)}${art}</svg>
- <div class="phone" style="--w:1440px;left:312px;top:720px;padding:44px;border-radius:84px"><img src="${q}.png" style="border-radius:42px"></div>
+ <div class="phone" style="--w:1440px;left:312px;top:720px;padding:44px;border-radius:84px">${image(q,'border-radius:42px')}</div>
  <div class="copy" style="left:150px;right:150px;top:140px"><h1 style="font-size:160px">${h}</h1><p style="font-size:66px">${sub}</p></div></div>`;
 }else if(q==='wide'){
  document.body.innerHTML=`<div class="frame wide"><svg class="art" viewBox="0 0 2400 1260">${defs}${strip(0,2400,870,300)}</svg>
  ${phone('s7',480,'left:1840px;top:190px')}${phone('s1',540,'left:1290px;top:60px')}
  <svg class="art" viewBox="0 0 2400 1260">${place(rays+moon+can,.86,20,290)}</svg>
- <div class="copy" style="top:110px;left:110px;right:1180px"><h1 style="font-size:150px">Film Tools</h1><p style="font-size:50px;margin-top:20px">Reciprocity, metering, flash and developing for film photography</p></div></div>`;
+ <div class="copy" style="top:110px;left:110px;right:1180px"><h1 style="font-size:150px" data-lines="1">${T.banner[0]}</h1><p data-lines="2" style="font-size:50px;margin-top:20px">${T.banner[1]}</p></div></div>`;
 }else{
- const i=+q-1,[img,h,p,a]=S[i];
+ const i=+q-1,[img,key,a]=S[i],[h,p]=T[key];
  const art={moon:place(rays+moon,.46,660,428),rays:place(rays,.8,520,407),can:place(can,.56,860,322)}[a];
  document.body.innerHTML=`<div class="frame shot"><svg class="art" viewBox="0 0 1320 2868">${defs}${strip(i*1320,1320,1240,900)}${art}</svg>
- ${phone(img,900,'left:210px;top:780px')}<div class="copy"><h1>${h.replace('FILMCOUNT',N)}</h1><p>${p.replace('FILMCOUNT',N)}</p></div></div>`;
+ ${phone(img,900,'left:210px;top:780px')}<div class="copy"><h1>${h}</h1><p>${p}</p></div></div>`;
 }
+// Shrinks longer translations until they fit in the same number of lines as the English.
+document.fonts.load('800 100px R').then(()=>document.fonts.ready).then(()=>{
+ for(const e of document.querySelectorAll('.copy h1,.copy p')){
+  const max=+(e.dataset.lines||(e.tagName==='H1'?2:1));
+  let size=parseFloat(getComputedStyle(e).fontSize);
+  const over=()=>e.offsetHeight>parseFloat(getComputedStyle(e).lineHeight)*(max+.5)||e.scrollWidth>e.clientWidth;
+  while(over()&&size>30)e.style.fontSize=(size-=2)+'px';
+ }
+});
 </script>

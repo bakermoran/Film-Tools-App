@@ -1,0 +1,38 @@
+Film Tools does the math for shooting and developing film. It has a reciprocity calculator, a light meter, a flash calculator and a developing timer.
+
+RECIPROCITY
+Film loses sensitivity during long exposures. A 10 second meter reading on Ilford HP5+ needs about 20 seconds.
+• 83 films built in, searchable by name or ISO
+• Custom films with a factor or a table
+• Metered times typed as 30, 1/2, 2m30s or 4:00
+• ND, contrast, color correction and polarizing filters included in the result
+• A countdown timer on the lock screen and in the Dynamic Island
+• A Siri and Shortcuts action that returns the corrected time
+
+LIGHT METER
+• Spot metering through the camera
+• Incident metering with a white diffuser over the front camera
+• Aperture priority and shutter priority
+• Calibration against a handheld meter
+
+FLASH
+• Distance, aperture or power worked out from your flash's guide number
+• Fill flash power for conditions from bright sun to open shade
+• Guide numbers in meters or feet
+
+DEVELOPING
+• Black and white times from Ilford, Kodak, Foma and Adox data sheets, with a link to each source
+• Adjustments for push, pull and temperature
+• C-41 and E-6 processes, with extra time for reused chemistry
+• A step timer from developer to wetting agent, with sound and haptic cues for agitation
+• Custom recipes and developers
+
+ABOUT THE DATA
+Some films have no published long exposure data. The app labels those films as estimated. Film and developer combinations with no published developing time are left out.
+
+PRIVACY
+The app collects no data. The light meter doesn't record or save anything from the camera.
+
+Film Tools is available in English, French and Spanish.
+
+Film and developer names are trademarks of their owners. Film Tools isn't affiliated with them.

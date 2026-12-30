@@ -48,7 +48,7 @@ struct ExposureTimerLiveActivity: Widget {
             } minimal: {
                 PhaseIcon(phase: phase)
             }
-            .keylineTint(.accentColor)
+            .keylineTint(Color.accent)
         }
     }
 }
@@ -114,7 +114,7 @@ private struct PhaseIcon: View {
 
     var body: some View {
         switch phase {
-        case .running, .remainingSteps: Image(systemName: "hourglass").foregroundStyle(Color.accentColor)
+        case .running, .remainingSteps: Image(systemName: "hourglass").foregroundStyle(Color.accent)
         case .paused: Image(systemName: "pause.fill").foregroundStyle(.secondary)
         case .waiting: Image(systemName: "forward.end.fill").foregroundStyle(.green)
         case .finished: Image(systemName: "checkmark").foregroundStyle(.green)
@@ -162,6 +162,6 @@ private struct TimerProgress: View {
                 ProgressView(value: 1).tint(.green)
             }
         }
-        .tint(.accentColor)
+        .tint(Color.accent)
     }
 }

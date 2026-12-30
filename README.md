@@ -55,7 +55,7 @@ Films you add are saved separately on the device, in `custom-films.json`.
 
 ## Shooting with flash
 
-<img src="docs/images/flash.png" alt="Flash tab in fill flash mode" width="250">
+<img src="docs/images/flash.png" alt="Flash tab in manual mode" width="250">
 
 With manual flash, the burst of light is far shorter than the shutter speed, so exposure comes down to two things: how far the light travels to the subject, and how wide the aperture is. Flash manufacturers rate their flashes with a [guide number](https://en.wikipedia.org/wiki/Guide_number) (GN) that ties the two together.
 
